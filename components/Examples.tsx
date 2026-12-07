@@ -1,93 +1,135 @@
 import Reveal from "@/components/Reveal";
 import SectionHeader from "@/components/SectionHeader";
 
-type Kind = "Automation" | "AI-assisted" | "AI training" | "Website";
+// Everything in liveSteps runs on this website today. Keep it that way: if a step
+// is removed from the real system, remove it here too.
+const liveSteps = [
+  {
+    title: "You submit the form",
+    detail: "Spam checks run first: a hidden bot trap, a timing check, rate limits and duplicate detection.",
+  },
+  {
+    title: "The lead is logged",
+    detail: "A new row is added to a Google Sheet tracker with the details, the service chosen and a status of New.",
+  },
+  {
+    title: "The owner is alerted",
+    detail: "An email arrives with everything needed to follow up. Hitting reply goes straight to you.",
+  },
+  {
+    title: "You get a confirmation",
+    detail: "An email from hello@wardconsultingco.com confirms the request was received.",
+  },
+  {
+    title: "Failures are caught",
+    detail: "If the sheet or an email fails, the system flags it — and the form says so instead of pretending it worked.",
+  },
+];
 
-const examples: { business: string; kind: Kind; situation: string; approach: string }[] = [
-  {
-    business: "Electrician or HVAC company",
-    kind: "Automation",
-    situation:
-      "New inquiries come in while the owner is on a job, and some go cold before anyone calls back.",
-    approach:
-      "A lead form that instantly alerts the owner, sends the customer a confirmation, logs the lead in a tracking sheet, sends a reminder if no one follows up, and requests a Google review when the job is marked complete.",
-  },
-  {
-    business: "Small office or contractor",
-    kind: "Automation",
-    situation:
-      "Someone spends an hour every Monday copying numbers from several spreadsheets into a weekly summary.",
-    approach:
-      "A spreadsheet automation that pulls the numbers together and emails the summary on a schedule, so the report is waiting when the week starts.",
-  },
+type Kind = "AI training" | "AI-assisted" | "Automation";
+
+const scenarios: { business: string; kind: Kind; situation: string; approach: string }[] = [
   {
     business: "Owner-operator who writes everything",
     kind: "AI training",
-    situation:
-      "Quotes, customer emails and social posts all get written from scratch, usually late at night.",
+    situation: "Quotes, customer emails and social posts all get written from scratch, usually late at night.",
     approach:
-      "Hands-on training with ChatGPT or a similar tool, a set of reusable prompts for the owner's common tasks, and simple ground rules for what information should never be pasted into an AI tool.",
-  },
-  {
-    business: "Cleaning or lawn care service",
-    kind: "Automation",
-    situation:
-      "Customers forget appointments, and the office spends time calling to confirm.",
-    approach:
-      "Automatic reminder messages sent before each appointment from the schedule you already keep, with a clear way for customers to reach you if plans change.",
+      "Hands-on training with ChatGPT or a similar tool, reusable prompts for the owner's common tasks, and simple ground rules for what information should never be pasted into an AI tool.",
   },
   {
     business: "Busy front office",
     kind: "AI-assisted",
-    situation:
-      "The same questions arrive by email over and over, and replies take time to write.",
+    situation: "The same questions arrive by email over and over, and replies take time to write.",
     approach:
-      "An AI-assisted workflow that drafts replies to common questions for a person to review and send — speeding things up without letting software answer customers unchecked.",
+      "An AI-assisted workflow that drafts replies to common questions for a person to review and send — faster, without letting software answer customers unchecked.",
   },
   {
-    business: "Business without a website",
-    kind: "Website",
-    situation:
-      "Customers can only find the business through word of mouth or a Facebook page.",
+    business: "Electrician or HVAC company",
+    kind: "Automation",
+    situation: "New inquiries come in while the owner is on a job, and some go cold before anyone calls back.",
     approach:
-      "A clean, mobile-friendly landing page with a lead form connected to the same tracking and follow-up system described above.",
+      "A lead system like the one above, plus a reminder when a lead hasn't been contacted and a Google review request when the job is marked complete.",
+  },
+  {
+    business: "Small office or contractor",
+    kind: "Automation",
+    situation: "Someone spends an hour every Monday copying numbers from several spreadsheets into a weekly summary.",
+    approach:
+      "A spreadsheet automation that pulls the numbers together and emails the summary on a schedule — with an AI-written plain-English overview if that's useful.",
   },
 ];
 
 const kindStyles: Record<Kind, string> = {
-  Automation: "bg-slate-100 text-slate-700",
-  "AI-assisted": "bg-accent-soft text-accent",
   "AI training": "bg-accent-soft text-accent",
-  Website: "bg-slate-100 text-slate-700",
+  "AI-assisted": "bg-accent-soft text-accent",
+  Automation: "bg-slate-100 text-slate-700",
 };
 
 export default function Examples() {
   return (
-    <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-paper" id="examples">
+    <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-y border-slate-200" id="examples">
       <div className="max-w-6xl mx-auto">
         <SectionHeader
-          eyebrow="Real-world examples"
-          title="What this can look like in a small business"
-          intro="These are illustrative examples of common situations and practical ways to approach them — not client case studies or promised results. Your solution would be shaped around how your business actually works."
+          eyebrow="See it working"
+          title="A real system, running on this website"
+          intro="Rather than describe what we could build, here is something we did build. The consultation form on this page is connected to a working lead system — every request sent from this page goes through it."
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {examples.map((example, i) => (
+        <Reveal className="border border-slate-200 rounded-2xl overflow-hidden mb-16">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-6 sm:px-8 py-4 bg-paper border-b border-slate-200">
+            <p className="text-sm font-semibold text-ink">Ward Consulting lead system</p>
+            <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-green-700 bg-green-50 rounded-full px-3 py-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-green-600" aria-hidden="true" />
+              Live on this site
+            </span>
+          </div>
+          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-px bg-slate-200">
+            {liveSteps.map((step, i) => (
+              <li key={step.title} className="bg-white p-6">
+                <p className="text-xs font-semibold text-accent tabular-nums mb-3">Step {i + 1}</p>
+                <h3 className="text-base font-semibold text-ink mb-2">{step.title}</h3>
+                <p className="text-sm text-slate-600 leading-relaxed [overflow-wrap:anywhere]">{step.detail}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="px-6 sm:px-8 py-5 bg-paper border-t border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <p className="text-sm text-slate-600 max-w-2xl">
+              Built with a Next.js website, Resend for email, and Google Sheets with Apps Script for tracking. For clients, the same pattern is shaped around the tools they already use.
+            </p>
+            <a
+              href="#contact"
+              className="flex-shrink-0 py-2 text-sm font-semibold text-ink underline underline-offset-4 hover:text-accent"
+            >
+              See it in action: request a consultation →
+            </a>
+          </div>
+        </Reveal>
+
+        <div className="mb-8 max-w-2xl">
+          <h3 className="text-xl font-semibold text-ink mb-2">What this can look like in your business</h3>
+          <p className="text-slate-600 leading-relaxed">
+            These are illustrative scenarios — common situations and practical ways to approach them. They are not client case studies or promised results.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {scenarios.map((example, i) => (
             <Reveal
               key={example.business}
-              delay={(i % 3) * 60}
-              className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 flex flex-col h-full"
+              delay={(i % 2) * 60}
+              className="bg-paper border border-slate-200 rounded-2xl p-6 sm:p-7 flex flex-col h-full"
             >
               <div className="flex items-start justify-between gap-3 mb-5">
-                <h3 className="text-base font-semibold text-ink leading-snug">{example.business}</h3>
+                <h4 className="text-base font-semibold text-ink leading-snug">{example.business}</h4>
                 <span className={`flex-shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-full ${kindStyles[example.kind]}`}>
                   {example.kind}
                 </span>
               </div>
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-400 mb-1.5">The situation</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500 mb-1.5">The situation</p>
               <p className="text-sm text-slate-600 leading-relaxed mb-5">{example.situation}</p>
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-400 mb-1.5">A practical approach</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500 mb-1.5">A practical approach</p>
               <p className="text-sm text-slate-700 leading-relaxed">{example.approach}</p>
+              <p className="mt-auto pt-5 text-xs text-slate-500">Illustrative example</p>
             </Reveal>
           ))}
         </div>

@@ -1,73 +1,110 @@
 import Reveal from "@/components/Reveal";
 import SectionHeader from "@/components/SectionHeader";
 
-const services = [
-  {
-    name: "AI Consulting & Training",
-    summary:
-      "Find out where AI can genuinely help your business, then learn to use it with confidence.",
-    items: [
-      "Business workflow assessments and AI opportunity identification",
-      "Recommendations for practical, low-risk AI adoption",
-      "ChatGPT and business AI tool education",
-      "Employee training and hands-on implementation guidance",
-    ],
-  },
+const aiCapabilities = [
+  "AI opportunity and readiness assessments",
+  "AI strategy for small businesses",
+  "Selecting and setting up the right AI tools",
+  "ChatGPT and other AI platform training",
+  "Practical AI workflows for everyday tasks",
+  "AI assistants and business knowledge tools, where appropriate",
+  "AI-assisted reporting and operational support",
+  "Employee AI education and usage guidelines",
+  "Ongoing AI guidance and optimization",
+];
+
+const supporting = [
   {
     name: "Business Process Automation",
-    summary:
-      "Hand off the repetitive, rule-based work so it happens the same way every time.",
+    summary: "Hand off repetitive, rule-based work so it happens the same way every time.",
     items: [
-      "Repetitive task automation",
-      "Notifications, reminders and operational workflows",
-      "Spreadsheet and reporting automation",
-      "Connecting the tools you already use, where technically feasible",
+      "Repetitive administrative task automation",
+      "Spreadsheet and reporting workflows",
+      "Business notifications and reminders",
+      "Moving data between the applications you use",
+      "Operational workflow improvements",
+      "Connecting existing business systems",
     ],
   },
   {
     name: "Customer & Sales Automation",
-    summary:
-      "Respond to every inquiry quickly and stay in front of customers without extra admin work.",
+    summary: "Respond to every inquiry quickly and stay in touch without extra admin.",
     items: [
-      "Lead capture and tracking",
+      "Lead capture and lead tracking",
       "Automatic customer acknowledgments",
-      "Follow-up reminders",
-      "Google review requests",
-      "Customer communication workflows",
+      "Lead follow-up systems",
+      "Appointment and inquiry workflows",
+      "Google review request systems",
+      "Customer communication automation",
     ],
   },
   {
     name: "Websites & Digital Solutions",
-    summary:
-      "A clean, credible online presence that connects to the systems behind it.",
+    summary: "A credible online presence, connected to the systems behind it.",
     items: [
-      "Professional websites and landing pages",
-      "Lead forms",
+      "Website design and development",
+      "Landing pages",
+      "Online lead forms",
       "Website integrations",
-      "Custom digital solutions within our capabilities",
+      "Custom digital tools and supporting solutions",
     ],
   },
 ];
+
+function Check({ className = "text-accent" }: { className?: string }) {
+  return (
+    <svg className={`w-4 h-4 flex-shrink-0 mt-0.5 ${className}`} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+    </svg>
+  );
+}
 
 export default function Services() {
   return (
     <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-paper" id="services">
       <div className="max-w-6xl mx-auto">
         <SectionHeader
-          eyebrow="Our services"
-          title="Four ways we help"
-          intro="Every business is different, so we don't force you into a package. These are the areas we consult on and build in — the right mix depends on what your business actually needs."
+          eyebrow="What we do"
+          title="AI consulting first — with the automation, systems and websites to back it up"
+          intro="Our core work is helping small businesses understand, adopt and implement AI. When traditional automation, better software or a new website is the right answer instead, we build that too."
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {services.map((service, i) => (
+        {/* Flagship service */}
+        <Reveal className="bg-ink text-white rounded-2xl p-7 sm:p-10 mb-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+            <div className="lg:col-span-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-300 mb-4">Primary service</p>
+              <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight mb-4">AI Consulting &amp; Implementation</h3>
+              <p className="text-slate-300 leading-relaxed mb-4">
+                We help you understand how AI can benefit your specific operations, find the places where it saves real time, recommend the right tools, and put them to work — then make sure you and your team know how to use them.
+              </p>
+              <p className="text-sm text-slate-400 leading-relaxed">
+                Each of these is assessed and scoped for your business. What&apos;s feasible depends on your tools, your data and your goals, and we&apos;ll be straight with you about it.
+              </p>
+            </div>
+            <ul className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 content-start">
+              {aiCapabilities.map((item) => (
+                <li key={item} className="flex gap-3 text-sm text-slate-200">
+                  <Check className="text-blue-300" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
+
+        {/* Supporting services */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {supporting.map((service, i) => (
             <Reveal
               key={service.name}
-              delay={(i % 2) * 80}
-              className="bg-white border border-slate-200 rounded-2xl p-7 sm:p-8 h-full hover:border-slate-300 transition-colors"
+              delay={i * 70}
+              className={`bg-white border border-slate-200 rounded-2xl p-7 h-full hover:border-slate-300 transition-colors ${
+                i === supporting.length - 1 ? "md:col-span-2 lg:col-span-1" : ""
+              }`}
             >
-              <h3 className="text-xl font-semibold text-ink mb-2">{service.name}</h3>
-              <p className="text-slate-600 leading-relaxed mb-6">{service.summary}</p>
+              <h3 className="text-lg font-semibold text-ink mb-2">{service.name}</h3>
+              <p className="text-sm text-slate-600 leading-relaxed mb-5">{service.summary}</p>
               <ul className="space-y-2.5 border-t border-slate-100 pt-5">
                 {service.items.map((item) => (
                   <li key={item} className="flex gap-3 text-sm text-slate-700">
@@ -81,7 +118,7 @@ export default function Services() {
         </div>
 
         <p className="mt-8 text-sm text-slate-500 max-w-3xl">
-          A note on terms: not everything we build is &ldquo;AI.&rdquo; Much of the most useful work is ordinary automation — rules like &ldquo;when a form is submitted, send a confirmation.&rdquo; We use AI tools where they actually help, such as drafting, summarizing or sorting information, and we&apos;ll always tell you which is which.
+          A note on terms: not everything we build is &ldquo;AI.&rdquo; Some of the most useful work is ordinary automation — rules like &ldquo;when a form is submitted, send a confirmation.&rdquo; We use AI where it actually helps, such as drafting, summarizing or sorting information, and we&apos;ll always tell you which is which.
         </p>
       </div>
     </section>

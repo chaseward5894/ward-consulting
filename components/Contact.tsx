@@ -15,6 +15,13 @@ const inputClass =
   "w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-base sm:text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent";
 const labelClass = "block text-sm font-medium text-slate-700 mb-1.5";
 
+// randomUUID is missing on some older browsers; any unique-enough string works
+function newSubmissionId() {
+  return typeof crypto !== "undefined" && "randomUUID" in crypto
+    ? crypto.randomUUID()
+    : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+}
+
 function Required() {
   return (
     <span className="text-red-600" aria-hidden="true">
@@ -30,9 +37,13 @@ export default function Contact() {
   // Spam checks: when the form appeared, and a field only bots fill in
   const startedAt = useRef(0);
   const [fax, setFax] = useState("");
+  // One id per inquiry, reused if the visitor retries, so a retry can't create a duplicate lead
+  const submissionId = useRef("");
+  const [confirmationSent, setConfirmationSent] = useState(true);
 
   useEffect(() => {
     startedAt.current = Date.now();
+    submissionId.current = newSubmissionId();
   }, []);
 
   function handleChange(
@@ -50,40 +61,51 @@ export default function Contact() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, fax, startedAt: startedAt.current }),
+        body: JSON.stringify({
+          ...form,
+          fax,
+          startedAt: startedAt.current,
+          submissionId: submissionId.current,
+        }),
       });
 
       if (!res.ok) {
         const data = await res.json().catch(() => null);
         // Validation and rate-limit errors are safe to show; anything else gets the generic message
         if (res.status === 400 && data?.error) setErrorMessage(`${data.error}. Please check the form and try again.`);
-        if (res.status === 429 && data?.error) setErrorMessage(data.error);
+        if ((res.status === 429 || res.status >= 500) && data?.error) setErrorMessage(data.error);
         throw new Error("Request failed");
       }
 
+      const data = await res.json().catch(() => null);
+      setConfirmationSent(data?.confirmationSent !== false);
       setStatus("success");
       setForm(emptyContactForm);
+      submissionId.current = newSubmissionId();
     } catch {
       setStatus("error");
     }
   }
 
   return (
-    <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-paper" id="contact">
+    <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-t border-slate-200" id="contact">
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
         <div className="lg:col-span-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-4">Get in touch</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-4">Free consultation</p>
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight leading-tight text-ink mb-4">
-            Free AI &amp; Automation Consultation
+            Request a Free Consultation
           </h2>
-          <p className="text-lg text-slate-600 leading-relaxed mb-8">
-            Tell us a little about your business and what&apos;s taking up too much of your time. We&apos;ll follow up within one business day to set up a conversation — no pressure, and no obligation.
+          <p className="text-lg text-slate-600 leading-relaxed mb-4">
+            Tell us a little about your business and what&apos;s taking up too much of your time. We&apos;ll reply within one business day to set up a conversation — no pressure, and no obligation.
+          </p>
+          <p className="text-slate-600 leading-relaxed mb-8">
+            You don&apos;t need to know anything about AI or technology to ask for help. Describe the problem the way you&apos;d explain it to a friend.
           </p>
           <ul className="space-y-3 text-sm text-slate-600 mb-10">
             {[
               "A conversation about your business, not a sales pitch",
-              "Honest advice on what's worth doing — and what isn't",
-              "A clear next step if it makes sense to work together",
+              "Honest advice on where AI fits — and where it doesn't",
+              "A clear scope and upfront quote if it makes sense to work together",
             ].map((item) => (
               <li key={item} className="flex gap-3">
                 <svg className="w-5 h-5 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -108,7 +130,7 @@ export default function Contact() {
 
         <div className="lg:col-span-7">
           {status === "success" ? (
-            <div role="status" className="bg-white border border-slate-200 rounded-2xl p-10 text-center">
+            <div role="status" className="bg-paper border border-slate-200 rounded-2xl p-10 text-center">
               <div className="w-12 h-12 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-4">
                 <svg className="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -116,13 +138,16 @@ export default function Contact() {
               </div>
               <h3 className="text-xl font-semibold text-ink mb-2">Got it — thanks!</h3>
               <p className="text-slate-600">
-                We received your request and will be in touch within one business day. A confirmation is on its way to your inbox.
+                We received your request and will be in touch within one business day.{" "}
+                {confirmationSent
+                  ? "A confirmation is on its way to your inbox."
+                  : "We couldn't send a confirmation email, so please double-check the address you entered — or call or email us if you'd like to confirm."}
               </p>
             </div>
           ) : (
             <form
               onSubmit={handleSubmit}
-              className="relative bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6"
+              className="relative bg-paper border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6"
             >
               {/* What kind of help */}
               <fieldset>
@@ -158,11 +183,11 @@ export default function Contact() {
               {/* Problem description */}
               <div>
                 <label className={labelClass} htmlFor="problem">
-                  What&apos;s your business challenge?
+                  What would you like help with?
                   <Required />
                 </label>
                 <p id="problem-hint" className="text-xs text-slate-500 mb-2">
-                  Describe it in plain English — no technical terms needed.
+                  Describe it in plain English — no technical knowledge needed.
                 </p>
                 <textarea
                   id="problem"
@@ -173,7 +198,7 @@ export default function Contact() {
                   aria-describedby="problem-hint"
                   value={form.problem}
                   onChange={handleChange}
-                  placeholder="E.g. We spend hours every week answering the same customer emails, or leads come in while we're on jobs and we don't get back to them fast enough..."
+                  placeholder="E.g. I keep hearing about AI but don't know where it would help us, or we spend hours every week answering the same customer emails..."
                   className={`${inputClass} resize-y`}
                 />
               </div>
@@ -326,7 +351,7 @@ export default function Contact() {
                 disabled={status === "loading"}
                 className="w-full bg-ink hover:bg-slate-800 disabled:bg-slate-500 text-white font-semibold py-4 rounded-xl text-base transition-colors"
               >
-                {status === "loading" ? "Sending..." : "Request My Free Consultation"}
+                {status === "loading" ? "Sending..." : "Request a Free Consultation"}
               </button>
 
               <p className="text-center text-xs text-slate-500">

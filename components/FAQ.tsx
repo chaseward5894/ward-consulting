@@ -5,9 +5,14 @@ import SectionHeader from "@/components/SectionHeader";
 
 const faqs = [
   {
-    question: "How much does it cost?",
+    question: "What does AI consulting actually involve for a small business?",
     answer:
-      "It depends on the project. A few common setups have fixed prices — Automation Setup is $300, a Landing Page is $400, and both together are $600. AI consulting, assessments, training and custom work are quoted individually once we understand what you need. The first consultation is free.",
+      "It starts with how your business runs today. We look for tasks where AI can save real time — writing, summarizing, answering common questions, organizing information, reporting — recommend tools that fit, set them up, and train you and your team to use them well. Where AI isn't the right fit, we'll say so and suggest what is.",
+  },
+  {
+    question: "How much does a project cost?",
+    answer:
+      "Every project is scoped individually, so there's no fixed price list. After a free consultation, you'll get a clear scope of work and an upfront quote before anything begins — with no obligation to go ahead.",
   },
   {
     question: "Do I need to know anything about AI or technology?",
@@ -27,7 +32,7 @@ const faqs = [
   {
     question: "How long does implementation take?",
     answer:
-      "Starter setups like lead response automation are usually finished within about a week of our first call. Larger automation, training or custom projects vary, and we'll give you a realistic timeline before starting.",
+      "It depends on the scope. A single automation or training session is much quicker than a broader AI implementation. You'll get a realistic timeline along with your quote, before any work starts.",
   },
   {
     question: "What happens after it's set up? Do you offer ongoing support?",
@@ -47,7 +52,7 @@ const faqs = [
   {
     question: "Do you still build websites?",
     answer:
-      "Yes. We build clean, professional websites and landing pages with lead forms connected to your follow-up system. A website can be a project on its own or part of a broader engagement.",
+      "Yes. We build clean, professional websites and landing pages, including lead forms connected to your follow-up system. A website can be a project on its own or part of a broader engagement.",
   },
 ];
 
@@ -55,7 +60,7 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-y border-slate-200" id="faq">
+    <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-paper" id="faq">
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
         <div className="lg:col-span-4">
           <SectionHeader

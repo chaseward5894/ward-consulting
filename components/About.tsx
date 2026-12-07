@@ -2,10 +2,11 @@ import Reveal from "@/components/Reveal";
 
 const background = [
   "B2B software sales",
-  "Business process improvement",
-  "Financial operations",
+  "Business process analysis",
+  "Financial operations & workflow improvement",
   "Technology implementation",
   "AI-assisted software development",
+  "Practical automation systems",
 ];
 
 export default function About() {
@@ -38,10 +39,10 @@ export default function About() {
               I&apos;m Chase Ward. Ward Consulting is a one-person practice, which means the person you talk to on the first call is the same person who does the work.
             </p>
             <p>
-              My background is in B2B software sales, business process improvement, financial operations and technology implementation. For more than three years, I&apos;ve also been building automations and software with AI. Across all of it, the lesson has been the same: technology only helps when it fits the way a business actually runs.
+              My background is in B2B software sales, business process analysis, financial operations and technology implementation — helping businesses understand where their workflows break down and putting the right technology in place. For more than three years, I&apos;ve also been building software and automation systems with AI, including the lead system that runs this website. Across all of it, the lesson has been the same: technology only helps when it fits the way a business actually runs.
             </p>
             <p>
-              That&apos;s why I start with your business, not with a tool. I&apos;ll explain your options in plain English, tell you honestly when something isn&apos;t worth it, and build what makes sense — whether that&apos;s AI training for your team, an automated workflow, a website, or some combination.
+              That&apos;s why I start with your business, not with a tool. I&apos;ll explain how AI could help in plain English, tell you honestly when something isn&apos;t worth it, and implement what makes sense — whether that&apos;s an AI strategy and training for your team, an automated workflow, a website, or some combination.
             </p>
           </div>
 

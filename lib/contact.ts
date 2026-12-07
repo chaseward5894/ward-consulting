@@ -2,12 +2,21 @@
 // server-side validation can't drift apart.
 
 export const serviceInterests = [
-  "AI Consulting or Training",
-  "Workflow Automation",
-  "Lead or Customer Automation",
-  "Website or Digital Solution",
+  "AI Consulting & Implementation",
+  "Business Process Automation",
+  "Customer & Sales Automation",
+  "Website & Digital Solutions",
   "Not Sure — Need Guidance",
 ] as const;
+
+// Labels used by earlier versions of the form. A visitor with an old copy of the
+// page open can still submit, and the lead is recorded under the current label.
+export const legacyServiceInterests: Record<string, (typeof serviceInterests)[number]> = {
+  "AI Consulting or Training": "AI Consulting & Implementation",
+  "Workflow Automation": "Business Process Automation",
+  "Lead or Customer Automation": "Customer & Sales Automation",
+  "Website or Digital Solution": "Website & Digital Solutions",
+};
 
 export const businessTypes = [
   "Electrician",

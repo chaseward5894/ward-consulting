@@ -6,19 +6,18 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 const SITE_URL = "https://wardconsultingco.com";
 const DESCRIPTION =
-  "Ward Consulting helps small businesses in Murfreesboro, Smyrna, Nashville and across Middle Tennessee — and businesses anywhere, remotely — use AI and automation to cut repetitive work, improve customer experience and run more efficiently.";
+  "Practical AI consulting and implementation for small businesses in Murfreesboro, Smyrna and Nashville, TN — and remotely. AI strategy, tools, team training, automation and websites.";
+const SOCIAL_DESCRIPTION =
+  "Ward Consulting helps small businesses understand, adopt and implement AI — plus the automation, customer systems and websites to support it. Middle Tennessee and remote.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Ward Consulting | AI Consulting & Business Automation in Middle Tennessee",
+  title: "Small Business AI Consulting in Murfreesboro & Nashville, TN | Ward Consulting",
   description: DESCRIPTION,
-  keywords:
-    "AI consulting, business automation, small business AI, workflow automation, AI training, ChatGPT training, lead response automation, Google review automation, small business websites, Murfreesboro, Smyrna, Nashville, Middle Tennessee",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Ward Consulting | AI Consulting & Business Automation",
-    description:
-      "Smarter systems. Less busywork. Practical AI and automation for small businesses in Middle Tennessee and remotely.",
+    title: "Ward Consulting | AI Consulting & Implementation for Small Businesses",
+    description: SOCIAL_DESCRIPTION,
     url: SITE_URL,
     siteName: "Ward Consulting",
     locale: "en_US",
@@ -26,11 +25,30 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Ward Consulting | AI Consulting & Business Automation",
-    description:
-      "Smarter systems. Less busywork. Practical AI and automation for small businesses in Middle Tennessee and remotely.",
+    title: "Ward Consulting | AI Consulting & Implementation for Small Businesses",
+    description: SOCIAL_DESCRIPTION,
   },
 };
+
+const services = [
+  {
+    name: "AI Consulting & Implementation",
+    description:
+      "AI opportunity assessments, AI strategy, tool selection and setup, ChatGPT and AI platform training, and practical AI workflows for small businesses.",
+  },
+  {
+    name: "Business Process Automation",
+    description: "Automation of repetitive admin, spreadsheets, reporting, notifications and data moving between business systems.",
+  },
+  {
+    name: "Customer & Sales Automation",
+    description: "Lead capture and tracking, customer acknowledgments, follow-up systems, appointment workflows and review requests.",
+  },
+  {
+    name: "Websites & Digital Solutions",
+    description: "Website design and development, landing pages, lead forms, integrations and custom digital tools.",
+  },
+];
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -38,7 +56,7 @@ const structuredData = {
   name: "Ward Consulting",
   legalName: "Ward Consulting LLC",
   url: SITE_URL,
-  description: DESCRIPTION,
+  description: SOCIAL_DESCRIPTION,
   telephone: "+1-615-663-9319",
   email: "wardconsulting99@gmail.com",
   image: `${SITE_URL}/chase.jpg`,
@@ -48,14 +66,26 @@ const structuredData = {
     { "@type": "City", name: "Smyrna, TN" },
     { "@type": "City", name: "Nashville, TN" },
     { "@type": "AdministrativeArea", name: "Middle Tennessee" },
+    { "@type": "Country", name: "United States" },
   ],
   knowsAbout: [
     "AI consulting",
+    "AI implementation",
     "AI training",
+    "ChatGPT training",
+    "AI workflow consulting",
     "Business process automation",
     "Customer and sales automation",
     "Website development",
   ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Services",
+    itemListElement: services.map((service) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: service.name, description: service.description },
+    })),
+  },
 };
 
 export default function RootLayout({

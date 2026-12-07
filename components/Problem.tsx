@@ -31,7 +31,7 @@ export default function Problem() {
         <SectionHeader
           eyebrow="Problems we solve"
           title="Most small businesses don't need more software. They need less busywork."
-          intro="If you're the owner, you're probably also the scheduler, the bookkeeper, the marketer and the IT department. These are the problems we help with most."
+          intro="If you're the owner, you're probably also the scheduler, the bookkeeper, the marketer and the IT department. These are the problems where practical AI and automation help most."
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-slate-200 border border-slate-200 rounded-2xl overflow-hidden">

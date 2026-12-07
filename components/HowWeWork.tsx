@@ -10,12 +10,12 @@ const steps = [
   {
     title: "Recommend",
     description:
-      "You get plain-English recommendations: what's worth automating, where AI can help, and what isn't worth the effort or cost. Sometimes the answer is a simpler process, not a new tool.",
+      "You get plain-English recommendations: where AI can help, what's worth automating, which tools fit, and what isn't worth the effort or cost. Sometimes the answer is a simpler process, not a new tool.",
   },
   {
     title: "Build",
     description:
-      "We set up the workflows, integrations or website ourselves, using tools that fit your budget and the systems you already rely on wherever possible.",
+      "We implement the plan — AI tools, workflows, integrations or a website — using tools that fit your budget and the systems you already rely on wherever possible.",
   },
   {
     title: "Train",

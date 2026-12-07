@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 
 const links = [
   { href: "/#services", label: "Services" },
-  { href: "/#examples", label: "Examples" },
+  { href: "/#examples", label: "See It Working" },
   { href: "/#process", label: "How We Work" },
   { href: "/#about", label: "About" },
   { href: "/#faq", label: "FAQ" },
@@ -37,12 +37,12 @@ export default function Navbar() {
               Ward <span className="text-accent">Consulting</span>
             </span>
             <span className="hidden sm:block text-[10px] font-medium uppercase tracking-[0.14em] text-slate-500 mt-1">
-              AI Consulting &amp; Business Automation
+              AI Consulting &amp; Implementation
             </span>
           </Link>
 
           {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-7">
+          <div className="hidden lg:flex items-center gap-7">
             {links.map((link) => (
               <Link
                 key={link.href}
@@ -56,13 +56,13 @@ export default function Navbar() {
               href="/#contact"
               className="bg-ink hover:bg-slate-800 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors"
             >
-              Free Consultation
+              Request a Free Consultation
             </Link>
           </div>
 
           {/* Mobile hamburger */}
           <button
-            className="md:hidden p-2 -mr-2 text-slate-600 hover:text-ink"
+            className="lg:hidden p-2 -mr-2 text-slate-600 hover:text-ink"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
             aria-expanded={menuOpen}
@@ -83,12 +83,12 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div id="mobile-menu" className="md:hidden bg-paper border-t border-slate-200 px-4 py-4 space-y-1">
+        <div id="mobile-menu" className="lg:hidden bg-paper border-t border-slate-200 px-4 py-4 space-y-1">
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="block py-2 text-base text-slate-700 hover:text-ink"
+              className="block py-3 text-base text-slate-700 hover:text-ink"
               onClick={() => setMenuOpen(false)}
             >
               {link.label}
@@ -99,7 +99,7 @@ export default function Navbar() {
             className="block mt-3 bg-ink text-white text-sm font-semibold px-5 py-3 rounded-lg text-center"
             onClick={() => setMenuOpen(false)}
           >
-            Book a Free Consultation
+            Request a Free Consultation
           </Link>
         </div>
       )}

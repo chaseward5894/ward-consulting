@@ -13,10 +13,10 @@ export default function Footer() {
               Ward <span className="text-blue-300">Consulting</span>
             </span>
             <p className="text-xs font-medium uppercase tracking-[0.14em] text-slate-500 mt-1">
-              AI Consulting &amp; Business Automation
+              AI Consulting &amp; Implementation
             </p>
             <p className="text-sm mt-4 leading-relaxed">
-              Practical AI and automation for small businesses in Murfreesboro, Smyrna, Nashville and surrounding Middle Tennessee communities — and for businesses anywhere, remotely.
+              Practical AI consulting and implementation, business automation and websites for small businesses in Murfreesboro, Smyrna, Nashville and surrounding Middle Tennessee communities — and for businesses anywhere, remotely.
             </p>
             {/* Contact info */}
             <div className="mt-5 space-y-2">
@@ -46,22 +46,22 @@ export default function Footer() {
           <div className="flex flex-col sm:flex-row gap-10">
             <div>
               <p className="text-white text-sm font-semibold mb-3">Services</p>
-              <ul className="space-y-2 text-sm">
-                <li><Link href="/#services" className="hover:text-white transition-colors">AI Consulting &amp; Training</Link></li>
-                <li><Link href="/#services" className="hover:text-white transition-colors">Business Process Automation</Link></li>
-                <li><Link href="/#services" className="hover:text-white transition-colors">Customer &amp; Sales Automation</Link></li>
-                <li><Link href="/#services" className="hover:text-white transition-colors">Websites &amp; Digital Solutions</Link></li>
+              <ul className="space-y-1 text-sm">
+                <li><Link href="/#services" className="inline-block py-1 hover:text-white transition-colors">AI Consulting &amp; Implementation</Link></li>
+                <li><Link href="/#services" className="inline-block py-1 hover:text-white transition-colors">Business Process Automation</Link></li>
+                <li><Link href="/#services" className="inline-block py-1 hover:text-white transition-colors">Customer &amp; Sales Automation</Link></li>
+                <li><Link href="/#services" className="inline-block py-1 hover:text-white transition-colors">Websites &amp; Digital Solutions</Link></li>
               </ul>
             </div>
             <div>
               <p className="text-white text-sm font-semibold mb-3">Company</p>
-              <ul className="space-y-2 text-sm">
-                <li><Link href="/#process" className="hover:text-white transition-colors">How We Work</Link></li>
-                <li><Link href="/#pricing" className="hover:text-white transition-colors">Starter Services</Link></li>
-                <li><Link href="/#about" className="hover:text-white transition-colors">About</Link></li>
-                <li><Link href="/#faq" className="hover:text-white transition-colors">FAQ</Link></li>
-                <li><Link href="/#contact" className="hover:text-white transition-colors">Free Consultation</Link></li>
-                <li><Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
+              <ul className="space-y-1 text-sm">
+                <li><Link href="/#process" className="inline-block py-1 hover:text-white transition-colors">How We Work</Link></li>
+                <li><Link href="/#approach" className="inline-block py-1 hover:text-white transition-colors">Custom Project Quotes</Link></li>
+                <li><Link href="/#about" className="inline-block py-1 hover:text-white transition-colors">About</Link></li>
+                <li><Link href="/#faq" className="inline-block py-1 hover:text-white transition-colors">FAQ</Link></li>
+                <li><Link href="/#contact" className="inline-block py-1 hover:text-white transition-colors">Request a Free Consultation</Link></li>
+                <li><Link href="/privacy" className="inline-block py-1 hover:text-white transition-colors">Privacy Policy</Link></li>
               </ul>
             </div>
           </div>
