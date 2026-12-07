@@ -6,7 +6,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 const SITE_URL = "https://wardconsultingco.com";
 const DESCRIPTION =
-  "Ward Consulting helps small businesses in Murfreesboro, Smyrna, Nashville and Middle Tennessee use AI and automation to cut repetitive work, improve customer experience and run more efficiently.";
+  "Ward Consulting helps small businesses in Murfreesboro, Smyrna, Nashville and across Middle Tennessee — and businesses anywhere, remotely — use AI and automation to cut repetitive work, improve customer experience and run more efficiently.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Ward Consulting | AI Consulting & Business Automation",
     description:
-      "Smarter systems. Less busywork. Practical AI and automation for small businesses across Middle Tennessee.",
+      "Smarter systems. Less busywork. Practical AI and automation for small businesses in Middle Tennessee and remotely.",
     url: SITE_URL,
     siteName: "Ward Consulting",
     locale: "en_US",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: "Ward Consulting | AI Consulting & Business Automation",
     description:
-      "Smarter systems. Less busywork. Practical AI and automation for small businesses across Middle Tennessee.",
+      "Smarter systems. Less busywork. Practical AI and automation for small businesses in Middle Tennessee and remotely.",
   },
 };
 

@@ -22,6 +22,8 @@ export default function About() {
             Chase Ward · Founder
             <br />
             Based in Middle Tennessee
+            <br />
+            Working with clients anywhere, remotely
           </p>
         </Reveal>
 
@@ -36,7 +38,7 @@ export default function About() {
               I&apos;m Chase Ward. Ward Consulting is a one-person practice, which means the person you talk to on the first call is the same person who does the work.
             </p>
             <p>
-              My background is in B2B software sales, business process improvement, financial operations and technology implementation — and more recently, building software with AI tools. Across all of it, the lesson has been the same: technology only helps when it fits the way a business actually runs.
+              My background is in B2B software sales, business process improvement, financial operations and technology implementation. For more than three years, I&apos;ve also been building automations and software with AI. Across all of it, the lesson has been the same: technology only helps when it fits the way a business actually runs.
             </p>
             <p>
               That&apos;s why I start with your business, not with a tool. I&apos;ll explain your options in plain English, tell you honestly when something isn&apos;t worth it, and build what makes sense — whether that&apos;s AI training for your team, an automated workflow, a website, or some combination.

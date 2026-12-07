@@ -40,6 +40,11 @@ const faqs = [
       "Often, yes. We prefer to build around what you already have — like Google Workspace, your current website or your existing forms — rather than asking you to switch. Whether two specific tools can be connected depends on what those tools allow, and we'll tell you honestly if something isn't feasible.",
   },
   {
+    question: "Do you only work with businesses in Middle Tennessee?",
+    answer:
+      "No. Middle Tennessee is home base, and local businesses can meet in person, but most of the work — consultations, training and building automations — can be done remotely. If your business is somewhere else, we're still glad to help.",
+  },
+  {
     question: "Do you still build websites?",
     answer:
       "Yes. We build clean, professional websites and landing pages with lead forms connected to your follow-up system. A website can be a project on its own or part of a broader engagement.",

@@ -12,7 +12,7 @@ export default function Hero() {
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         <div className="lg:col-span-7">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-6">
-            AI Consulting &amp; Business Automation · Middle Tennessee
+            AI Consulting &amp; Business Automation · Middle Tennessee &amp; Remote
           </p>
 
           <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold text-ink leading-[1.08] tracking-tight mb-6">
@@ -20,7 +20,7 @@ export default function Hero() {
           </h1>
 
           <p className="text-lg sm:text-xl text-slate-600 max-w-xl mb-10 leading-relaxed">
-            Ward Consulting helps small businesses in Murfreesboro, Smyrna, Nashville and the surrounding area put AI and automation to work on the repetitive tasks that eat up your week — explained in plain English, and set up for you.
+            Ward Consulting helps small businesses in Murfreesboro, Smyrna, Nashville and the surrounding area put AI and automation to work on the repetitive tasks that eat up your week — explained in plain English, and set up for you. Not local? I work with businesses anywhere remotely.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3">

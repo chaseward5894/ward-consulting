@@ -139,7 +139,7 @@ export async function POST(req: NextRequest) {
           </p>
           <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 24px 0;" />
           <p style="color: #0f172a; font-weight: 600; margin-bottom: 4px;">Ward Consulting</p>
-          <p style="color: #64748b; margin-top: 0; font-size: 14px;">AI Consulting &amp; Business Automation for Small Businesses in Middle Tennessee</p>
+          <p style="color: #64748b; margin-top: 0; font-size: 14px;">AI Consulting &amp; Business Automation · Middle Tennessee &amp; Remote</p>
         </div>
       `,
     });

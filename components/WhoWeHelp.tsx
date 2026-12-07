@@ -32,12 +32,16 @@ export default function WhoWeHelp() {
         <div className="lg:col-span-5">
           <SectionHeader
             eyebrow="Who we help"
-            title="Small businesses across Middle Tennessee"
-            intro="Our clients are owner-operated businesses and small teams, usually 1–25 people. You're great at what you do — you just don't have a technology team, and you shouldn't need one."
+            title="Small businesses in Middle Tennessee — and beyond"
+            intro="Our clients are owner-operated businesses and small teams, usually 1–50 people. You're great at what you do — you just don't have a technology team, and you shouldn't need one."
           />
           <div className="-mt-4">
             <p className="text-sm font-semibold text-ink mb-3">Serving</p>
             <p className="text-sm text-slate-600 leading-relaxed">{areas.join(" · ")}</p>
+            <p className="text-sm font-semibold text-ink mt-6 mb-3">Outside the area?</p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Most of the work — consultations, training and building automations — can be done remotely, so I&apos;m glad to help businesses anywhere.
+            </p>
           </div>
         </div>
 
