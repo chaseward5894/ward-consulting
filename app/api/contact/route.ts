@@ -18,6 +18,22 @@ import {
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+// Sends from our own domain once it's verified in Resend. Until then Resend rejects it,
+// and we fall back to Resend's shared test sender, which can only reach the account owner.
+const FROM = "Ward Consulting <hello@wardconsultingco.com>";
+const FALLBACK_FROM = "Ward Consulting <onboarding@resend.dev>";
+
+type EmailPayload = Omit<Parameters<typeof resend.emails.send>[0], "from">;
+
+async function sendEmail(payload: EmailPayload) {
+  const result = await resend.emails.send({ ...payload, from: FROM } as Parameters<typeof resend.emails.send>[0]);
+  const err = result.error as { statusCode?: number; message?: string } | null;
+  if (err?.statusCode === 403 && /domain/i.test(err.message ?? "")) {
+    return resend.emails.send({ ...payload, from: FALLBACK_FROM } as Parameters<typeof resend.emails.send>[0]);
+  }
+  return result;
+}
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Form values are interpolated into email HTML, so escape them first
@@ -154,8 +170,7 @@ export async function POST(req: NextRequest) {
         : safe.website || "—";
 
     // Send notification email to Ward Consulting
-    const notification = await resend.emails.send({
-      from: "Ward Consulting <onboarding@resend.dev>",
+    const notification = await sendEmail({
       to: process.env.NOTIFICATION_EMAIL!,
       replyTo: body.email,
       subject: `New lead: ${body.businessName} (${body.serviceInterest})`,
@@ -184,9 +199,10 @@ export async function POST(req: NextRequest) {
     }
 
     // Send confirmation email to the customer
-    const confirmation = await resend.emails.send({
-      from: "Ward Consulting <onboarding@resend.dev>",
+    const confirmation = await sendEmail({
       to: body.email,
+      // The confirmation invites customers to reply, so replies go to the real inbox
+      replyTo: process.env.NOTIFICATION_EMAIL,
       subject: "Got it — we'll be in touch soon",
       html: `
         <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 24px;">
