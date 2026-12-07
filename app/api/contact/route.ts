@@ -1,28 +1,75 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
+import {
+  type ContactFormData,
+  emptyContactForm,
+  fieldLimits,
+  serviceInterests,
+} from "@/lib/contact";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-interface ContactFormData {
-  name: string;
-  businessName: string;
-  email: string;
-  phone: string;
-  website: string;
-  businessType: string;
-  problem: string;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Form values are interpolated into email HTML, so escape them first
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function isHttpUrl(value: string) {
+  try {
+    const { protocol } = new URL(value);
+    return protocol === "http:" || protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+function badRequest(error: string) {
+  return NextResponse.json({ error }, { status: 400 });
 }
 
 export async function POST(req: NextRequest) {
   try {
-    const body: ContactFormData = await req.json();
+    let raw: Record<string, unknown>;
+    try {
+      raw = await req.json();
+    } catch {
+      return badRequest("Invalid request body");
+    }
+    if (!raw || typeof raw !== "object") {
+      return badRequest("Invalid request body");
+    }
+
+    // Keep only known fields, as trimmed strings
+    const body = { ...emptyContactForm };
+    for (const key of Object.keys(emptyContactForm) as (keyof ContactFormData)[]) {
+      const value = raw[key];
+      body[key] = typeof value === "string" ? value.trim() : "";
+    }
 
     const { name, businessName, email, businessType, problem } = body;
     if (!name || !businessName || !email || !businessType || !problem) {
-      return NextResponse.json(
-        { error: "Missing required fields" },
-        { status: 400 }
-      );
+      return badRequest("Missing required fields");
+    }
+    if (!EMAIL_PATTERN.test(email)) {
+      return badRequest("Invalid email address");
+    }
+    for (const key of Object.keys(fieldLimits) as (keyof ContactFormData)[]) {
+      if (body[key].length > fieldLimits[key]) {
+        return badRequest(`Field too long: ${key}`);
+      }
+    }
+    // Older cached copies of the form don't send serviceInterest, so don't reject them
+    if (!body.serviceInterest) {
+      body.serviceInterest = "Not specified";
+    } else if (!(serviceInterests as readonly string[]).includes(body.serviceInterest)) {
+      return badRequest("Invalid service selection");
     }
 
     // Log to terminal (always useful for debugging)
@@ -33,66 +80,85 @@ export async function POST(req: NextRequest) {
     console.log(`Phone:         ${body.phone || "(not provided)"}`);
     console.log(`Website:       ${body.website || "(not provided)"}`);
     console.log(`Business Type: ${body.businessType}`);
+    console.log(`Help Needed:   ${body.serviceInterest}`);
     console.log(`Problem:       ${body.problem}`);
     console.log(`Submitted at:  ${new Date().toISOString()}`);
     console.log("=================================================\n");
 
+    const safe = Object.fromEntries(
+      Object.entries(body).map(([key, value]) => [key, escapeHtml(value)])
+    ) as unknown as ContactFormData;
+    const websiteCell =
+      body.website && isHttpUrl(body.website)
+        ? `<a href="${safe.website}" style="color: #1d4ed8;">${safe.website}</a>`
+        : safe.website || "—";
+
     // Send notification email to Ward Consulting
-    await resend.emails.send({
+    const notification = await resend.emails.send({
       from: "Ward Consulting <onboarding@resend.dev>",
       to: process.env.NOTIFICATION_EMAIL!,
-      subject: `New lead: ${body.businessName} (${body.businessType})`,
+      replyTo: body.email,
+      subject: `New lead: ${body.businessName} (${body.serviceInterest})`,
       html: `
         <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 24px;">
-          <h2 style="color: #1e293b; margin-bottom: 4px;">New Lead Submission</h2>
-          <p style="color: #64748b; margin-top: 0;">Submitted at ${new Date().toLocaleString()}</p>
+          <h2 style="color: #0f172a; margin-bottom: 4px;">New Consultation Request</h2>
+          <p style="color: #64748b; margin-top: 0;">Submitted at ${new Date().toLocaleString("en-US", { timeZone: "America/Chicago" })} (Central)</p>
           <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 20px 0;" />
           <table style="width: 100%; border-collapse: collapse;">
-            <tr><td style="padding: 8px 0; color: #64748b; width: 140px;">Name</td><td style="padding: 8px 0; color: #1e293b; font-weight: 600;">${body.name}</td></tr>
-            <tr><td style="padding: 8px 0; color: #64748b;">Business</td><td style="padding: 8px 0; color: #1e293b; font-weight: 600;">${body.businessName}</td></tr>
-            <tr><td style="padding: 8px 0; color: #64748b;">Business Type</td><td style="padding: 8px 0; color: #1e293b;">${body.businessType}</td></tr>
-            <tr><td style="padding: 8px 0; color: #64748b;">Email</td><td style="padding: 8px 0;"><a href="mailto:${body.email}" style="color: #2563eb;">${body.email}</a></td></tr>
-            <tr><td style="padding: 8px 0; color: #64748b;">Phone</td><td style="padding: 8px 0; color: #1e293b;">${body.phone || "—"}</td></tr>
-            <tr><td style="padding: 8px 0; color: #64748b;">Website</td><td style="padding: 8px 0;"><a href="${body.website}" style="color: #2563eb;">${body.website || "—"}</a></td></tr>
+            <tr><td style="padding: 8px 0; color: #64748b; width: 140px;">Help Needed</td><td style="padding: 8px 0; color: #0f172a; font-weight: 600;">${safe.serviceInterest}</td></tr>
+            <tr><td style="padding: 8px 0; color: #64748b;">Name</td><td style="padding: 8px 0; color: #0f172a; font-weight: 600;">${safe.name}</td></tr>
+            <tr><td style="padding: 8px 0; color: #64748b;">Business</td><td style="padding: 8px 0; color: #0f172a; font-weight: 600;">${safe.businessName}</td></tr>
+            <tr><td style="padding: 8px 0; color: #64748b;">Business Type</td><td style="padding: 8px 0; color: #0f172a;">${safe.businessType}</td></tr>
+            <tr><td style="padding: 8px 0; color: #64748b;">Email</td><td style="padding: 8px 0;"><a href="mailto:${safe.email}" style="color: #1d4ed8;">${safe.email}</a></td></tr>
+            <tr><td style="padding: 8px 0; color: #64748b;">Phone</td><td style="padding: 8px 0; color: #0f172a;">${safe.phone || "—"}</td></tr>
+            <tr><td style="padding: 8px 0; color: #64748b;">Website</td><td style="padding: 8px 0;">${websiteCell}</td></tr>
           </table>
           <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 20px 0;" />
-          <p style="color: #64748b; margin-bottom: 4px;">Problem they're trying to solve:</p>
-          <p style="color: #1e293b; background: #f8fafc; padding: 16px; border-radius: 8px; border-left: 4px solid #2563eb; margin-top: 8px;">${body.problem}</p>
+          <p style="color: #64748b; margin-bottom: 4px;">Their business challenge:</p>
+          <p style="color: #0f172a; background: #f8fafc; padding: 16px; border-radius: 8px; border-left: 4px solid #1d4ed8; margin-top: 8px; white-space: pre-wrap;">${safe.problem}</p>
         </div>
       `,
     });
+    if (notification.error) {
+      console.error("Resend notification error:", notification.error);
+    }
 
     // Send confirmation email to the customer
-    await resend.emails.send({
+    const confirmation = await resend.emails.send({
       from: "Ward Consulting <onboarding@resend.dev>",
       to: body.email,
       subject: "Got it — we'll be in touch soon",
       html: `
         <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 24px;">
-          <h2 style="color: #1e293b;">Thanks for reaching out, ${body.name}.</h2>
+          <h2 style="color: #0f172a;">Thanks for reaching out, ${safe.name}.</h2>
           <p style="color: #475569; line-height: 1.6;">
-            We received your info and will follow up within one business day to schedule a quick call.
+            We received your request and will follow up within one business day to schedule your free consultation.
           </p>
           <p style="color: #475569; line-height: 1.6;">
-            In the meantime, if you have any questions feel free to reply directly to this email.
+            In the meantime, if you have any questions or want to add details, feel free to reply directly to this email.
           </p>
           <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 24px 0;" />
-          <p style="color: #1e293b; font-weight: 600; margin-bottom: 4px;">Ward Consulting</p>
-          <p style="color: #64748b; margin-top: 0; font-size: 14px;">Lead Response &amp; Google Review Automation for Local Service Businesses</p>
+          <p style="color: #0f172a; font-weight: 600; margin-bottom: 4px;">Ward Consulting</p>
+          <p style="color: #64748b; margin-top: 0; font-size: 14px;">AI Consulting &amp; Business Automation for Small Businesses in Middle Tennessee</p>
         </div>
       `,
     });
+    if (confirmation.error) {
+      console.error("Resend confirmation error:", confirmation.error);
+    }
 
-    // Log submission to Google Sheets via Apps Script (GET with URL params to avoid redirect issue)
+    // Log submission to Google Sheets via Apps Script (GET with URL params to avoid redirect issue).
+    // serviceInterest is a new param; the original seven keep their names so the existing script still maps them.
     try {
       const params = new URLSearchParams({
         name: body.name,
         businessName: body.businessName,
         email: body.email,
-        phone: body.phone || "",
-        website: body.website || "",
+        phone: body.phone,
+        website: body.website,
         businessType: body.businessType,
         problem: body.problem,
+        serviceInterest: body.serviceInterest,
       });
       const sheetsRes = await fetch(
         `${process.env.GOOGLE_SHEETS_WEBHOOK_URL}?${params.toString()}`,

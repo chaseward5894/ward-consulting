@@ -1,7 +1,44 @@
 @import "tailwindcss";
 
+@theme {
+  --color-ink: #0f172a;
+  --color-paper: #fafaf8;
+  --color-accent: #1d4ed8;
+  --color-accent-soft: #eff4ff;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Scroll-reveal: content is visible by default and only animates once JS marks it */
+.reveal {
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal[data-hidden="true"] {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .reveal[data-hidden="true"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

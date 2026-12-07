@@ -1,53 +1,79 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+
+const links = [
+  { href: "/#services", label: "Services" },
+  { href: "/#examples", label: "Examples" },
+  { href: "/#process", label: "How We Work" },
+  { href: "/#about", label: "About" },
+  { href: "/#faq", label: "FAQ" },
+];
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-slate-100 shadow-sm">
+    <nav
+      aria-label="Main"
+      className={`fixed top-0 left-0 right-0 z-50 bg-paper/90 backdrop-blur border-b transition-colors ${
+        scrolled || menuOpen ? "border-slate-200" : "border-transparent"
+      }`}
+    >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <a href="#" className="text-xl font-bold text-slate-900 tracking-tight">
-            Ward <span className="text-blue-600">Consulting</span>
-          </a>
+          <Link href="/" className="flex flex-col leading-none">
+            <span className="text-lg font-bold text-ink tracking-tight">
+              Ward <span className="text-accent">Consulting</span>
+            </span>
+            <span className="hidden sm:block text-[10px] font-medium uppercase tracking-[0.14em] text-slate-500 mt-1">
+              AI Consulting &amp; Business Automation
+            </span>
+          </Link>
 
           {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-8">
-            <a href="#how-it-works" className="text-sm text-slate-600 hover:text-slate-900 transition-colors">
-              How It Works
-            </a>
-            <a href="#package" className="text-sm text-slate-600 hover:text-slate-900 transition-colors">
-              Pricing
-            </a>
-            <a href="#about" className="text-sm text-slate-600 hover:text-slate-900 transition-colors">
-              About
-            </a>
-            <a href="#faq" className="text-sm text-slate-600 hover:text-slate-900 transition-colors">
-              FAQ
-            </a>
-            <a
-              href="#contact"
-              className="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2 rounded-lg transition-colors"
+          <div className="hidden md:flex items-center gap-7">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-sm text-slate-600 hover:text-ink transition-colors"
+              >
+                {link.label}
+              </Link>
+            ))}
+            <Link
+              href="/#contact"
+              className="bg-ink hover:bg-slate-800 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors"
             >
-              Get a Free Audit
-            </a>
+              Free Consultation
+            </Link>
           </div>
 
           {/* Mobile hamburger */}
           <button
-            className="md:hidden p-2 text-slate-600 hover:text-slate-900"
+            className="md:hidden p-2 -mr-2 text-slate-600 hover:text-ink"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
           >
             {menuOpen ? (
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             ) : (
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
               </svg>
             )}
@@ -57,26 +83,24 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden bg-white border-t border-slate-100 px-4 py-4 space-y-3">
-          <a href="#how-it-works" className="block text-sm text-slate-600 hover:text-slate-900" onClick={() => setMenuOpen(false)}>
-            How It Works
-          </a>
-          <a href="#package" className="block text-sm text-slate-600 hover:text-slate-900" onClick={() => setMenuOpen(false)}>
-            Pricing
-          </a>
-          <a href="#about" className="block text-sm text-slate-600 hover:text-slate-900" onClick={() => setMenuOpen(false)}>
-            About
-          </a>
-          <a href="#faq" className="block text-sm text-slate-600 hover:text-slate-900" onClick={() => setMenuOpen(false)}>
-            FAQ
-          </a>
-          <a
-            href="#contact"
-            className="block bg-blue-600 text-white text-sm font-semibold px-5 py-2 rounded-lg text-center"
+        <div id="mobile-menu" className="md:hidden bg-paper border-t border-slate-200 px-4 py-4 space-y-1">
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="block py-2 text-base text-slate-700 hover:text-ink"
+              onClick={() => setMenuOpen(false)}
+            >
+              {link.label}
+            </Link>
+          ))}
+          <Link
+            href="/#contact"
+            className="block mt-3 bg-ink text-white text-sm font-semibold px-5 py-3 rounded-lg text-center"
             onClick={() => setMenuOpen(false)}
           >
-            Get a Free Audit
-          </a>
+            Book a Free Consultation
+          </Link>
         </div>
       )}
     </nav>

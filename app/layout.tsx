@@ -2,20 +2,60 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+
+const SITE_URL = "https://wardconsultingco.com";
+const DESCRIPTION =
+  "Ward Consulting helps small businesses in Murfreesboro, Smyrna, Nashville and Middle Tennessee use AI and automation to cut repetitive work, improve customer experience and run more efficiently.";
 
 export const metadata: Metadata = {
-  title: "Ward Consulting | Lead Response & Google Review Automation for Local Service Businesses",
-  description:
-    "Ward Consulting helps small service businesses automate lead follow-up and Google review requests — so you stop losing leads and start getting more reviews without extra admin work.",
+  metadataBase: new URL(SITE_URL),
+  title: "Ward Consulting | AI Consulting & Business Automation in Middle Tennessee",
+  description: DESCRIPTION,
   keywords:
-    "lead response automation, Google review automation, local service business, electrician, HVAC, plumber, roofer, landscaper, small business consulting",
+    "AI consulting, business automation, small business AI, workflow automation, AI training, ChatGPT training, lead response automation, Google review automation, small business websites, Murfreesboro, Smyrna, Nashville, Middle Tennessee",
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Ward Consulting | Automation for Local Service Businesses",
+    title: "Ward Consulting | AI Consulting & Business Automation",
     description:
-      "Stop losing leads. Start getting more reviews. Ward Consulting sets up simple automations for small service businesses.",
+      "Smarter systems. Less busywork. Practical AI and automation for small businesses across Middle Tennessee.",
+    url: SITE_URL,
+    siteName: "Ward Consulting",
+    locale: "en_US",
     type: "website",
   },
+  twitter: {
+    card: "summary",
+    title: "Ward Consulting | AI Consulting & Business Automation",
+    description:
+      "Smarter systems. Less busywork. Practical AI and automation for small businesses across Middle Tennessee.",
+  },
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Ward Consulting",
+  legalName: "Ward Consulting LLC",
+  url: SITE_URL,
+  description: DESCRIPTION,
+  telephone: "+1-615-663-9319",
+  email: "wardconsulting99@gmail.com",
+  image: `${SITE_URL}/chase.jpg`,
+  founder: { "@type": "Person", name: "Chase Ward" },
+  areaServed: [
+    { "@type": "City", name: "Murfreesboro, TN" },
+    { "@type": "City", name: "Smyrna, TN" },
+    { "@type": "City", name: "Nashville, TN" },
+    { "@type": "AdministrativeArea", name: "Middle Tennessee" },
+  ],
+  knowsAbout: [
+    "AI consulting",
+    "AI training",
+    "Business process automation",
+    "Customer and sales automation",
+    "Website development",
+  ],
 };
 
 export default function RootLayout({
@@ -24,8 +64,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className={`${inter.className} bg-slate-50 text-slate-800 antialiased`}>
+    <html lang="en" className={inter.variable}>
+      <body className="font-sans bg-paper text-slate-800 antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         {children}
       </body>
     </html>

@@ -1,35 +1,32 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
-
-const businessTypes = [
-  "Electrician",
-  "Roofer",
-  "HVAC / Heating & Cooling",
-  "Plumber",
-  "Landscaper",
-  "Cleaning Service",
-  "Handyman",
-  "Painter",
-  "Concrete / Masonry",
-  "Pest Control",
-  "Tree Service",
-  "Other",
-];
+import {
+  businessTypes,
+  emptyContactForm,
+  fieldLimits,
+  serviceInterests,
+} from "@/lib/contact";
 
 type FormStatus = "idle" | "loading" | "success" | "error";
 
+const inputClass =
+  "w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-base sm:text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent";
+const labelClass = "block text-sm font-medium text-slate-700 mb-1.5";
+
+function Required() {
+  return (
+    <span className="text-red-600" aria-hidden="true">
+      {" "}*
+    </span>
+  );
+}
+
 export default function Contact() {
   const [status, setStatus] = useState<FormStatus>("idle");
-  const [form, setForm] = useState({
-    name: "",
-    businessName: "",
-    email: "",
-    phone: "",
-    website: "",
-    businessType: "",
-    problem: "",
-  });
+  const [errorMessage, setErrorMessage] = useState("");
+  const [form, setForm] = useState(emptyContactForm);
 
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -40,6 +37,7 @@ export default function Contact() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setStatus("loading");
+    setErrorMessage("");
 
     try {
       const res = await fetch("/api/contact", {
@@ -48,196 +46,277 @@ export default function Contact() {
         body: JSON.stringify(form),
       });
 
-      if (!res.ok) throw new Error("Request failed");
+      if (!res.ok) {
+        const data = await res.json().catch(() => null);
+        // Validation errors are safe to show; anything else gets the generic message
+        if (res.status === 400 && data?.error) setErrorMessage(data.error);
+        throw new Error("Request failed");
+      }
 
       setStatus("success");
-      setForm({
-        name: "",
-        businessName: "",
-        email: "",
-        phone: "",
-        website: "",
-        businessType: "",
-        problem: "",
-      });
+      setForm(emptyContactForm);
     } catch {
       setStatus("error");
     }
   }
 
   return (
-    <section className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-100" id="contact">
-      <div className="max-w-2xl mx-auto">
-        <div className="text-center mb-12">
-          <span className="inline-block bg-blue-50 text-blue-700 text-sm font-semibold px-4 py-1.5 rounded-full mb-4">
-            Get in Touch
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
-            Get a free workflow audit
+    <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-paper" id="contact">
+      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div className="lg:col-span-5">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-4">Get in touch</p>
+          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight leading-tight text-ink mb-4">
+            Free AI &amp; Automation Consultation
           </h2>
-          <p className="text-lg text-slate-600">
-            Fill out the form below and we'll reach out to schedule a quick call. No pressure — just a conversation about your business and whether this is a good fit.
+          <p className="text-lg text-slate-600 leading-relaxed mb-8">
+            Tell us a little about your business and what&apos;s taking up too much of your time. We&apos;ll follow up within one business day to set up a conversation — no pressure, and no obligation.
+          </p>
+          <ul className="space-y-3 text-sm text-slate-600 mb-10">
+            {[
+              "A conversation about your business, not a sales pitch",
+              "Honest advice on what's worth doing — and what isn't",
+              "A clear next step if it makes sense to work together",
+            ].map((item) => (
+              <li key={item} className="flex gap-3">
+                <svg className="w-5 h-5 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                </svg>
+                {item}
+              </li>
+            ))}
+          </ul>
+          <p className="text-sm text-slate-500">
+            Prefer to talk now? Call{" "}
+            <a href="tel:6156639319" className="text-ink font-medium underline underline-offset-4">
+              (615) 663-9319
+            </a>{" "}
+            or email{" "}
+            <a href="mailto:wardconsulting99@gmail.com" className="text-ink font-medium underline underline-offset-4 whitespace-nowrap">
+              wardconsulting99@gmail.com
+            </a>
+            .
           </p>
         </div>
 
-        {status === "success" ? (
-          <div className="bg-green-50 border border-green-200 rounded-2xl p-10 text-center">
-            <div className="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <svg className="w-7 h-7 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-              </svg>
-            </div>
-            <h3 className="text-xl font-bold text-slate-900 mb-2">Got it — thanks!</h3>
-            <p className="text-slate-600">
-              We received your info and will be in touch within one business day.
-            </p>
-          </div>
-        ) : (
-          <form
-            onSubmit={handleSubmit}
-            className="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm space-y-5"
-          >
-            {/* Name + Business Name */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1.5" htmlFor="name">
-                  Your Name <span className="text-red-500">*</span>
-                </label>
-                <input
-                  id="name"
-                  name="name"
-                  type="text"
-                  required
-                  value={form.name}
-                  onChange={handleChange}
-                  placeholder="John Smith"
-                  className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                />
+        <div className="lg:col-span-7">
+          {status === "success" ? (
+            <div role="status" className="bg-white border border-slate-200 rounded-2xl p-10 text-center">
+              <div className="w-12 h-12 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg className="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                </svg>
               </div>
-              <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1.5" htmlFor="businessName">
-                  Business Name <span className="text-red-500">*</span>
-                </label>
-                <input
-                  id="businessName"
-                  name="businessName"
-                  type="text"
-                  required
-                  value={form.businessName}
-                  onChange={handleChange}
-                  placeholder="Smith Electric LLC"
-                  className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                />
-              </div>
-            </div>
-
-            {/* Email + Phone */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1.5" htmlFor="email">
-                  Email Address <span className="text-red-500">*</span>
-                </label>
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  required
-                  value={form.email}
-                  onChange={handleChange}
-                  placeholder="john@smithelectric.com"
-                  className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1.5" htmlFor="phone">
-                  Phone Number
-                </label>
-                <input
-                  id="phone"
-                  name="phone"
-                  type="tel"
-                  value={form.phone}
-                  onChange={handleChange}
-                  placeholder="(555) 555-5555"
-                  className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                />
-              </div>
-            </div>
-
-            {/* Website */}
-            <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1.5" htmlFor="website">
-                Business Website
-              </label>
-              <input
-                id="website"
-                name="website"
-                type="url"
-                value={form.website}
-                onChange={handleChange}
-                placeholder="https://smithelectric.com"
-                className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              />
-            </div>
-
-            {/* Business type */}
-            <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1.5" htmlFor="businessType">
-                Business Type <span className="text-red-500">*</span>
-              </label>
-              <select
-                id="businessType"
-                name="businessType"
-                required
-                value={form.businessType}
-                onChange={handleChange}
-                className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white"
-              >
-                <option value="">Select your trade...</option>
-                {businessTypes.map((type) => (
-                  <option key={type} value={type}>
-                    {type}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {/* Problem description */}
-            <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1.5" htmlFor="problem">
-                What follow-up or lead response problem are you trying to fix? <span className="text-red-500">*</span>
-              </label>
-              <textarea
-                id="problem"
-                name="problem"
-                required
-                rows={4}
-                value={form.problem}
-                onChange={handleChange}
-                placeholder="E.g. We miss leads because we're on jobs all day, or we never remember to ask for Google reviews after a job..."
-                className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
-              />
-            </div>
-
-            {status === "error" && (
-              <p className="text-red-500 text-sm text-center">
-                Something went wrong. Please try again or email us directly.
+              <h3 className="text-xl font-semibold text-ink mb-2">Got it — thanks!</h3>
+              <p className="text-slate-600">
+                We received your request and will be in touch within one business day. A confirmation is on its way to your inbox.
               </p>
-            )}
-
-            <button
-              type="submit"
-              disabled={status === "loading"}
-              className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-semibold py-4 rounded-xl text-base transition-colors"
+            </div>
+          ) : (
+            <form
+              onSubmit={handleSubmit}
+              className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6"
             >
-              {status === "loading" ? "Sending..." : "Send My Info"}
-            </button>
+              {/* What kind of help */}
+              <fieldset>
+                <legend className={labelClass}>
+                  What kind of help are you looking for?
+                  <Required />
+                </legend>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-1">
+                  {serviceInterests.map((option) => (
+                    <label
+                      key={option}
+                      className={`flex items-center gap-3 border rounded-xl px-4 py-3 text-sm cursor-pointer transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent ${
+                        form.serviceInterest === option
+                          ? "border-accent bg-accent-soft text-ink"
+                          : "border-slate-300 text-slate-700 hover:border-slate-400"
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="serviceInterest"
+                        value={option}
+                        required
+                        checked={form.serviceInterest === option}
+                        onChange={handleChange}
+                        className="accent-[var(--color-accent)]"
+                      />
+                      {option}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
 
-            <p className="text-center text-xs text-slate-400">
-              We'll follow up within one business day. No spam, ever.
-            </p>
-          </form>
-        )}
+              {/* Problem description */}
+              <div>
+                <label className={labelClass} htmlFor="problem">
+                  What&apos;s your business challenge?
+                  <Required />
+                </label>
+                <p id="problem-hint" className="text-xs text-slate-500 mb-2">
+                  Describe it in plain English — no technical terms needed.
+                </p>
+                <textarea
+                  id="problem"
+                  name="problem"
+                  required
+                  rows={5}
+                  maxLength={fieldLimits.problem}
+                  aria-describedby="problem-hint"
+                  value={form.problem}
+                  onChange={handleChange}
+                  placeholder="E.g. We spend hours every week answering the same customer emails, or leads come in while we're on jobs and we don't get back to them fast enough..."
+                  className={`${inputClass} resize-y`}
+                />
+              </div>
+
+              {/* Name + Business Name */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label className={labelClass} htmlFor="name">
+                    Your Name
+                    <Required />
+                  </label>
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    required
+                    autoComplete="name"
+                    maxLength={fieldLimits.name}
+                    value={form.name}
+                    onChange={handleChange}
+                    placeholder="John Smith"
+                    className={inputClass}
+                  />
+                </div>
+                <div>
+                  <label className={labelClass} htmlFor="businessName">
+                    Business Name
+                    <Required />
+                  </label>
+                  <input
+                    id="businessName"
+                    name="businessName"
+                    type="text"
+                    required
+                    autoComplete="organization"
+                    maxLength={fieldLimits.businessName}
+                    value={form.businessName}
+                    onChange={handleChange}
+                    placeholder="Smith Electric LLC"
+                    className={inputClass}
+                  />
+                </div>
+              </div>
+
+              {/* Email + Phone */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label className={labelClass} htmlFor="email">
+                    Email Address
+                    <Required />
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    maxLength={fieldLimits.email}
+                    value={form.email}
+                    onChange={handleChange}
+                    placeholder="john@smithelectric.com"
+                    className={inputClass}
+                  />
+                </div>
+                <div>
+                  <label className={labelClass} htmlFor="phone">
+                    Phone Number
+                  </label>
+                  <input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    autoComplete="tel"
+                    maxLength={fieldLimits.phone}
+                    value={form.phone}
+                    onChange={handleChange}
+                    placeholder="(555) 555-5555"
+                    className={inputClass}
+                  />
+                </div>
+              </div>
+
+              {/* Business type + Website */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label className={labelClass} htmlFor="businessType">
+                    Type of Business
+                    <Required />
+                  </label>
+                  <select
+                    id="businessType"
+                    name="businessType"
+                    required
+                    value={form.businessType}
+                    onChange={handleChange}
+                    className={inputClass}
+                  >
+                    <option value="">Select one...</option>
+                    {businessTypes.map((type) => (
+                      <option key={type} value={type}>
+                        {type}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className={labelClass} htmlFor="website">
+                    Business Website
+                  </label>
+                  <input
+                    id="website"
+                    name="website"
+                    type="url"
+                    autoComplete="url"
+                    maxLength={fieldLimits.website}
+                    value={form.website}
+                    onChange={handleChange}
+                    placeholder="https://smithelectric.com"
+                    className={inputClass}
+                  />
+                </div>
+              </div>
+
+              <div aria-live="polite">
+                {status === "error" && (
+                  <p className="text-red-600 text-sm text-center">
+                    {errorMessage
+                      ? `${errorMessage}. Please check the form and try again.`
+                      : "Something went wrong. Please try again, or call or email us directly."}
+                  </p>
+                )}
+              </div>
+
+              <button
+                type="submit"
+                disabled={status === "loading"}
+                className="w-full bg-ink hover:bg-slate-800 disabled:bg-slate-500 text-white font-semibold py-4 rounded-xl text-base transition-colors"
+              >
+                {status === "loading" ? "Sending..." : "Request My Free Consultation"}
+              </button>
+
+              <p className="text-center text-xs text-slate-500">
+                We&apos;ll follow up within one business day. No spam, ever. See our{" "}
+                <Link href="/privacy" className="underline underline-offset-2 hover:text-ink">
+                  privacy policy
+                </Link>
+                .
+              </p>
+            </form>
+          )}
+        </div>
       </div>
     </section>
   );

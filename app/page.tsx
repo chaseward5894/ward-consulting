@@ -1,11 +1,11 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Problem from "@/components/Problem";
-import Stats from "@/components/Stats";
-import HowItWorks from "@/components/HowItWorks";
+import Services from "@/components/Services";
 import Package from "@/components/Package";
-import WhoItsFor from "@/components/WhoItsFor";
-import DemoWorkflow from "@/components/DemoWorkflow";
+import Examples from "@/components/Examples";
+import HowWeWork from "@/components/HowWeWork";
+import WhoWeHelp from "@/components/WhoWeHelp";
 import About from "@/components/About";
 import FAQ from "@/components/FAQ";
 import Contact from "@/components/Contact";
@@ -18,11 +18,11 @@ export default function Home() {
       <main>
         <Hero />
         <Problem />
-        <Stats />
-        <WhoItsFor />
-        <HowItWorks />
+        <Services />
         <Package />
-        <DemoWorkflow />
+        <Examples />
+        <HowWeWork />
+        <WhoWeHelp />
         <About />
         <FAQ />
         <Contact />

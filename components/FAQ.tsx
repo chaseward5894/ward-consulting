@@ -1,47 +1,48 @@
 "use client";
 
 import { useState } from "react";
+import SectionHeader from "@/components/SectionHeader";
 
 const faqs = [
   {
-    question: "Do I need to replace my current website?",
+    question: "How much does it cost?",
     answer:
-      "No. The lead intake form can be added to your existing website, or we can set it up as a standalone page. Either way, you don't need to rebuild anything.",
+      "It depends on the project. A few common setups have fixed prices — Automation Setup is $300, a Landing Page is $400, and both together are $600. AI consulting, assessments, training and custom work are quoted individually once we understand what you need. The first consultation is free.",
   },
   {
-    question: "Can this work with my current Google account?",
+    question: "Do I need to know anything about AI or technology?",
     answer:
-      "Yes. The system is built using Google Sheets and Gmail, so as long as you have a Google account, you're set. No new accounts or subscriptions required.",
+      "No. Most of our clients aren't technical, and that's exactly who we're here for. We explain things in plain English, handle the setup, and train you on whatever you'll use day to day.",
   },
   {
-    question: "Do I need to learn complicated software?",
+    question: "Is everything you build actually AI?",
     answer:
-      "No. The only thing you interact with day-to-day is a Google Sheet where you update lead statuses. Everything else runs automatically in the background.",
+      "No, and we'll always be clear about the difference. Many of the most useful improvements are simple rule-based automations — like sending a confirmation email when a form is submitted. AI tools are useful for things like drafting, summarizing and sorting information. We recommend whichever fits the job.",
   },
   {
-    question: "Can this work with my current contact form?",
+    question: "Is my business and customer information secure?",
     answer:
-      "In many cases, yes. If your current form can send data to a webhook or Zapier, we can likely connect to it. If not, we'll build you a clean new one that works better anyway.",
+      "We use established tools from reputable providers, set accounts up in your name so you own them, and only request the access a project needs. For AI tools, we help you set clear rules about what information should never be entered. If your business has specific compliance requirements, tell us up front and we'll be honest about whether we're the right fit.",
   },
   {
-    question: "How long does setup usually take?",
+    question: "How long does implementation take?",
     answer:
-      "Most setups are completed within 7 business days after our initial call. There's no long onboarding process — we just need a bit of info about your business and we handle the rest.",
+      "Starter setups like lead response automation are usually finished within about a week of our first call. Larger automation, training or custom projects vary, and we'll give you a realistic timeline before starting.",
   },
   {
-    question: "What if I want SMS alerts later?",
+    question: "What happens after it's set up? Do you offer ongoing support?",
     answer:
-      "That's a common add-on. SMS alerts can be layered in after the initial setup. We'll talk through options depending on what tools make sense for your situation.",
+      "Every project ends with a walkthrough and simple documentation so you know how things work. Follow-up support is available after delivery, and ongoing retainer arrangements are available on request.",
   },
   {
-    question: "Can this connect to Zapier or Make?",
+    question: "Will this work with the tools I already use?",
     answer:
-      "Yes. The system is built with standard integrations in mind. If you're already using Zapier or Make for something, we can connect it. If you're not, you likely won't need to — the base setup doesn't require them.",
+      "Often, yes. We prefer to build around what you already have — like Google Workspace, your current website or your existing forms — rather than asking you to switch. Whether two specific tools can be connected depends on what those tools allow, and we'll tell you honestly if something isn't feasible.",
   },
   {
-    question: "Do you build websites too?",
+    question: "Do you still build websites?",
     answer:
-      "Yes. If you don't have a website or your current one isn't doing you any favors, we can build a clean, professional landing page for your business. It can be bundled with the automation package or set up as a standalone project. Either way, the lead form is built right into the site and connected to the automation system from day one.",
+      "Yes. We build clean, professional websites and landing pages with lead forms connected to your follow-up system. A website can be a project on its own or part of a broader engagement.",
   },
 ];
 
@@ -49,47 +50,53 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-50" id="faq">
-      <div className="max-w-3xl mx-auto">
-        <div className="text-center mb-14">
-          <span className="inline-block bg-blue-50 text-blue-700 text-sm font-semibold px-4 py-1.5 rounded-full mb-4">
-            FAQ
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
-            Common questions
-          </h2>
-          <p className="text-lg text-slate-600">
-            If you don't see your question here, just reach out — we'll give you a straight answer.
-          </p>
+    <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-y border-slate-200" id="faq">
+      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div className="lg:col-span-4">
+          <SectionHeader
+            eyebrow="FAQ"
+            title="Common questions"
+            intro="If you don't see your question here, just ask — you'll get a straight answer."
+          />
         </div>
 
-        <div className="space-y-3">
-          {faqs.map((faq, i) => (
-            <div
-              key={i}
-              className="border border-slate-200 rounded-2xl overflow-hidden"
-            >
-              <button
-                onClick={() => setOpenIndex(openIndex === i ? null : i)}
-                className="w-full flex items-center justify-between px-6 py-5 text-left hover:bg-slate-50 transition-colors"
-              >
-                <span className="font-semibold text-slate-900 pr-4">{faq.question}</span>
-                <svg
-                  className={`w-5 h-5 text-slate-400 flex-shrink-0 transition-transform ${openIndex === i ? "rotate-180" : ""}`}
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
+        <div className="lg:col-span-8 divide-y divide-slate-200 border-y border-slate-200">
+          {faqs.map((faq, i) => {
+            const open = openIndex === i;
+            return (
+              <div key={faq.question}>
+                <h3>
+                  <button
+                    onClick={() => setOpenIndex(open ? null : i)}
+                    aria-expanded={open}
+                    aria-controls={`faq-panel-${i}`}
+                    id={`faq-button-${i}`}
+                    className="w-full flex items-center justify-between gap-6 py-5 text-left"
+                  >
+                    <span className="font-medium text-ink">{faq.question}</span>
+                    <svg
+                      className={`w-5 h-5 text-slate-400 flex-shrink-0 transition-transform ${open ? "rotate-45" : ""}`}
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M12 5v14M5 12h14" />
+                    </svg>
+                  </button>
+                </h3>
+                <div
+                  id={`faq-panel-${i}`}
+                  role="region"
+                  aria-labelledby={`faq-button-${i}`}
+                  hidden={!open}
+                  className="pb-6 pr-10 text-slate-600 leading-relaxed"
                 >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
-              {openIndex === i && (
-                <div className="px-6 pb-5 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-4">
                   {faq.answer}
                 </div>
-              )}
-            </div>
-          ))}
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

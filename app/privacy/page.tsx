@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -11,16 +12,16 @@ export default function PrivacyPolicy() {
   return (
     <>
       <Navbar />
-      <main className="pt-28 pb-20 px-4 sm:px-6 lg:px-8">
+      <main className="pt-28 pb-20 px-4 sm:px-6 lg:px-8 bg-paper">
         <div className="max-w-3xl mx-auto prose prose-slate">
           <h1 className="text-3xl font-bold text-slate-900 mb-2">Privacy Policy</h1>
-          <p className="text-slate-500 text-sm mb-10">Last updated: May 2026</p>
+          <p className="text-slate-500 text-sm mb-10">Last updated: December 2026</p>
 
           <div className="space-y-8 text-slate-600 leading-relaxed">
 
             <div>
               <h2 className="text-xl font-bold text-slate-900 mb-2">1. Who We Are</h2>
-              <p>Ward Consulting is a consulting business based in Nashville, TN that helps small local service businesses set up workflow automations. This privacy policy explains how we collect and use information submitted through our website at wardconsultingco.com.</p>
+              <p>Ward Consulting LLC is an AI consulting and business automation company based in Middle Tennessee that helps small businesses use AI tools, workflow automation and websites to work more efficiently. This privacy policy explains how we collect and use information submitted through our website at wardconsultingco.com.</p>
             </div>
 
             <div>
@@ -33,7 +34,8 @@ export default function PrivacyPolicy() {
                 <li>Your phone number (optional)</li>
                 <li>Your business website (optional)</li>
                 <li>Your business type</li>
-                <li>A description of the problem you're trying to solve</li>
+                <li>The kind of help you&apos;re looking for</li>
+                <li>A description of the business challenge you&apos;re trying to solve</li>
               </ul>
               <p className="mt-3">We do not collect any payment information, and we do not use cookies for tracking or advertising.</p>
             </div>
@@ -71,7 +73,7 @@ export default function PrivacyPolicy() {
           </div>
 
           <div className="mt-12">
-            <a href="/" className="text-blue-600 hover:underline text-sm">← Back to Home</a>
+            <Link href="/" className="text-blue-600 hover:underline text-sm">← Back to Home</Link>
           </div>
         </div>
       </main>
