@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   businessTypes,
   emptyContactForm,
@@ -27,6 +27,13 @@ export default function Contact() {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [form, setForm] = useState(emptyContactForm);
+  // Spam checks: when the form appeared, and a field only bots fill in
+  const startedAt = useRef(0);
+  const [fax, setFax] = useState("");
+
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
 
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -43,13 +50,14 @@ export default function Contact() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, fax, startedAt: startedAt.current }),
       });
 
       if (!res.ok) {
         const data = await res.json().catch(() => null);
-        // Validation errors are safe to show; anything else gets the generic message
-        if (res.status === 400 && data?.error) setErrorMessage(data.error);
+        // Validation and rate-limit errors are safe to show; anything else gets the generic message
+        if (res.status === 400 && data?.error) setErrorMessage(`${data.error}. Please check the form and try again.`);
+        if (res.status === 429 && data?.error) setErrorMessage(data.error);
         throw new Error("Request failed");
       }
 
@@ -114,7 +122,7 @@ export default function Contact() {
           ) : (
             <form
               onSubmit={handleSubmit}
-              className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6"
+              className="relative bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6"
             >
               {/* What kind of help */}
               <fieldset>
@@ -289,11 +297,25 @@ export default function Contact() {
                 </div>
               </div>
 
+              {/* Honeypot — hidden from people and screen readers */}
+              <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+                <label htmlFor="fax">Fax number</label>
+                <input
+                  id="fax"
+                  name="fax"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={fax}
+                  onChange={(e) => setFax(e.target.value)}
+                />
+              </div>
+
               <div aria-live="polite">
                 {status === "error" && (
                   <p className="text-red-600 text-sm text-center">
                     {errorMessage
-                      ? `${errorMessage}. Please check the form and try again.`
+                      ? errorMessage
                       : "Something went wrong. Please try again, or call or email us directly."}
                   </p>
                 )}

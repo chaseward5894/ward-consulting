@@ -6,6 +6,15 @@ import {
   fieldLimits,
   serviceInterests,
 } from "@/lib/contact";
+import {
+  MIN_FILL_MS,
+  clientIp,
+  forget,
+  hit,
+  isDuplicate,
+  isSameOrigin,
+  sanitize,
+} from "@/lib/spam";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -34,23 +43,62 @@ function badRequest(error: string) {
   return NextResponse.json({ error }, { status: 400 });
 }
 
+function tooManyRequests() {
+  return NextResponse.json(
+    { error: "Too many requests. Please try again later, or call or email us directly." },
+    { status: 429 }
+  );
+}
+
+// Bots get the same response as a real submission, so they can't tell they were filtered
+function silentlyAccept(reason: string) {
+  console.warn(`Contact form submission dropped: ${reason}`);
+  return NextResponse.json({ success: true }, { status: 200 });
+}
+
+const MAX_BODY_BYTES = 20_000;
+
 export async function POST(req: NextRequest) {
+  let fingerprint = "";
   try {
+    if (!isSameOrigin(req.headers)) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
+
+    const text = await req.text();
+    if (text.length > MAX_BODY_BYTES) {
+      return NextResponse.json({ error: "Request too large" }, { status: 413 });
+    }
     let raw: Record<string, unknown>;
     try {
-      raw = await req.json();
+      raw = JSON.parse(text);
     } catch {
       return badRequest("Invalid request body");
     }
-    if (!raw || typeof raw !== "object") {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
       return badRequest("Invalid request body");
     }
 
-    // Keep only known fields, as trimmed strings
+    // Honeypot: a field hidden from people that bots tend to fill in
+    if (typeof raw.fax === "string" && raw.fax.trim() !== "") {
+      return silentlyAccept("honeypot");
+    }
+    // Timing: real people take more than a couple of seconds to fill in the form
+    if (typeof raw.startedAt === "number" && Date.now() - raw.startedAt < MIN_FILL_MS) {
+      return silentlyAccept("submitted too quickly");
+    }
+
+    const ip = clientIp(req.headers);
+    if (!hit("ipBurst", ip) || !hit("ipDaily", ip)) {
+      console.warn("Contact form rate limit hit for IP");
+      return tooManyRequests();
+    }
+
+    // Keep only known fields, as sanitized strings
     const body = { ...emptyContactForm };
     for (const key of Object.keys(emptyContactForm) as (keyof ContactFormData)[]) {
       const value = raw[key];
-      body[key] = typeof value === "string" ? value.trim() : "";
+      body[key] = typeof value === "string" ? sanitize(value, key === "problem") : "";
     }
 
     const { name, businessName, email, businessType, problem } = body;
@@ -70,6 +118,18 @@ export async function POST(req: NextRequest) {
       body.serviceInterest = "Not specified";
     } else if (!(serviceInterests as readonly string[]).includes(body.serviceInterest)) {
       return badRequest("Invalid service selection");
+    }
+
+    // Double clicks, retries and replays of an already-accepted submission send nothing new
+    fingerprint = `${email.toLowerCase()}|${problem.toLowerCase().replace(/\s+/g, " ")}`;
+    if (isDuplicate(fingerprint)) {
+      return silentlyAccept("duplicate");
+    }
+    // Stop the form from being used to flood one inbox, or to send email in bulk
+    if (!hit("recipientDaily", email.toLowerCase()) || !hit("globalHourly", "all")) {
+      forget(fingerprint);
+      console.warn("Contact form email limit hit");
+      return tooManyRequests();
     }
 
     // Log to terminal (always useful for debugging)
@@ -171,6 +231,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ success: true }, { status: 200 });
   } catch (err) {
+    if (fingerprint) forget(fingerprint);
     console.error("Contact form error:", err);
     return NextResponse.json(
       { error: "Internal server error" },
