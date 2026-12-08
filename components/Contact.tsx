@@ -198,7 +198,7 @@ export default function Contact() {
                   aria-describedby="problem-hint"
                   value={form.problem}
                   onChange={handleChange}
-                  placeholder="E.g. I keep hearing about AI but don't know where it would help us, or we spend hours every week answering the same customer emails..."
+                  placeholder="E.g. We'd like to use ChatGPT or Claude with our QuickBooks and email but don't know where to start, or we spend hours every week answering the same customer emails..."
                   className={`${inputClass} resize-y`}
                 />
               </div>

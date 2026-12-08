@@ -4,8 +4,11 @@ import SectionHeader from "@/components/SectionHeader";
 const aiCapabilities = [
   "AI opportunity and readiness assessments",
   "AI strategy for small businesses",
-  "Selecting and setting up the right AI tools",
-  "ChatGPT and other AI platform training",
+  "Choosing AI platforms, plugins and subscriptions",
+  "Setting up ChatGPT, Claude and other AI platforms",
+  "Connecting AI to the software you already use",
+  "Configuring plugins, permissions and workflows",
+  "ChatGPT, Claude and AI platform training",
   "Practical AI workflows for everyday tasks",
   "AI assistants and business knowledge tools, where appropriate",
   "AI-assisted reporting and operational support",
@@ -78,9 +81,12 @@ export default function Services() {
               <p className="text-slate-300 leading-relaxed mb-4">
                 We help you understand how AI can benefit your specific operations, find the places where it saves real time, recommend the right tools, and put them to work — then make sure you and your team know how to use them.
               </p>
-              <p className="text-sm text-slate-400 leading-relaxed">
+              <p className="text-sm text-slate-400 leading-relaxed mb-5">
                 Each of these is assessed and scoped for your business. What&apos;s feasible depends on your tools, your data and your goals, and we&apos;ll be straight with you about it.
               </p>
+              <a href="#ai-tools" className="inline-block py-1 text-sm font-semibold text-blue-300 underline underline-offset-4 hover:text-white">
+                See AI tools &amp; plugin setup →
+              </a>
             </div>
             <ul className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 content-start">
               {aiCapabilities.map((item) => (

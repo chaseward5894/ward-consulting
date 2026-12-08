@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 const links = [
   { href: "/#services", label: "Services" },
+  { href: "/#ai-tools", label: "AI Tools" },
   { href: "/#examples", label: "See It Working" },
   { href: "/#process", label: "How We Work" },
   { href: "/#about", label: "About" },

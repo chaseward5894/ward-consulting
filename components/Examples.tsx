@@ -67,7 +67,7 @@ const kindStyles: Record<Kind, string> = {
 
 export default function Examples() {
   return (
-    <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-y border-slate-200" id="examples">
+    <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-paper" id="examples">
       <div className="max-w-6xl mx-auto">
         <SectionHeader
           eyebrow="See it working"
@@ -75,8 +75,8 @@ export default function Examples() {
           intro="Rather than describe what we could build, here is something we did build. The consultation form on this page is connected to a working lead system — every request sent from this page goes through it."
         />
 
-        <Reveal className="border border-slate-200 rounded-2xl overflow-hidden mb-16">
-          <div className="flex flex-wrap items-center justify-between gap-3 px-6 sm:px-8 py-4 bg-paper border-b border-slate-200">
+        <Reveal className="bg-white border border-slate-200 rounded-2xl overflow-hidden mb-16">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-6 sm:px-8 py-4 bg-slate-50 border-b border-slate-200">
             <p className="text-sm font-semibold text-ink">Ward Consulting lead system</p>
             <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-green-700 bg-green-50 rounded-full px-3 py-1">
               <span className="w-1.5 h-1.5 rounded-full bg-green-600" aria-hidden="true" />
@@ -92,7 +92,7 @@ export default function Examples() {
               </li>
             ))}
           </ol>
-          <div className="px-6 sm:px-8 py-5 bg-paper border-t border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="px-6 sm:px-8 py-5 bg-slate-50 border-t border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <p className="text-sm text-slate-600 max-w-2xl">
               Built with a Next.js website, Resend for email, and Google Sheets with Apps Script for tracking. For clients, the same pattern is shaped around the tools they already use.
             </p>
@@ -117,7 +117,7 @@ export default function Examples() {
             <Reveal
               key={example.business}
               delay={(i % 2) * 60}
-              className="bg-paper border border-slate-200 rounded-2xl p-6 sm:p-7 flex flex-col h-full"
+              className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 flex flex-col h-full"
             >
               <div className="flex items-start justify-between gap-3 mb-5">
                 <h4 className="text-base font-semibold text-ink leading-snug">{example.business}</h4>

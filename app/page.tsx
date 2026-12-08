@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Problem from "@/components/Problem";
 import Services from "@/components/Services";
+import AITools from "@/components/AITools";
 import Examples from "@/components/Examples";
 import HowWeWork from "@/components/HowWeWork";
 import WhoWeHelp from "@/components/WhoWeHelp";
@@ -21,6 +22,7 @@ export default function Home() {
         <Hero />
         <Problem />
         <Services />
+        <AITools />
         <Examples />
         <HowWeWork />
         <WhoWeHelp />

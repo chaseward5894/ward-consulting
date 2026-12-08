@@ -3,6 +3,7 @@
 
 export const serviceInterests = [
   "AI Consulting & Implementation",
+  "AI Tools, Plugins & Integrations",
   "Business Process Automation",
   "Customer & Sales Automation",
   "Website & Digital Solutions",

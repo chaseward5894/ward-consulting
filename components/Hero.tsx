@@ -21,7 +21,7 @@ export default function Hero() {
             We help small businesses turn artificial intelligence into practical results — less repetitive work, smoother operations, and powerful technology made usable without the complexity.
           </p>
           <p className="text-base text-slate-600 max-w-xl mb-10 leading-relaxed">
-            From AI strategy, tools and team training to workflow automation, customer systems and websites, Ward Consulting helps businesses in Murfreesboro, Smyrna, Nashville and across Middle Tennessee — and remotely, anywhere — work smarter.
+            From AI strategy, tool and plugin setup and team training to workflow automation, customer systems and websites, Ward Consulting helps businesses in Murfreesboro, Smyrna, Nashville and across Middle Tennessee — and remotely, anywhere — work smarter.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3">

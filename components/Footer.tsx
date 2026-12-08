@@ -48,6 +48,7 @@ export default function Footer() {
               <p className="text-white text-sm font-semibold mb-3">Services</p>
               <ul className="space-y-1 text-sm">
                 <li><Link href="/#services" className="inline-block py-1 hover:text-white transition-colors">AI Consulting &amp; Implementation</Link></li>
+                <li><Link href="/#ai-tools" className="inline-block py-1 hover:text-white transition-colors">AI Tools, Plugins &amp; Integrations</Link></li>
                 <li><Link href="/#services" className="inline-block py-1 hover:text-white transition-colors">Business Process Automation</Link></li>
                 <li><Link href="/#services" className="inline-block py-1 hover:text-white transition-colors">Customer &amp; Sales Automation</Link></li>
                 <li><Link href="/#services" className="inline-block py-1 hover:text-white transition-colors">Websites &amp; Digital Solutions</Link></li>
