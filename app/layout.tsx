@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { allServices } from "@/lib/services";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
@@ -31,27 +32,11 @@ export const metadata: Metadata = {
 };
 
 const services = [
-  {
-    name: "AI Consulting & Implementation",
-    description:
-      "AI opportunity assessments, AI strategy, tool selection and setup, ChatGPT and AI platform training, and practical AI workflows for small businesses.",
-  },
+  ...allServices.map((service) => ({ name: service.name, description: service.schemaDescription })),
   {
     name: "AI Tools, Plugins & Integrations",
     description:
       "Help choosing and setting up AI platforms such as ChatGPT and Claude, configuring plugins and connectors, connecting existing business software through supported integrations, and training staff.",
-  },
-  {
-    name: "Business Process Automation",
-    description: "Automation of repetitive admin, spreadsheets, reporting, notifications and data moving between business systems.",
-  },
-  {
-    name: "Customer & Sales Automation",
-    description: "Lead capture and tracking, customer acknowledgments, follow-up systems, appointment workflows and review requests.",
-  },
-  {
-    name: "Websites & Digital Solutions",
-    description: "Website design and development, landing pages, lead forms, integrations and custom digital tools.",
   },
 ];
 

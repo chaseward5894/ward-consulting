@@ -1,5 +1,5 @@
 import Reveal from "@/components/Reveal";
-import SectionHeader from "@/components/SectionHeader";
+import Link from "next/link";
 
 // Product names are examples of tools we can help evaluate and set up. They were
 // checked against the providers' own announcements in Dec 2026; availability
@@ -70,20 +70,15 @@ const safeguards = [
 
 export default function AITools() {
   return (
-    <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-y border-slate-200" id="ai-tools">
+    <section className="pb-20 sm:pb-24 px-4 sm:px-6 lg:px-8 bg-paper" id="ai-tools">
       <div className="max-w-6xl mx-auto">
-        <SectionHeader
-          eyebrow="AI tools, plugins & integrations"
-          title="AI Tools & Plugin Setup"
-          intro="AI tools are becoming more powerful every day. We help you figure out which ones are right for your business, connect them to the software you already use, and put them to work."
-        />
 
         {/* Hands-on steps */}
         <Reveal className="mb-14">
-          <p className="text-sm font-semibold text-ink mb-4">Hands-on, from choosing tools to keeping them working</p>
+          <h2 className="text-xl font-semibold text-ink mb-4">Hands-on, from choosing tools to keeping them working</h2>
           <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-slate-200 border border-slate-200 rounded-2xl overflow-hidden">
             {steps.map((step, i) => (
-              <li key={step.title} className="bg-paper p-5 flex gap-4">
+              <li key={step.title} className="bg-white p-5 flex gap-4">
                 <span className="flex-shrink-0 w-7 h-7 rounded-full bg-white border border-slate-300 text-xs font-semibold text-slate-600 flex items-center justify-center tabular-nums">
                   {i + 1}
                 </span>
@@ -98,7 +93,7 @@ export default function AITools() {
 
         {/* What it can do, by area */}
         <div className="mb-6 max-w-2xl">
-          <h3 className="text-xl font-semibold text-ink mb-2">What connected AI can look like</h3>
+          <h2 className="text-xl font-semibold text-ink mb-2">What connected AI can look like</h2>
           <p className="text-slate-600 leading-relaxed">
             A few examples of tools available today and what a small business could do with them. Which integrations you can use depends on your software, your plan, your region and your account permissions.
           </p>
@@ -108,9 +103,9 @@ export default function AITools() {
             <Reveal
               key={area.name}
               delay={(i % 3) * 60}
-              className="bg-paper border border-slate-200 rounded-2xl p-6 flex flex-col h-full"
+              className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col h-full"
             >
-              <h4 className="text-base font-semibold text-ink mb-1">{area.name}</h4>
+              <h3 className="text-base font-semibold text-ink mb-1">{area.name}</h3>
               <p className="text-xs text-slate-500 leading-relaxed mb-4">Examples: {area.tools}</p>
               <ul className="space-y-2 mb-5">
                 {area.items.map((item) => (
@@ -128,17 +123,17 @@ export default function AITools() {
           ))}
           <Reveal delay={120} className="rounded-2xl p-6 flex flex-col justify-between h-full border border-dashed border-slate-300">
             <div>
-              <h4 className="text-base font-semibold text-ink mb-2">Not sure what&apos;s possible?</h4>
+              <h3 className="text-base font-semibold text-ink mb-2">Not sure what&apos;s possible?</h3>
               <p className="text-sm text-slate-600 leading-relaxed">
                 Tell us which software you use today. We&apos;ll find out what can connect to AI, what it would cost to run, and whether it&apos;s worth it.
               </p>
             </div>
-            <a
-              href="#contact"
+            <Link
+              href="/#contact"
               className="mt-6 inline-block bg-ink hover:bg-slate-800 text-white font-semibold px-5 py-3 rounded-xl text-sm text-center transition-colors"
             >
               Request a Free Consultation
-            </a>
+            </Link>
           </Reveal>
         </div>
 
@@ -146,7 +141,7 @@ export default function AITools() {
         <Reveal className="bg-ink text-white rounded-2xl p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-5">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-300 mb-4">Secure by design</p>
-            <h3 className="text-2xl font-semibold tracking-tight mb-4">AI that assists. People who decide.</h3>
+            <h2 className="text-2xl font-semibold tracking-tight mb-4">AI that assists. People who decide.</h2>
             <p className="text-slate-300 leading-relaxed">
               AI tools prepare, organize and draft. Consequential financial, legal, payroll and customer-facing decisions stay with you and your qualified staff, with review built into the workflow.
             </p>

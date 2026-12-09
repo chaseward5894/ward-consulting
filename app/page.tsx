@@ -1,34 +1,26 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import Problem from "@/components/Problem";
 import Services from "@/components/Services";
-import AITools from "@/components/AITools";
-import Examples from "@/components/Examples";
-import HowWeWork from "@/components/HowWeWork";
-import WhoWeHelp from "@/components/WhoWeHelp";
+import Work from "@/components/Work";
+import HowItWorks from "@/components/HowItWorks";
 import About from "@/components/About";
-import CustomApproach from "@/components/CustomApproach";
 import FAQ from "@/components/FAQ";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import { homeFaqs } from "@/lib/faqs";
 
-// Order follows the buyer's questions: what is this, is it for me, what do you do,
-// can you actually do it, how does it work, who are you, what will it cost.
+// Seven sections. Detail lives on /services, /ai-tools and /our-work.
 export default function Home() {
   return (
     <>
       <Navbar />
       <main>
         <Hero />
-        <Problem />
         <Services />
-        <AITools />
-        <Examples />
-        <HowWeWork />
-        <WhoWeHelp />
+        <Work />
+        <HowItWorks />
         <About />
-        <CustomApproach />
-        <FAQ />
+        <FAQ faqs={homeFaqs} background="bg-paper border-t border-slate-200" />
         <Contact />
       </main>
       <Footer />

@@ -1,5 +1,5 @@
 import Reveal from "@/components/Reveal";
-import SectionHeader from "@/components/SectionHeader";
+import Link from "next/link";
 
 // Everything in liveSteps runs on this website today. Keep it that way: if a step
 // is removed from the real system, remove it here too.
@@ -65,16 +65,17 @@ const kindStyles: Record<Kind, string> = {
   Automation: "bg-slate-100 text-slate-700",
 };
 
-export default function Examples() {
+// The real lead system behind this site's form, plus illustrative scenarios.
+// Used on /our-work.
+export default function LeadSystem() {
   return (
-    <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-paper" id="examples">
-      <div className="max-w-6xl mx-auto">
-        <SectionHeader
-          eyebrow="See it working"
-          title="A real system, running on this website"
-          intro="Rather than describe what we could build, here is something we did build. The consultation form on this page is connected to a working lead system — every request sent from this page goes through it."
-        />
-
+    <>
+        <div className="mb-8 max-w-2xl">
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink mb-3">A real system, running on this website</h2>
+          <p className="text-slate-600 leading-relaxed">
+            The consultation form on our homepage is connected to the working lead system shown in the lead capture video above. Every request sent through it follows these steps.
+          </p>
+        </div>
         <Reveal className="bg-white border border-slate-200 rounded-2xl overflow-hidden mb-16">
           <div className="flex flex-wrap items-center justify-between gap-3 px-6 sm:px-8 py-4 bg-slate-50 border-b border-slate-200">
             <p className="text-sm font-semibold text-ink">Ward Consulting lead system</p>
@@ -96,17 +97,17 @@ export default function Examples() {
             <p className="text-sm text-slate-600 max-w-2xl">
               Built with a Next.js website, Resend for email, and Google Sheets with Apps Script for tracking. For clients, the same pattern is shaped around the tools they already use.
             </p>
-            <a
-              href="#contact"
+            <Link
+              href="/#contact"
               className="flex-shrink-0 py-2 text-sm font-semibold text-ink underline underline-offset-4 hover:text-accent"
             >
-              See it in action: request a consultation →
-            </a>
+              Try it: request a consultation →
+            </Link>
           </div>
         </Reveal>
 
-        <div className="mb-8 max-w-2xl">
-          <h3 className="text-xl font-semibold text-ink mb-2">What this can look like in your business</h3>
+        <div id="scenarios" className="mb-8 max-w-2xl scroll-mt-24">
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink mb-3">What this can look like in your business</h2>
           <p className="text-slate-600 leading-relaxed">
             These are illustrative scenarios — common situations and practical ways to approach them. They are not client case studies or promised results.
           </p>
@@ -120,7 +121,7 @@ export default function Examples() {
               className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 flex flex-col h-full"
             >
               <div className="flex items-start justify-between gap-3 mb-5">
-                <h4 className="text-base font-semibold text-ink leading-snug">{example.business}</h4>
+                <h3 className="text-base font-semibold text-ink leading-snug">{example.business}</h3>
                 <span className={`flex-shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-full ${kindStyles[example.kind]}`}>
                   {example.kind}
                 </span>
@@ -133,7 +134,6 @@ export default function Examples() {
             </Reveal>
           ))}
         </div>
-      </div>
-    </section>
+    </>
   );
 }
