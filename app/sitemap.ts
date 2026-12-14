@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 const SITE_URL = "https://wardconsultingco.com";
-const updated = "2026-12-08";
+const updated = "2026-12-14";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

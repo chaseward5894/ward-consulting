@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { allServices } from "@/lib/services";
 
@@ -48,7 +49,7 @@ const structuredData = {
   url: SITE_URL,
   description: SOCIAL_DESCRIPTION,
   telephone: "+1-615-663-9319",
-  email: "wardconsulting99@gmail.com",
+  email: "hello@wardconsultingco.com",
   image: `${SITE_URL}/chase.jpg`,
   founder: { "@type": "Person", name: "Chase Ward" },
   areaServed: [
@@ -88,6 +89,8 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const gaId = process.env.NEXT_PUBLIC_GA_ID;
+
   return (
     <html lang="en" className={inter.variable}>
       <body className="font-sans bg-paper text-slate-800 antialiased">
@@ -96,6 +99,20 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         {children}
+        {gaId && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">{`
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', '${gaId}', { send_page_view: true });
+            `}</Script>
+          </>
+        )}
       </body>
     </html>
   );

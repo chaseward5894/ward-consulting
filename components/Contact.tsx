@@ -121,8 +121,8 @@ export default function Contact() {
               (615) 663-9319
             </a>{" "}
             or email{" "}
-            <a href="mailto:wardconsulting99@gmail.com" className="text-ink font-medium underline underline-offset-4 whitespace-nowrap">
-              wardconsulting99@gmail.com
+            <a href="mailto:hello@wardconsultingco.com" className="text-ink font-medium underline underline-offset-4 whitespace-nowrap">
+              hello@wardconsultingco.com
             </a>
             .
           </p>

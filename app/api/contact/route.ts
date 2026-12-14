@@ -199,7 +199,7 @@ export async function POST(req: NextRequest) {
       return reply(
         {
           error:
-            "We couldn't submit your request just now. Please try again in a few minutes, or call (615) 663-9319 or email wardconsulting99@gmail.com.",
+            "We couldn't submit your request just now. Please try again in a few minutes, or call (615) 663-9319 or email hello@wardconsultingco.com.",
         },
         503
       );
@@ -247,7 +247,7 @@ export async function POST(req: NextRequest) {
     return reply(
       {
         error:
-          "We couldn't submit your request just now. Please try again in a few minutes, or call (615) 663-9319 or email wardconsulting99@gmail.com.",
+          "We couldn't submit your request just now. Please try again in a few minutes, or call (615) 663-9319 or email hello@wardconsultingco.com.",
       },
       500
     );
