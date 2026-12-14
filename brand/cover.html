@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; }
+  body {
+    font-family: "Inter", sans-serif;
+    color: #0f172a;
+    background:
+      radial-gradient(ellipse at 4% 110%, rgba(29, 78, 216, 0.18), transparent 40%),
+      radial-gradient(ellipse at 98% -10%, rgba(29, 78, 216, 0.16), transparent 42%),
+      linear-gradient(#fafaf8, #fafaf8);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  body::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at center, transparent 30%, black 85%);
+  }
+  .content { position: relative; text-align: center; width: 1040px; }
+  .wordmark { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; }
+  .wordmark span { color: #1d4ed8; }
+  h1 {
+    margin: 22px 0 0; font-size: 84px; line-height: 1.02; font-weight: 800; letter-spacing: -0.035em;
+  }
+  h1 em { font-style: normal; color: #1d4ed8; }
+  .sub { margin-top: 22px; font-size: 29px; font-weight: 500; color: #475569; }
+  .chips { margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .chip {
+    font-size: 20px; font-weight: 600; color: #1d4ed8; background: #eff4ff;
+    border: 1px solid rgba(29, 78, 216, 0.18); padding: 10px 20px; border-radius: 999px;
+  }
+  .chip.muted { color: #334155; background: #ffffff; border-color: rgba(15, 23, 42, 0.12); }
+</style>
+</head>
+<body>
+  <div class="content">
+    <div class="wordmark">Ward <span>Consulting</span></div>
+    <h1>Make <em>AI</em> work<br>for your business.</h1>
+    <div class="sub">AI consulting &amp; implementation for small businesses</div>
+    <div class="chips">
+      <div class="chip">ChatGPT &amp; Claude setup</div>
+      <div class="chip">AI integrations</div>
+      <div class="chip">Team training</div>
+      <div class="chip muted">Automation</div>
+      <div class="chip muted">Websites</div>
+    </div>
+  </div>
+</body>
+</html>
