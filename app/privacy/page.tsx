@@ -69,14 +69,14 @@ export default function PrivacyPolicy() {
 
             <div>
               <h2 className="text-xl font-bold text-slate-900 mb-2">6. Your Choices</h2>
-              <p>To ask what information we hold about you, correct it, or have it deleted, email us at wardconsulting99@gmail.com. We will respond and, for deletion requests, remove your information from our records within 7 business days.</p>
+              <p>To ask what information we hold about you, correct it, or have it deleted, email us at hello@wardconsultingco.com. We will respond and, for deletion requests, remove your information from our records within 7 business days.</p>
             </div>
 
             <div>
               <h2 className="text-xl font-bold text-slate-900 mb-2">7. Contact</h2>
               <p>If you have any questions about this privacy policy, please reach out:</p>
               <ul className="list-none mt-2 space-y-1">
-                <li>Email: <a href="mailto:wardconsulting99@gmail.com" className="text-blue-600 hover:underline">wardconsulting99@gmail.com</a></li>
+                <li>Email: <a href="mailto:hello@wardconsultingco.com" className="text-blue-600 hover:underline">hello@wardconsultingco.com</a></li>
                 <li>Phone: <a href="tel:6156639319" className="text-blue-600 hover:underline">(615) 663-9319</a></li>
               </ul>
             </div>
