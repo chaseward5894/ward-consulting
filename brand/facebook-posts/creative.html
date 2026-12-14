@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Facebook post creatives. Render one at a time: creative.html?p=1 … ?p=5
+     p1,2,4,5 = 1280x720 video thumbnails · p3 = 1080x1350 feed graphic -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=block" rel="stylesheet">
+<style>
+  :root { --ink:#0f172a; --paper:#fafaf8; --accent:#1d4ed8; --sky:#60a5fa; --slate:#475569; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; font-family: "Inter", sans-serif; }
+  .slide { display: none; position: relative; width: 100%; height: 100%; }
+  .on { display: block; }
+
+  .dark { color: #fff;
+    background: radial-gradient(circle at 72% 38%, rgba(37,99,235,.42), transparent 48%),
+                radial-gradient(circle at 12% 92%, rgba(29,78,216,.20), transparent 42%), var(--ink); }
+  .wm { position: absolute; top: 38px; left: 46px; font-weight: 700; font-size: 23px; letter-spacing: -.01em; }
+  .wm span { color: var(--sky); }
+  .url { position: absolute; bottom: 38px; left: 46px; font-size: 18px; font-weight: 500; color: #94a3b8; }
+  .eyebrow { font-size: 15px; font-weight: 700; letter-spacing: .22em; color: var(--sky); text-transform: uppercase; margin-bottom: 22px; }
+  h1 { margin: 0; font-weight: 800; letter-spacing: -.035em; line-height: 1.02; }
+  h1 em { font-style: normal; color: var(--sky); }
+  .sub { margin-top: 24px; font-size: 24px; line-height: 1.45; color: #cbd5e1; font-weight: 400; }
+  .left { position: absolute; left: 96px; top: 50%; transform: translateY(-50%); }
+
+  /* chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+  .chip { padding: 10px 18px; border-radius: 999px; font-size: 17px; font-weight: 600; }
+  .chip.ai { background: rgba(59,130,246,.22); border: 1px solid rgba(96,165,250,.55); color: #dbeafe; }
+  .chip.mute { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); color: #cbd5e1; }
+
+  /* cards */
+  .card { background: #fff; color: var(--ink); border-radius: 16px; box-shadow: 0 20px 50px rgba(2,6,23,.45); }
+  .check { display: inline-flex; width: 26px; height: 26px; border-radius: 50%; background: #16a34a; color: #fff;
+           align-items: center; justify-content: center; font-size: 15px; font-weight: 800; flex: none; }
+
+  /* P1 */
+  #p1 .mark { position: absolute; right: 70px; top: 50%; transform: translateY(-50%); text-align: center; opacity: .06; }
+  #p1 .mark .w { font-size: 440px; font-weight: 800; line-height: .8; }
+  #p1 .mark .bar { margin: 40px auto 0; width: 170px; height: 24px; border-radius: 12px; background: #3b82f6; }
+
+  /* P2 */
+  #p2 .viz { position: absolute; right: 80px; top: 120px; width: 440px; }
+  #p2 .sheet { padding: 18px; transform: rotate(-2deg); opacity: .96; }
+  #p2 .sheet .t { font-size: 15px; font-weight: 700; color: var(--slate); margin-bottom: 12px; display: flex; justify-content: space-between; }
+  #p2 .grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 5px; }
+  #p2 .grid i { height: 15px; border-radius: 3px; background: #e2e8f0; }
+  #p2 .grid i.h { background: #cbd5e1; }
+  #p2 .arrow { height: 74px; position: relative; }
+  #p2 .arrow::before { content: ""; position: absolute; left: 50%; top: 6px; bottom: 6px; border-left: 3px dashed rgba(147,197,253,.7); }
+  #p2 .orb { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 64px; height: 64px; border-radius: 50%;
+             background: radial-gradient(circle at 35% 30%, #60a5fa, #1d4ed8); box-shadow: 0 0 40px rgba(59,130,246,.8);
+             display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; }
+  #p2 .sum { padding: 20px 22px; }
+  #p2 .sum .t { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+  #p2 .sum .s { font-size: 14px; color: #64748b; margin-bottom: 14px; }
+  #p2 .row { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+  #p2 .row b { height: 12px; border-radius: 6px; background: #e2e8f0; display: block; }
+  #p2 .tag { position: absolute; right: 80px; bottom: 38px; font-size: 14px; color: #94a3b8; border: 1px solid rgba(255,255,255,.18); padding: 6px 12px; border-radius: 999px; }
+
+  /* P3 (light, 4:5) */
+  #p3 { background: radial-gradient(circle at 100% 0%, rgba(29,78,216,.10), transparent 40%),
+                    radial-gradient(circle at 0% 100%, rgba(29,78,216,.08), transparent 40%), var(--paper); color: var(--ink); }
+  #p3 .wm { top: 64px; left: 80px; font-size: 30px; } #p3 .wm span { color: var(--accent); }
+  #p3 .in { position: absolute; left: 80px; right: 80px; top: 170px; }
+  #p3 .eyebrow { color: var(--accent); font-size: 20px; }
+  #p3 h1 { font-size: 74px; } #p3 h1 em { color: var(--accent); }
+  #p3 .list { margin-top: 70px; display: flex; flex-direction: column; gap: 28px; }
+  #p3 .item { display: flex; gap: 30px; align-items: flex-start; background: #fff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 42px 40px;
+              box-shadow: 0 10px 30px rgba(15,23,42,.06); }
+  #p3 .n { flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; font-size: 32px;
+           display: flex; align-items: center; justify-content: center; }
+  #p3 .item h2 { margin: 2px 0 10px; font-size: 38px; letter-spacing: -.02em; }
+  #p3 .item p { margin: 0; font-size: 26px; line-height: 1.4; color: var(--slate); }
+  #p3 .foot { position: absolute; left: 80px; right: 80px; bottom: 70px; display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+  #p3 .foot q { quotes: none; font-size: 25px; line-height: 1.4; color: var(--ink); font-weight: 600; max-width: 600px; }
+  #p3 .pill { flex: none; background: var(--ink); color: #fff; font-weight: 700; font-size: 22px; padding: 16px 26px; border-radius: 999px; }
+
+  /* P4 */
+  #p4 .flow { position: absolute; right: 80px; top: 50%; transform: translateY(-50%); width: 470px; }
+  #p4 .src { padding: 20px 22px; display: flex; gap: 16px; align-items: center; }
+  #p4 .ico { width: 46px; height: 46px; border-radius: 12px; background: #eff4ff; color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; flex: none; }
+  #p4 .src .t { font-weight: 800; font-size: 19px; } #p4 .src .s { font-size: 15px; color: #64748b; margin-top: 3px; }
+  #p4 .line { height: 34px; margin-left: 44px; border-left: 3px dashed rgba(147,197,253,.7); }
+  #p4 .outs { display: flex; flex-direction: column; gap: 12px; padding-left: 22px; border-left: 3px dashed rgba(147,197,253,.7); margin-left: 44px; }
+  #p4 .out { padding: 16px 20px; display: flex; gap: 14px; align-items: center; font-weight: 700; font-size: 18px; margin-left: -10px; }
+  #p4 .out small { display: block; font-weight: 500; font-size: 14px; color: #64748b; margin-top: 2px; }
+
+  /* P5 */
+  #p5 .laptop { position: absolute; right: 120px; top: 150px; width: 580px; }
+  #p5 .screen { background: #0b1222; border-radius: 14px 14px 0 0; padding: 12px 12px 0; border: 2px solid #334155; border-bottom: 0; }
+  #p5 .screen img { display: block; width: 100%; height: 340px; object-fit: cover; object-position: top left; border-radius: 6px 6px 0 0; }
+  #p5 .base { height: 18px; background: linear-gradient(#475569, #1e293b); border-radius: 0 0 16px 16px; margin: 0 -40px; }
+  #p5 .phone { position: absolute; right: 80px; top: 250px; width: 190px; height: 390px; border-radius: 30px; background: #0b1222;
+               border: 2px solid #475569; padding: 9px; box-shadow: 0 24px 60px rgba(2,6,23,.6); }
+  #p5 .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 22px; display: block; }
+  #p5 .tag { position: absolute; right: 80px; bottom: 38px; font-size: 14px; color: #94a3b8; border: 1px solid rgba(255,255,255,.18); padding: 6px 12px; border-radius: 999px; }
+</style></head>
+<body>
+
+<!-- 1 · Brand introduction -->
+<section id="p1" class="slide dark">
+  <div class="wm">Ward <span>Consulting</span></div>
+  <div class="mark"><div class="w">W</div></div>
+  <div class="left">
+    <div class="eyebrow">AI consulting &amp; implementation</div>
+    <h1 style="font-size:100px">Make <em>AI</em> work<br>for your business.</h1>
+    <div class="sub">For small businesses in Middle Tennessee and beyond.</div>
+    <div class="chips">
+      <span class="chip ai">ChatGPT &amp; Claude setup</span><span class="chip ai">AI integrations</span><span class="chip ai">Team training</span>
+      <span class="chip mute">Automation</span><span class="chip mute">Websites</span>
+    </div>
+  </div>
+  <div class="url">wardconsultingco.com</div>
+</section>
+
+<!-- 2 · AI integrations -->
+<section id="p2" class="slide dark">
+  <div class="wm">Ward <span>Consulting</span></div>
+  <div class="left" style="width:600px">
+    <div class="eyebrow">AI consulting &amp; integrations</div>
+    <h1 style="font-size:76px">Still copying numbers into a <em>spreadsheet?</em></h1>
+    <div class="sub">Put AI to work with the software<br>you already use.</div>
+  </div>
+  <div class="viz">
+    <div class="card sheet">
+      <div class="t"><span>Weekly numbers.xlsx</span><span>copied by hand</span></div>
+      <div class="grid">
+        <i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+    </div>
+    <div class="arrow"><div class="orb">AI</div></div>
+    <div class="card sum">
+      <div class="t">Weekly summary</div>
+      <div class="s">Drafted for your review</div>
+      <div class="row"><span class="check">✓</span><b style="width:78%"></b></div>
+      <div class="row"><span class="check">✓</span><b style="width:62%"></b></div>
+      <div class="row"><span class="check">✓</span><b style="width:70%"></b></div>
+    </div>
+  </div>
+  <div class="url">wardconsultingco.com</div>
+  <div class="tag">Illustrative example</div>
+</section>
+
+<!-- 3 · Practical AI tips (4:5 graphic) -->
+<section id="p3" class="slide">
+  <div class="wm">Ward <span>Consulting</span></div>
+  <div class="in">
+    <div class="eyebrow">Practical AI</div>
+    <h1>3 places small businesses get value from <em>AI</em> first</h1>
+    <div class="list">
+      <div class="item"><div class="n">1</div><div><h2>Routine emails &amp; replies</h2><p>Drafted in your own voice, ready for a quick review before sending.</p></div></div>
+      <div class="item"><div class="n">2</div><div><h2>Long documents &amp; notes</h2><p>Meeting notes, reports and long documents summarized into the key points.</p></div></div>
+      <div class="item"><div class="n">3</div><div><h2>Weekly summaries</h2><p>The data you already have, turned into a clear weekly recap.</p></div></div>
+    </div>
+  </div>
+  <div class="foot">
+    <q>The trick isn't the tool. It's setting it up around how your business actually works.</q>
+    <span class="pill">wardconsultingco.com</span>
+  </div>
+</section>
+
+<!-- 4 · Lead capture -->
+<section id="p4" class="slide dark">
+  <div class="wm">Ward <span>Consulting</span></div>
+  <div class="left" style="width:600px">
+    <div class="eyebrow">Customer &amp; sales automation</div>
+    <h1 style="font-size:72px">What happens after someone <em>fills out your form?</em></h1>
+    <div class="sub">Every inquiry answered and tracked,<br>automatically.</div>
+  </div>
+  <div class="flow">
+    <div class="card src"><div class="ico">✉</div><div><div class="t">New inquiry</div><div class="s">Website contact form</div></div></div>
+    <div class="line"></div>
+    <div class="outs">
+      <div class="card out"><span class="check">✓</span><div>Instant alert to the owner<small>Know the moment a lead comes in</small></div></div>
+      <div class="card out"><span class="check">✓</span><div>Confirmation to the customer<small>They know you got it</small></div></div>
+      <div class="card out"><span class="check">✓</span><div>Logged for follow-up<small>No inquiry slips through</small></div></div>
+    </div>
+  </div>
+  <div class="url">wardconsultingco.com</div>
+</section>
+
+<!-- 5 · Websites -->
+<section id="p5" class="slide dark">
+  <div class="wm">Ward <span>Consulting</span></div>
+  <div class="left" style="width:470px">
+    <div class="eyebrow">Websites &amp; digital solutions</div>
+    <h1 style="font-size:80px">Built for <em>every</em> screen.</h1>
+    <div class="sub">Fast, modern websites with lead forms connected to your tools.</div>
+  </div>
+  <div class="laptop"><div class="screen"><img src="site-desktop.png"></div><div class="base"></div></div>
+  <div class="phone"><img src="site-mobile.png"></div>
+  <div class="url">wardconsultingco.com</div>
+  <div class="tag">Real website · wardconsultingco.com</div>
+</section>
+
+<script>
+  const p = new URLSearchParams(location.search).get('p') || '1';
+  document.getElementById('p' + p).classList.add('on');
+</script>
+</body></html>
