@@ -82,6 +82,19 @@ export default function Contact() {
       setStatus("success");
       setForm(emptyContactForm);
       submissionId.current = newSubmissionId();
+
+      // Fire conversion events only on a confirmed successful submission
+      if (typeof window !== "undefined") {
+        const w = window as unknown as { gtag?: (...args: unknown[]) => void; fbq?: (...args: unknown[]) => void };
+        // GA4 — generate_lead is a recommended Google event for consultation requests
+        if (typeof w.gtag === "function") {
+          w.gtag("event", "generate_lead", { event_category: "contact_form" });
+        }
+        // Meta Pixel — Lead event
+        if (typeof w.fbq === "function") {
+          w.fbq("track", "Lead");
+        }
+      }
     } catch {
       setStatus("error");
     }
