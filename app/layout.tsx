@@ -101,29 +101,34 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         {children}
+        {/* Analytics and the Meta Pixel don't load at all for visitors whose browser
+            sends the Global Privacy Control opt-out signal (see the privacy policy).
+            With neither loaded, the contact form's conversion events are skipped too. */}
         {gaId && (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-              strategy="afterInteractive"
-            />
-            <Script id="ga4-init" strategy="afterInteractive">{`
+          <Script id="ga4-init" strategy="afterInteractive">{`
+            if (!navigator.globalPrivacyControl) {
               window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
+              window.gtag = function(){dataLayer.push(arguments);};
               gtag('js', new Date());
-              gtag('config', '${gaId}', { send_page_view: true });
-            `}</Script>
-          </>
+              gtag('config', '${gaId}');
+              var gaScript = document.createElement('script');
+              gaScript.async = true;
+              gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=${gaId}';
+              document.head.appendChild(gaScript);
+            }
+          `}</Script>
         )}
         {metaPixelId && (
           <Script id="meta-pixel-init" strategy="afterInteractive">{`
-            !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-            n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-            n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-            t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
-            (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-            fbq('init','${metaPixelId}');
-            fbq('track','PageView');
+            if (!navigator.globalPrivacyControl) {
+              !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+              n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+              n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+              t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+              (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+              fbq('init','${metaPixelId}');
+              fbq('track','PageView');
+            }
           `}</Script>
         )}
       </body>
