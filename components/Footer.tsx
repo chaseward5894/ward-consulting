@@ -32,6 +32,17 @@ export default function Footer() {
                 </svg>
                 hello@wardconsultingco.com
               </a>
+              <a
+                href="https://www.facebook.com/wardconsultingtn"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-sm hover:text-white transition-colors"
+              >
+                <svg className="w-4 h-4 text-blue-300" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0022 12z" />
+                </svg>
+                Follow us on Facebook
+              </a>
               <p className="flex items-center gap-2 text-sm">
                 <svg className="w-4 h-4 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />

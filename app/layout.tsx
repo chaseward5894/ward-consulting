@@ -50,6 +50,7 @@ const structuredData = {
   description: SOCIAL_DESCRIPTION,
   telephone: "+1-615-663-9319",
   email: "hello@wardconsultingco.com",
+  sameAs: ["https://www.facebook.com/wardconsultingtn"],
   image: `${SITE_URL}/chase.jpg`,
   founder: { "@type": "Person", name: "Chase Ward" },
   areaServed: [
