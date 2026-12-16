@@ -1,6 +1,6 @@
 # Renders the Facebook post creatives and feed previews with headless Edge.
 # Usage: powershell -File brand/facebook-posts/render.ps1 [-Only 1,3]
-param([int[]]$Only = @(1, 2, 3, 4, 5, 6))
+param([int[]]$Only = @(1, 2, 3, 4, 5, 6, 7))
 $edge = 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
 $dir = $PSScriptRoot
 $uri = ([System.Uri]$dir).AbsoluteUri
@@ -31,7 +31,7 @@ function Optimize-Crop($file) {
 }
 
 foreach ($p in $Only) {
-  $size = if ($p -in 3, 6) { @(1080, 1350) } else { @(1280, 720) }
+  $size = if ($p -in 3, 6, 7) { @(1080, 1350) } else { @(1280, 720) }
   Invoke-Shot "$uri/creative.html?p=$p" $size[0] $size[1] 1 "$dir\post-$p.png"
   Invoke-Shot "$uri/mockup.html?p=$p" 560 1700 2 "$dir\preview-post-$p.png"
   Optimize-Crop "$dir\preview-post-$p.png"

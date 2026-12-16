@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8">
-<!-- Facebook post creatives. Render one at a time: creative.html?p=1 … ?p=5
-     p1,2,4,5 = 1280x720 video thumbnails · p3 = 1080x1350 feed graphic -->
+<!-- Facebook post creatives. Render one at a time: creative.html?p=1 … ?p=7
+     p1,2,4,5 = 1280x720 video thumbnails · p3, p6, p7 = 1080x1350 feed graphics -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=block" rel="stylesheet">
 <style>
   :root { --ink:#0f172a; --paper:#fafaf8; --accent:#1d4ed8; --sky:#60a5fa; --slate:#475569; }
@@ -111,6 +111,25 @@
   #p6 .foot { position: absolute; left: 80px; right: 80px; bottom: 64px; display: flex; justify-content: space-between; align-items: center; }
   #p6 .foot .f { font-size: 24px; color: #cbd5e1; font-weight: 500; }
   #p6 .pill { background: #fff; color: var(--ink); font-weight: 700; font-size: 22px; padding: 16px 26px; border-radius: 999px; }
+
+  /* P7 (dark, 4:5) · "what task does your team repeat every day?" */
+  #p7 .wm { top: 64px; left: 80px; font-size: 30px; }
+  #p7 .in { position: absolute; left: 80px; right: 80px; top: 165px; }
+  #p7 .eyebrow { font-size: 20px; }
+  #p7 h1 { font-size: 78px; }
+  #p7 .tasks { margin-top: 64px; display: flex; flex-direction: column; gap: 26px; }
+  #p7 .task { display: grid; grid-template-columns: 1fr 64px 1fr; align-items: center; gap: 0; }
+  #p7 .by { padding: 28px 26px; border-radius: 18px; font-size: 23px; line-height: 1.3; font-weight: 600; color: #cbd5e1;
+            background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); }
+  #p7 .by small { display: block; font-size: 15px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #94a3b8; margin-bottom: 6px; }
+  #p7 .to { justify-self: center; width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            background: radial-gradient(circle at 35% 30%, #60a5fa, #1d4ed8); box-shadow: 0 0 28px rgba(59,130,246,.7); font-weight: 800; font-size: 15px; }
+  #p7 .ai { padding: 28px 26px; border-radius: 18px; font-size: 23px; line-height: 1.3; font-weight: 700; }
+  #p7 .ai small { display: block; font-size: 15px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  #p7 .foot { position: absolute; left: 80px; right: 80px; bottom: 64px; display: flex; justify-content: space-between; align-items: center; }
+  #p7 .foot .f { font-size: 26px; color: #fff; font-weight: 700; }
+  #p7 .pill { background: #fff; color: var(--ink); font-weight: 700; font-size: 22px; padding: 16px 26px; border-radius: 999px; }
+  #p7 .tag { position: absolute; right: 80px; top: 70px; font-size: 15px; color: #94a3b8; border: 1px solid rgba(255,255,255,.18); padding: 6px 12px; border-radius: 999px; }
 
   #p5 .tag { position: absolute; right: 80px; bottom: 38px; font-size: 14px; color: #94a3b8; border: 1px solid rgba(255,255,255,.18); padding: 6px 12px; border-radius: 999px; }
 </style></head>
@@ -243,6 +262,23 @@
     </div>
   </div>
   <div class="foot"><span class="f">Free consultation</span><span class="pill">wardconsultingco.com</span></div>
+</section>
+
+<!-- 7 · The one task your team repeats every day (4:5 graphic) -->
+<section id="p7" class="slide dark">
+  <div class="wm">Ward <span>Consulting</span></div>
+  <div class="tag">Illustrative examples</div>
+  <div class="in">
+    <div class="eyebrow">Quick question</div>
+    <h1>What's one task your team repeats <em>every day?</em></h1>
+    <div class="tasks">
+      <div class="task"><div class="by"><small>By hand</small>Typing invoice details into QuickBooks</div><div class="to">AI</div><div class="card ai"><small>With AI</small>Read and filled in, ready for review</div></div>
+      <div class="task"><div class="by"><small>By hand</small>Answering the same customer questions</div><div class="to">AI</div><div class="card ai"><small>With AI</small>Answers drafted in your voice</div></div>
+      <div class="task"><div class="by"><small>By hand</small>Copying new leads into a spreadsheet</div><div class="to">AI</div><div class="card ai"><small>With AI</small>Logged and followed up for you</div></div>
+      <div class="task"><div class="by"><small>By hand</small>Writing quotes and follow-up emails</div><div class="to">AI</div><div class="card ai"><small>With AI</small>First drafts ready in seconds</div></div>
+    </div>
+  </div>
+  <div class="foot"><span class="f">Tell us yours in the comments</span><span class="pill">wardconsultingco.com</span></div>
 </section>
 
 <script>
