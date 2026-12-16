@@ -101,7 +101,7 @@ export async function POST(req: NextRequest) {
     const body = { ...emptyContactForm };
     for (const key of Object.keys(emptyContactForm) as (keyof ContactFormData)[]) {
       const value = raw[key];
-      body[key] = typeof value === "string" ? sanitize(value, key === "problem") : "";
+      body[key] = typeof value === "string" ? sanitize(value, key === "problem" || key === "repeatTask") : "";
     }
 
     const { name, businessName, email, businessType, problem } = body;
@@ -152,8 +152,12 @@ export async function POST(req: NextRequest) {
         ? `<a href="${safe.website}" style="color: #1d4ed8;">${safe.website}</a>`
         : safe.website || "—";
 
-    // 1. Durable record first, so the owner alert can say if it's missing
-    const sheet = await recordInSheet(id, body);
+    // 1. Durable record first, so the owner alert can say if it's missing.
+    // The sheet script stores a fixed set of columns, so the optional daily task rides along in the problem cell.
+    const sheet = await recordInSheet(id, {
+      ...body,
+      problem: body.repeatTask ? `${body.problem}\n\nTask repeated daily: ${body.repeatTask}` : body.problem,
+    });
     const sheetWarning = sheet.ok
       ? ""
       : `<p style="background: #fef2f2; color: #991b1b; padding: 12px 16px; border-radius: 8px; margin: 0 0 20px;">
@@ -184,6 +188,12 @@ export async function POST(req: NextRequest) {
           <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 20px 0;" />
           <p style="color: #64748b; margin-bottom: 4px;">Their business challenge:</p>
           <p style="color: #0f172a; background: #f8fafc; padding: 16px; border-radius: 8px; border-left: 4px solid #1d4ed8; margin-top: 8px; white-space: pre-wrap;">${safe.problem}</p>
+          ${
+            body.repeatTask
+              ? `<p style="color: #64748b; margin-bottom: 4px;">Task their team repeats every day:</p>
+          <p style="color: #0f172a; background: #f8fafc; padding: 16px; border-radius: 8px; border-left: 4px solid #1d4ed8; margin-top: 8px; white-space: pre-wrap;">${safe.repeatTask}</p>`
+              : ""
+          }
           <p style="color: #94a3b8; font-size: 12px; margin-top: 24px;">Reference: ${id}</p>
         </div>
       `,

@@ -49,6 +49,8 @@ export interface ContactFormData {
   businessType: string;
   serviceInterest: string;
   problem: string;
+  // Optional: the one task the team repeats by hand every day (the main ad message)
+  repeatTask: string;
 }
 
 export const emptyContactForm: ContactFormData = {
@@ -60,6 +62,7 @@ export const emptyContactForm: ContactFormData = {
   businessType: "",
   serviceInterest: "",
   problem: "",
+  repeatTask: "",
 };
 
 export const fieldLimits: Record<keyof ContactFormData, number> = {
@@ -71,4 +74,5 @@ export const fieldLimits: Record<keyof ContactFormData, number> = {
   businessType: 80,
   serviceInterest: 80,
   problem: 4000,
+  repeatTask: 1000,
 };

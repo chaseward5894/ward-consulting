@@ -35,6 +35,7 @@ export default function PrivacyPolicy() {
                 <li>Your type of business</li>
                 <li>The kind of help you&apos;re looking for</li>
                 <li>The description you write of what you&apos;d like help with</li>
+                <li>A task your team repeats every day, if you choose to describe one</li>
               </ul>
               <p className="mt-3">Like most websites, our hosting provider also processes technical information such as your IP address when you visit or submit the form. We use it to deliver the site and to protect the form from spam and abuse. We do not collect payment information.</p>
             </div>

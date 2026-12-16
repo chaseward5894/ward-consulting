@@ -109,7 +109,7 @@ export default function Contact() {
             Request a Free Consultation
           </h2>
           <p className="text-lg text-slate-600 leading-relaxed mb-4">
-            Tell us a little about your business and what&apos;s taking up too much of your time. We&apos;ll reply within one business day to set up a conversation — no pressure, and no obligation.
+            What&apos;s one task your team repeats by hand every day? Tell us, and we&apos;ll show you how AI could take it off their plate. We&apos;ll reply within one business day to set up a conversation — no pressure, and no obligation.
           </p>
           <p className="text-slate-600 leading-relaxed mb-8">
             You don&apos;t need to know anything about AI or technology to ask for help. Describe the problem the way you&apos;d explain it to a friend.
@@ -212,6 +212,27 @@ export default function Contact() {
                   value={form.problem}
                   onChange={handleChange}
                   placeholder="E.g. We'd like to use ChatGPT or Claude with our QuickBooks and email but don't know where to start, or we spend hours every week answering the same customer emails..."
+                  className={`${inputClass} resize-y`}
+                />
+              </div>
+
+              {/* The one task the team repeats every day (optional, matches the ad message) */}
+              <div>
+                <label className={labelClass} htmlFor="repeatTask">
+                  What&apos;s one task your team repeats by hand every day?
+                </label>
+                <p id="repeatTask-hint" className="text-xs text-slate-500 mb-2">
+                  Optional, but it helps us come to the call with AI ideas for your business.
+                </p>
+                <textarea
+                  id="repeatTask"
+                  name="repeatTask"
+                  rows={2}
+                  maxLength={fieldLimits.repeatTask}
+                  aria-describedby="repeatTask-hint"
+                  value={form.repeatTask}
+                  onChange={handleChange}
+                  placeholder="E.g. typing invoice details into QuickBooks, answering the same customer questions, copying new leads into a spreadsheet..."
                   className={`${inputClass} resize-y`}
                 />
               </div>
