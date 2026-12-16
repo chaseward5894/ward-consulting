@@ -80,7 +80,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-slate-800 pt-6 text-xs text-slate-500 flex flex-col sm:flex-row justify-between gap-2">
-          <span>© {currentYear} Ward Consulting LLC. All rights reserved.</span>
+          <span>© {currentYear} Ward Consulting. All rights reserved.</span>
           <span>Murfreesboro · Smyrna · Nashville, TN</span>
         </div>
       </div>

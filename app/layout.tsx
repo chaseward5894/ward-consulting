@@ -45,7 +45,6 @@ const structuredData = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   name: "Ward Consulting",
-  legalName: "Ward Consulting LLC",
   url: SITE_URL,
   description: SOCIAL_DESCRIPTION,
   telephone: "+1-615-663-9319",

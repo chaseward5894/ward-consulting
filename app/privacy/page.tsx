@@ -22,7 +22,7 @@ export default function PrivacyPolicy() {
 
             <div>
               <h2 className="text-xl font-bold text-slate-900 mb-2">1. Who We Are</h2>
-              <p>Ward Consulting LLC is an AI consulting and implementation company based in Middle Tennessee. We help small businesses adopt AI, automate workflows and build websites. This policy explains what information we collect through wardconsultingco.com, why, and what happens to it.</p>
+              <p>Ward Consulting is an AI consulting and implementation company based in Middle Tennessee. We help small businesses adopt AI, automate workflows and build websites. This policy explains what information we collect through wardconsultingco.com, why, and what happens to it.</p>
             </div>
 
             <div>
