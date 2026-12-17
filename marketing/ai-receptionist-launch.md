@@ -1,8 +1,8 @@
 # AI Phone Receptionist: launch drafts (December 17, 2026)
 
-Status: **drafts for owner review**. Nothing in this file has been posted, scheduled or launched.
+Status: the Facebook post was **approved and scheduled for Wed Dec 23, 2026, 11:30 AM CT** (text and link only, no image). The ad stays a **draft on hold**: the owner said not to start it yet.
 
-## 1. Facebook post (needs approval before posting)
+## 1. Facebook post (scheduled Dec 23, 11:30 AM CT)
 
 > Ever called a business, gotten voicemail, and just called the next one on the list?
 >
