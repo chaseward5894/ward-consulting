@@ -8,7 +8,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 const SITE_URL = "https://wardconsultingco.com";
 const DESCRIPTION =
-  "Practical AI consulting for small businesses in Murfreesboro, Smyrna and Nashville, TN — and remotely. ChatGPT and Claude setup, AI plugins and integrations, training, automation and websites.";
+  "Practical AI consulting for small businesses in Murfreesboro, Smyrna and Nashville, TN — and remotely. ChatGPT and Claude setup, AI integrations, AI phone receptionists, training, automation and websites.";
 const SOCIAL_DESCRIPTION =
   "Ward Consulting helps small businesses choose, set up and connect AI tools like ChatGPT and Claude — plus the automation, customer systems and websites to support them. Middle Tennessee and remote.";
 
@@ -70,6 +70,10 @@ const structuredData = {
     "QuickBooks AI integration assistance",
     "ChatGPT training",
     "AI workflow consulting",
+    "AI phone receptionist setup",
+    "AI answering service for small businesses",
+    "AI call answering for contractors",
+    "AI phone automation",
     "Business process automation",
     "Customer and sales automation",
     "Website development",

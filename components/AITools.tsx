@@ -49,6 +49,17 @@ const areas = [
     example: "Find the right clause, file or past answer in seconds instead of digging through folders.",
   },
   {
+    name: "Phone calls",
+    tools: "AI voice platforms, connected to your calendar, inbox or CRM where supported",
+    items: [
+      "AI phone receptionist setup",
+      "Answering common questions after hours",
+      "Caller details and call summaries",
+      "Transfers to a person when needed",
+    ],
+    example: "A caller asks about your hours at 8 p.m., gets an answer, and you get a summary with their number in the morning.",
+  },
+  {
     name: "Custom AI workflows",
     tools: "Reusable instructions, skills and supported third-party apps",
     items: [

@@ -43,13 +43,16 @@ export default function Services() {
         </Reveal>
 
         {/* Supporting services */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           {supportingServices.map((service, i) => (
             <Reveal
               key={service.id}
               delay={i * 70}
               className="bg-white border border-slate-200 rounded-2xl p-7 h-full flex flex-col hover:border-slate-300 transition-colors"
             >
+              {service.id === "ai-receptionist" && (
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-2">New</p>
+              )}
               <h3 className="text-lg font-semibold text-ink mb-2">{service.name}</h3>
               <p className="text-sm text-slate-600 leading-relaxed mb-5">{service.outcome}</p>
               <ul className="space-y-2 border-t border-slate-100 pt-5 mb-6">
@@ -60,13 +63,20 @@ export default function Services() {
                   </li>
                 ))}
               </ul>
-              <Link
-                href={`/services#${service.id}`}
-                className="mt-auto py-1 text-sm font-semibold text-accent hover:text-ink"
-                aria-label={`Learn more about ${service.name}`}
-              >
-                Learn more →
-              </Link>
+              <div className="mt-auto flex flex-col gap-1">
+                <Link
+                  href={`/services#${service.id}`}
+                  className="py-1 text-sm font-semibold text-accent hover:text-ink"
+                  aria-label={`Learn more about ${service.name}`}
+                >
+                  Learn more →
+                </Link>
+                {service.id === "ai-receptionist" && (
+                  <Link href="/?service=ai-receptionist#contact" className="py-1 text-sm font-semibold text-accent hover:text-ink">
+                    Ask about setup →
+                  </Link>
+                )}
+              </div>
             </Reveal>
           ))}
         </div>

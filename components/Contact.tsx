@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import {
   businessTypes,
   emptyContactForm,
   fieldLimits,
+  interestFromLink,
   serviceInterests,
 } from "@/lib/contact";
 
@@ -30,6 +32,17 @@ function Required() {
   );
 }
 
+// Reads ?service= from links like "Ask about AI phone receptionist setup".
+// Kept in its own Suspense boundary so the form itself still renders statically.
+function InterestFromLink({ onInterest }: { onInterest: (interest: string) => void }) {
+  const service = useSearchParams().get("service");
+  useEffect(() => {
+    const interest = service ? interestFromLink[service] : undefined;
+    if (interest) onInterest(interest);
+  }, [service, onInterest]);
+  return null;
+}
+
 export default function Contact() {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errorMessage, setErrorMessage] = useState("");
@@ -45,6 +58,11 @@ export default function Contact() {
     startedAt.current = Date.now();
     submissionId.current = newSubmissionId();
   }, []);
+
+  const preselect = useCallback(
+    (interest: string) => setForm((prev) => (prev.serviceInterest ? prev : { ...prev, serviceInterest: interest })),
+    []
+  );
 
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -102,6 +120,9 @@ export default function Contact() {
 
   return (
     <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-t border-slate-200" id="contact">
+      <Suspense fallback={null}>
+        <InterestFromLink onInterest={preselect} />
+      </Suspense>
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
         <div className="lg:col-span-5">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-4">Free consultation</p>

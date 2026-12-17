@@ -57,6 +57,11 @@ export const aiToolsFaqs: Faq[] = [
       "No. We set AI tools up to assist, by preparing, organizing and drafting, with people reviewing anything consequential. Financial, legal, payroll and customer-facing decisions stay with you and your qualified staff. Our role is technical setup, integration and training; we don't provide legal, accounting, tax or investment advice.",
   },
   {
+    question: "Will callers know they're talking to an AI receptionist?",
+    answer:
+      "Yes. We set receptionists up to say they're an AI assistant, to transfer to a person when a caller asks or the issue is urgent, and never to handle emergencies. If calls are recorded, callers are told at the start. We also review what call data the platform keeps and for how long, and adjust it to fit your business.",
+  },
+  {
     question: "Will you train our employees?",
     answer:
       "Yes. Training can be one-on-one or for your whole team, and covers using the tools for your actual work, writing good instructions, and the ground rules for what information should and shouldn't be shared with AI.",
@@ -79,6 +84,11 @@ export const servicesFaqs: Faq[] = [
     question: "What happens after it's set up?",
     answer:
       "Every project ends with a walkthrough and simple documentation so you know how things work. Follow-up support is available after delivery, and ongoing support arrangements are available on request, which helps because AI tools change quickly.",
+  },
+  {
+    question: "How does an AI phone receptionist work, and what does it cost to run?",
+    answer:
+      "It answers calls on a number you choose or calls forwarded from your existing line, handles common questions, collects caller details, and sends you a summary, transferring to a person when needed. It runs on a commercial voice platform, in an account in your business's name, and the platform and phone usage are billed to you directly by the provider, usually per minute. We charge for scoping, setup and testing, with optional ongoing management. Every setup is quoted individually after a free consultation.",
   },
   {
     question: "Do you only work with businesses in Middle Tennessee?",

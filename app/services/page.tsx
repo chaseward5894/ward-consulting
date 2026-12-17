@@ -11,11 +11,11 @@ import { servicesFaqs } from "@/lib/faqs";
 export const metadata: Metadata = {
   title: "Services: AI Consulting, Automation & Websites | Ward Consulting",
   description:
-    "AI consulting and implementation, business process automation, customer and sales automation, and websites for small businesses in Middle Tennessee and remotely.",
+    "AI consulting and implementation, AI phone receptionist setup, business process automation, customer and sales automation, and websites for small businesses in Middle Tennessee and remotely.",
   alternates: { canonical: "/services" },
   openGraph: {
     title: "Services | Ward Consulting",
-    description: "AI consulting and implementation, plus the automation, customer systems and websites to support it.",
+    description: "AI consulting and implementation, AI phone receptionists, plus the automation, customer systems and websites to support them.",
     url: "/services",
     siteName: "Ward Consulting",
     locale: "en_US",
@@ -28,6 +28,7 @@ const related: Record<string, { label: string; href: string }[]> = {
     { label: "AI tools, plugins & integrations", href: "/ai-tools" },
     { label: "Watch: AI consulting & integrations", href: "/our-work#ai-integrations" },
   ],
+  "ai-receptionist": [{ label: "Ask About AI Phone Receptionist Setup", href: "/?service=ai-receptionist#contact" }],
   "process-automation": [{ label: "See example scenarios", href: "/our-work#scenarios" }],
   "customer-automation": [{ label: "Watch: the lead capture system", href: "/our-work#lead-capture" }],
   websites: [{ label: "Watch: websites & digital solutions", href: "/our-work#websites" }],
@@ -41,7 +42,7 @@ export default function ServicesPage() {
         <PageIntro
           eyebrow="Services"
           title="Practical AI, and the systems that make it useful"
-          intro="AI consulting and implementation is our primary service. Automation, customer systems and websites round it out, so you can solve the whole problem with one partner."
+          intro="AI consulting and implementation is our primary service. AI phone receptionists, automation, customer systems and websites round it out, so you can solve the whole problem with one partner."
         >
           <nav aria-label="Services on this page" className="mt-8 flex flex-wrap gap-2">
             {allServices.map((service) => (

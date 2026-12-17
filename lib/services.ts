@@ -60,7 +60,53 @@ export const aiService: Service = {
     "AI opportunity assessments, AI strategy, tool selection, ChatGPT and Claude setup, plugins and integrations, AI workflows, training and ongoing guidance for small businesses.",
 };
 
+// New service (Dec 2026). Copy is limited to what commercial voice platforms
+// document as standard or via supported integrations; anything else is
+// confirmed per client during scoping. No pricing, partner or results claims.
+export const receptionistService: Service = {
+  id: "ai-receptionist",
+  name: "AI Phone Receptionist",
+  outcome: "Stop missing potential customers just because no one could answer the phone.",
+  highlights: [
+    "Answers calls after hours or when you're busy",
+    "Common questions, services and hours",
+    "Caller details and call summaries",
+    "Transfers to your team when needed",
+  ],
+  intro:
+    "Never let a missed call become a missed opportunity. We help small businesses set up AI-powered phone receptionists that answer common questions, capture leads, and help manage appointments, even when your team is unavailable. It's a newer service for us, so every setup is scoped in a free consultation and tested with you before it takes a real call.",
+  details: [
+    {
+      title: "Answering calls and common questions",
+      detail: "The receptionist answers on a new number or on calls forwarded from your existing line, using your services, hours and answers to the questions customers ask most.",
+    },
+    {
+      title: "Caller details and call summaries",
+      detail: "It collects each caller's name, number and reason for calling, then sends you a short summary by email or text, or logs it in your tracker or CRM where supported.",
+    },
+    {
+      title: "Qualifying new inquiries",
+      detail: "It asks the questions you'd ask a new customer, so you know which calls to return first.",
+    },
+    {
+      title: "Appointment scheduling",
+      detail: "Booking into supported calendars, such as Google Calendar, Calendly or Cal.com. Other scheduling systems are checked case by case during scoping.",
+    },
+    {
+      title: "Handing off to a person",
+      detail: "Calls transfer to you or your team when a caller asks for a person or the issue is urgent, with rules for business hours. Callers are told they're speaking with an AI assistant, and urgent calls go to a person rather than being handled by the AI.",
+    },
+    {
+      title: "Your account, our setup",
+      detail: "The voice-platform account and phone usage are in your business's name and billed to you directly, so you keep ownership. We charge for the setup and testing, with optional ongoing management.",
+    },
+  ],
+  schemaDescription:
+    "AI phone receptionist setup for small businesses: AI call answering, common questions, caller details and call summaries, lead qualification, appointment scheduling with supported calendars and transfers to staff.",
+};
+
 export const supportingServices: Service[] = [
+  receptionistService,
   {
     id: "process-automation",
     name: "Business Process Automation",

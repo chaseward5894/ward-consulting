@@ -4,6 +4,7 @@
 export const serviceInterests = [
   "AI Consulting & Implementation",
   "AI Tools, Plugins & Integrations",
+  "AI Phone Receptionist",
   "Business Process Automation",
   "Customer & Sales Automation",
   "Website & Digital Solutions",
@@ -17,6 +18,11 @@ export const legacyServiceInterests: Record<string, (typeof serviceInterests)[nu
   "Workflow Automation": "Business Process Automation",
   "Lead or Customer Automation": "Customer & Sales Automation",
   "Website or Digital Solution": "Website & Digital Solutions",
+};
+
+// Links such as /?service=ai-receptionist#contact preselect an interest
+export const interestFromLink: Record<string, (typeof serviceInterests)[number]> = {
+  "ai-receptionist": "AI Phone Receptionist",
 };
 
 export const businessTypes = [
