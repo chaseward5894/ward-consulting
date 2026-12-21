@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BookCall from "@/components/BookCall";
 
 // Closing call to action for inner pages; the form itself lives on the homepage
 export default function CtaBand({
@@ -22,6 +23,11 @@ export default function CtaBand({
           >
             Request a Free Consultation
           </Link>
+          <BookCall
+            where="cta_band"
+            label="Book a 15-minute call"
+            className="border border-slate-600 hover:border-slate-400 text-white font-semibold px-7 py-4 rounded-xl text-base text-center transition-colors"
+          />
           <a
             href="tel:6156639319"
             className="border border-slate-600 hover:border-slate-400 text-white font-semibold px-7 py-4 rounded-xl text-base text-center transition-colors"

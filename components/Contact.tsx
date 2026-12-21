@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import BookCall from "@/components/BookCall";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -149,6 +150,10 @@ export default function Contact() {
               </li>
             ))}
           </ul>
+          <BookCall
+            where="contact"
+            className="inline-block mb-6 bg-white hover:bg-slate-50 text-ink font-semibold px-6 py-3 rounded-xl text-sm border border-slate-300 transition-colors"
+          />
           <p className="text-sm text-slate-500">
             Prefer to talk now? Call{" "}
             <a href="tel:6156639319" className="text-ink font-medium underline underline-offset-4">

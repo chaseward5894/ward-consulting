@@ -6,6 +6,7 @@ import PageIntro from "@/components/PageIntro";
 import VideoPlayer from "@/components/VideoPlayer";
 import VideoKindBadge from "@/components/VideoKindBadge";
 import LeadSystem from "@/components/LeadSystem";
+import CrmShowcase from "@/components/CrmShowcase";
 import CtaBand from "@/components/CtaBand";
 import { videos, type VideoKind } from "@/lib/videos";
 
@@ -101,6 +102,12 @@ export default function OurWorkPage() {
         <section id="lead-system" className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-paper border-t border-slate-200">
           <div className="max-w-6xl mx-auto">
             <LeadSystem />
+          </div>
+        </section>
+
+        <section id="ward-crm" className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-t border-slate-200">
+          <div className="max-w-6xl mx-auto">
+            <CrmShowcase />
           </div>
         </section>
 

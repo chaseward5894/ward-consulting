@@ -16,6 +16,7 @@ export const aiService: Service = {
   name: "AI Consulting & Implementation",
   outcome: "Find where AI saves real time in your business, then put the right tools to work and teach your team to use them.",
   highlights: [
+    "AI Quick Start: a fixed-scope first project",
     "AI strategy and readiness assessments",
     "Choosing the right AI tools and plans",
     "ChatGPT and Claude setup for your team",
@@ -27,6 +28,10 @@ export const aiService: Service = {
   intro:
     "AI tools have become genuinely useful for small businesses, but knowing which ones to use, how to set them up and what to trust them with is hard. We start with how your business runs, find the tasks where AI saves real time, and handle the setup and training. Where AI isn't the right fit, we say so.",
   details: [
+    {
+      title: "AI Quick Start (starter project)",
+      detail: "A small, fixed-scope first project for teams already trying ChatGPT or Claude: a review of how your work gets done, the right tool set up for your team, one AI workflow for a task you repeat every week, reusable instructions, a training session and a written handoff. Quoted upfront; bigger integrations are scoped separately.",
+    },
     {
       title: "AI opportunity and readiness assessments",
       detail: "A plain-English review of where time goes in your business and which tasks AI could realistically help with: writing, summarizing, answering common questions, organizing information or reporting.",

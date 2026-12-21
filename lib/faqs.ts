@@ -20,7 +20,7 @@ export const homeFaqs: Faq[] = [
   {
     question: "How much does it cost?",
     answer:
-      "Every project is scoped individually, so there's no fixed price list. After a free consultation you get a clear scope and an upfront quote before anything begins, with no obligation to go ahead. Any third-party software subscriptions are separate and paid directly to the provider.",
+      "Every project is scoped individually, so there's no fixed price list. Starter projects, like an AI Quick Start or an AI phone receptionist setup, have a defined scope, so they're quick to quote. After a free consultation you get a clear scope and an upfront quote before anything begins, with no obligation to go ahead. Any third-party software subscriptions are separate and paid directly to the provider.",
   },
   {
     question: "Do I need to be technical?",

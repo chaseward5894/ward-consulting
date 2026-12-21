@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import ImplementationGap from "@/components/ImplementationGap";
 import Services from "@/components/Services";
 import Work from "@/components/Work";
 import HowItWorks from "@/components/HowItWorks";
@@ -9,13 +10,14 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import { homeFaqs } from "@/lib/faqs";
 
-// Seven sections. Detail lives on /services, /ai-tools and /our-work.
+// Eight sections. Detail lives on /services, /ai-tools and /our-work.
 export default function Home() {
   return (
     <>
       <Navbar />
       <main>
         <Hero />
+        <ImplementationGap />
         <Services />
         <Work />
         <HowItWorks />
