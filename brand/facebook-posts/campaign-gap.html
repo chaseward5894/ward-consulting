@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- "Using AI isn't the same as putting AI to work" campaign (Dec 2026). Render one at a time: campaign-gap.html?p=g1 …
+     g1–g5 = 1080x1350 feed posts · ad-sq = 1080x1080 ad · ad-story = 1080x1920 (text kept out of the top 14% and bottom 20%).
+     Figures: Goldman Sachs 10,000 Small Businesses alumni survey (lib/research.ts). Bars are drawn to exact percentages. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=block" rel="stylesheet">
+<style>
+  :root { --ink:#0f172a; --paper:#fafaf8; --accent:#1d4ed8; --sky:#60a5fa; --slate:#475569; --line:#e2e8f0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; font-family: "Inter", sans-serif; }
+  .slide { display: none; position: absolute; inset: 0; }
+  .on { display: block; }
+  .dark { color: #fff; background: radial-gradient(circle at 80% 18%, rgba(37,99,235,.42), transparent 46%),
+          radial-gradient(circle at 8% 96%, rgba(29,78,216,.22), transparent 42%), var(--ink); }
+  .light { color: var(--ink); background: radial-gradient(circle at 100% 0%, rgba(29,78,216,.10), transparent 40%),
+           radial-gradient(circle at 0% 100%, rgba(29,78,216,.08), transparent 40%), var(--paper); }
+  .wm { position: absolute; top: 64px; left: 80px; font-weight: 700; font-size: 30px; letter-spacing: -.01em; }
+  .dark .wm span { color: var(--sky); } .light .wm span { color: var(--accent); }
+  .in { position: absolute; left: 80px; right: 80px; }
+  .eyebrow { font-size: 20px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; margin-bottom: 26px; }
+  .dark .eyebrow { color: var(--sky); } .light .eyebrow { color: var(--accent); }
+  h1 { margin: 0; font-weight: 800; letter-spacing: -.035em; line-height: 1.03; }
+  .dark h1 em { font-style: normal; color: var(--sky); } .light h1 em { font-style: normal; color: var(--accent); }
+  .foot { position: absolute; left: 80px; right: 80px; bottom: 64px; display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; }
+  .url { font-size: 24px; font-weight: 600; }
+  .dark .url { color: #cbd5e1; }
+  .pill { flex: none; font-weight: 700; font-size: 22px; padding: 16px 26px; border-radius: 999px; }
+  .dark .pill { background: #fff; color: var(--ink); } .light .pill { background: var(--ink); color: #fff; }
+  .src { font-size: 17px; line-height: 1.45; max-width: 640px; }
+  .dark .src { color: #94a3b8; } .light .src { color: #64748b; }
+
+  /* stat bars (exact percentages of a full track) */
+  .stat { margin-top: 44px; }
+  .stat .row { display: flex; align-items: baseline; gap: 30px; }
+  .stat .n { font-size: 150px; font-weight: 800; letter-spacing: -.05em; line-height: .9; width: 330px; flex: none; }
+  .stat .l { font-size: 34px; line-height: 1.25; font-weight: 600; }
+  .track { margin-top: 22px; height: 22px; border-radius: 11px; background: rgba(255,255,255,.14); }
+  .light .track { background: var(--line); }
+  .fill { height: 22px; border-radius: 11px; background: #fff; }
+  .fill.hi { background: var(--sky); }
+  .light .fill { background: var(--ink); } .light .fill.hi { background: var(--accent); }
+
+  /* cards */
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 24px; box-shadow: 0 10px 30px rgba(15,23,42,.07); color: var(--ink); }
+  .steps { display: flex; flex-direction: column; gap: 24px; margin-top: 60px; }
+  .step { display: flex; gap: 28px; align-items: flex-start; padding: 34px 36px; }
+  .step .k { flex: none; width: 60px; height: 60px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; font-size: 30px; display: flex; align-items: center; justify-content: center; }
+  .step h2 { margin: 2px 0 8px; font-size: 36px; letter-spacing: -.02em; }
+  .step p { margin: 0; font-size: 25px; line-height: 1.4; color: var(--slate); }
+
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 60px; }
+  .vs .col { padding: 36px 34px; }
+  .vs h3 { margin: 0 0 22px; font-size: 30px; letter-spacing: -.01em; }
+  .vs ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px; }
+  .vs li { font-size: 25px; line-height: 1.35; color: var(--slate); padding-left: 34px; position: relative; }
+  .vs li::before { content: ""; position: absolute; left: 0; top: 12px; width: 14px; height: 14px; border-radius: 50%; background: #cbd5e1; }
+  .vs .go { background: var(--ink); border-color: var(--ink); }
+  .vs .go h3 { color: #fff; } .vs .go li { color: #e2e8f0; } .vs .go li::before { background: var(--sky); }
+
+  .notif { padding: 30px 32px; margin-top: 64px; }
+  .notif .top { display: flex; justify-content: space-between; align-items: center; font-size: 21px; color: #64748b; font-weight: 600; }
+  .notif .dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #16a34a; margin-right: 10px; }
+  .notif h4 { margin: 18px 0 14px; font-size: 34px; letter-spacing: -.02em; }
+  .notif dl { margin: 0; display: grid; grid-template-columns: 170px 1fr; row-gap: 12px; font-size: 25px; }
+  .notif dt { color: #64748b; } .notif dd { margin: 0; font-weight: 600; }
+  .tag { display: inline-block; margin-top: 22px; font-size: 18px; font-weight: 600; color: #64748b; border: 1px solid #cbd5e1; border-radius: 999px; padding: 7px 14px; }
+  .dark .tag { color: #94a3b8; border-color: rgba(255,255,255,.2); }
+
+  .quote { font-size: 58px; font-weight: 800; letter-spacing: -.03em; line-height: 1.12; }
+  .body { margin-top: 44px; font-size: 30px; line-height: 1.5; color: #cbd5e1; }
+  .sig { margin-top: 44px; font-size: 26px; font-weight: 700; color: #fff; }
+</style></head>
+<body>
+
+<!-- G1: 86% vs 15% (dark) -->
+<section class="slide dark" id="g1">
+  <div class="wm">Ward <span>Consulting</span></div>
+  <div class="in" style="top:190px">
+    <div class="eyebrow">The implementation gap</div>
+    <h1 style="font-size:80px">Using AI isn't the same as <em>putting AI to work.</em></h1>
+    <div class="stat" style="margin-top:70px"><div class="row"><div class="n">86%</div><div class="l">use AI in their business</div></div>
+      <div class="track"><div class="fill" style="width:86%"></div></div></div>
+    <div class="stat"><div class="row"><div class="n">15%</div><div class="l">have fully integrated it into their core operations</div></div>
+      <div class="track"><div class="fill hi" style="width:15%"></div></div></div>
+  </div>
+  <div class="foot"><div class="src">Goldman Sachs, "The AI Economy Is a Small Business Economy" (Oct 2026): survey of 2,473 alumni of its 10,000 Small Businesses program. Not all U.S. small businesses. Ward Consulting is not affiliated with Goldman Sachs.</div>
+    <div class="pill">wardconsultingco.com</div></div>
+</section>
+
+<!-- G2: what putting AI to work looks like (light) -->
+<section class="slide light" id="g2">
+  <div class="wm">Ward <span>Consulting</span></div>
+  <div class="in" style="top:180px">
+    <div class="eyebrow">What we actually do</div>
+    <h1 style="font-size:72px">Putting AI to work, <em>one task at a time.</em></h1>
+    <div class="steps">
+      <div class="card step"><div class="k">1</div><div><h2>Pick one real task</h2><p>Something your team repeats every week, like replies, summaries or reports.</p></div></div>
+      <div class="card step"><div class="k">2</div><div><h2>Set up the right tool</h2><p>ChatGPT, Claude or what you already pay for, in your business's name.</p></div></div>
+      <div class="card step"><div class="k">3</div><div><h2>Test it on your real work</h2><p>Adjusted until it does the job, with a person reviewing what matters.</p></div></div>
+      <div class="card step"><div class="k">4</div><div><h2>Train the team</h2><p>So it becomes how the work gets done, not a tab you open now and then.</p></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="url" style="color:var(--slate)">Free 15-minute call</div><div class="pill">wardconsultingco.com</div></div>
+</section>
+
+<!-- G3: receptionist for service businesses (dark) -->
+<section class="slide dark" id="g3">
+  <div class="wm">Ward <span>Consulting</span></div>
+  <div class="in" style="top:190px">
+    <div class="eyebrow">For HVAC, plumbing &amp; electrical crews</div>
+    <h1 style="font-size:84px">On a roof. In a crawlspace. <em>Who answers the phone?</em></h1>
+    <div class="card notif">
+      <div class="top"><span><span class="dot"></span>New call summary</span><span>2:14 PM</span></div>
+      <h4>Caller: Sarah · AC not cooling</h4>
+      <dl><dt>Where</dt><dd>Smyrna</dd><dt>Callback</dt><dd>(555) 010-0123</dd><dt>Needs</dt><dd>Visit this week; asked about Saturday hours</dd></dl>
+    </div>
+    <div class="tag">Illustrative example · not a real call</div>
+  </div>
+  <div class="foot"><div class="src" style="font-size:20px">An AI phone receptionist set up in your own account, tested with you before it takes a real call. Calls that can't wait go to you.</div>
+    <div class="pill">wardconsultingco.com</div></div>
+</section>
+
+<!-- G4: what does AI implementation mean? (light) -->
+<section class="slide light" id="g4">
+  <div class="wm">Ward <span>Consulting</span></div>
+  <div class="in" style="top:180px">
+    <div class="eyebrow">Plain English</div>
+    <h1 style="font-size:76px">What does "AI implementation" <em>actually mean?</em></h1>
+    <div class="vs">
+      <div class="card col"><h3>Using AI</h3><ul><li>Someone opens ChatGPT now and then</li><li>Starts from a blank prompt every time</li><li>Personal accounts, no settings</li><li>Results depend on who's typing</li></ul></div>
+      <div class="card col go"><h3>Putting AI to work</h3><ul><li>Built into one task you do every week</li><li>Saved instructions and templates</li><li>Business account, privacy set up</li><li>The whole team trained the same way</li></ul></div>
+    </div>
+  </div>
+  <div class="foot"><div class="url" style="color:var(--slate)">Make AI work for your business.</div><div class="pill">wardconsultingco.com</div></div>
+</section>
+
+<!-- G5: why we started Ward Consulting (dark, company voice; no personal details) -->
+<section class="slide dark" id="g5">
+  <div class="wm">Ward <span>Consulting</span></div>
+  <div class="in" style="top:230px">
+    <div class="eyebrow">Why we do this</div>
+    <div class="quote">Small businesses don't need more AI hype. They need someone to <span style="color:var(--sky)">set it up and show them how.</span></div>
+    <div class="body">Big companies have teams for this. A five-person business has the owner, after hours. We're the practical help in between: one task, set up properly, and taught.</div>
+    <div class="sig">The Ward Consulting Team · Middle Tennessee</div>
+  </div>
+  <div class="foot"><div class="url">Free 15-minute call</div><div class="pill">wardconsultingco.com</div></div>
+</section>
+
+<!-- Ad, square 1080x1080 -->
+<section class="slide dark" id="ad-sq">
+  <div class="wm" style="top:56px;left:72px;font-size:28px">Ward <span>Consulting</span></div>
+  <div class="in" style="top:150px;left:72px;right:72px">
+    <h1 style="font-size:70px">Using AI isn't the same as <em>putting AI to work.</em></h1>
+    <div class="stat" style="margin-top:46px"><div class="row"><div class="n" style="font-size:120px;width:270px">86%</div><div class="l" style="font-size:30px">use AI in their business</div></div>
+      <div class="track"><div class="fill" style="width:86%"></div></div></div>
+    <div class="stat" style="margin-top:34px"><div class="row"><div class="n" style="font-size:120px;width:270px">15%</div><div class="l" style="font-size:30px">have fully integrated it into core operations</div></div>
+      <div class="track"><div class="fill hi" style="width:15%"></div></div></div>
+  </div>
+  <div class="foot" style="left:72px;right:72px;bottom:52px"><div class="src" style="font-size:15px;max-width:600px">Goldman Sachs survey of 2,473 alumni of its 10,000 Small Businesses program (Oct 2026). Not all U.S. small businesses. Ward Consulting is not affiliated with Goldman Sachs.</div>
+    <div class="pill" style="font-size:20px">Free 15-min call</div></div>
+</section>
+
+<!-- Ad, story 1080x1920: text inside the middle safe area -->
+<section class="slide dark" id="ad-story">
+  <div class="in" style="top:300px">
+    <div class="wm" style="position:static;margin-bottom:60px;font-size:34px">Ward <span>Consulting</span></div>
+    <h1 style="font-size:92px">Using AI isn't the same as <em>putting AI to work.</em></h1>
+    <div class="stat" style="margin-top:80px"><div class="row"><div class="n">86%</div><div class="l">use AI in their business</div></div>
+      <div class="track"><div class="fill" style="width:86%"></div></div></div>
+    <div class="stat"><div class="row"><div class="n">15%</div><div class="l">have fully integrated it into core operations</div></div>
+      <div class="track"><div class="fill hi" style="width:15%"></div></div></div>
+    <div class="src" style="margin-top:56px;font-size:20px;max-width:none">Goldman Sachs survey of 2,473 alumni of its 10,000 Small Businesses program (Oct 2026). Not all U.S. small businesses. Ward Consulting is not affiliated with Goldman Sachs.</div>
+    <div class="pill" style="display:inline-block;margin-top:44px;font-size:26px">Free 15-minute call · wardconsultingco.com</div>
+  </div>
+</section>
+
+<script>
+  const p = new URLSearchParams(location.search).get('p') || 'g1';
+  (document.getElementById(p) || document.getElementById('g1')).classList.add('on');
+</script>
+</body></html>
