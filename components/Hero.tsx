@@ -28,15 +28,16 @@ export default function Hero() {
               Request a Free Consultation
             </a>
             <a
-              href="#services"
+              href="/ai-opportunity-finder"
               className="bg-white hover:bg-slate-50 text-ink font-semibold px-7 py-4 rounded-xl text-base text-center border border-slate-300 transition-colors"
             >
-              Explore Services
+              Find Your AI Opportunity
             </a>
           </div>
 
           <p className="mt-6 text-sm text-slate-500">
-            No technical background needed. Free consultation, upfront quote, no obligation.
+            No technical background needed. Free consultation, upfront quote, no obligation. Or{" "}
+            <a href="#services" className="text-ink font-medium underline underline-offset-4">explore our services</a>.
           </p>
         </div>
 

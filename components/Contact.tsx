@@ -150,6 +150,13 @@ export default function Contact() {
               </li>
             ))}
           </ul>
+          <p className="mb-6 rounded-xl border border-slate-200 bg-paper px-5 py-4 text-sm text-slate-600 leading-relaxed">
+            Not sure what to ask for? Try the{" "}
+            <Link href="/ai-opportunity-finder" className="font-semibold text-accent underline underline-offset-4 hover:text-ink">
+              AI Opportunity Finder
+            </Link>
+            : seven quick questions and you&apos;ll see one practical place to start, right away.
+          </p>
           <BookCall
             where="contact"
             className="inline-block mb-6 bg-white hover:bg-slate-50 text-ink font-semibold px-6 py-3 rounded-xl text-sm border border-slate-300 transition-colors"

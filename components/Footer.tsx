@@ -67,6 +67,15 @@ export default function Footer() {
               </ul>
             </div>
             <div>
+              <p className="text-white text-sm font-semibold mb-3">Resources</p>
+              <ul className="space-y-1 text-sm">
+                <li><Link href="/ai-opportunity-finder" className="inline-block py-1 hover:text-white transition-colors">AI Opportunity Finder</Link></li>
+                <li><Link href="/ai-for-home-service-businesses" className="inline-block py-1 hover:text-white transition-colors">AI for Home Service Businesses</Link></li>
+                <li><Link href="/ai-for-professional-offices" className="inline-block py-1 hover:text-white transition-colors">AI for Professional Offices</Link></li>
+                <li><Link href="/guides" className="inline-block py-1 hover:text-white transition-colors">Guides</Link></li>
+              </ul>
+            </div>
+            <div>
               <p className="text-white text-sm font-semibold mb-3">Company</p>
               <ul className="space-y-1 text-sm">
                 <li><Link href="/our-work" className="inline-block py-1 hover:text-white transition-colors">Our Work</Link></li>

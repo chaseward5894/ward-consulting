@@ -7,8 +7,9 @@ const links = [
   { href: "/#services", label: "Services" },
   { href: "/ai-tools", label: "AI Tools" },
   { href: "/our-work", label: "Our Work" },
+  { href: "/guides", label: "Guides" },
   { href: "/#about", label: "About" },
-  { href: "/#faq", label: "FAQ" },
+  { href: "/ai-opportunity-finder", label: "Opportunity Finder" },
 ];
 
 export default function Navbar() {
@@ -42,19 +43,19 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop nav */}
-          <div className="hidden lg:flex items-center gap-7">
+          <div className="hidden lg:flex items-center gap-4 xl:gap-7">
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-sm text-slate-600 hover:text-ink transition-colors"
+                className="text-sm text-slate-600 hover:text-ink transition-colors whitespace-nowrap"
               >
                 {link.label}
               </Link>
             ))}
             <Link
               href="/#contact"
-              className="bg-ink hover:bg-slate-800 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors"
+              className="bg-ink hover:bg-slate-800 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors whitespace-nowrap"
             >
               Request a Free Consultation
             </Link>

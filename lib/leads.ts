@@ -14,6 +14,44 @@ const FALLBACK_FROM = "Ward Consulting <onboarding@resend.dev>";
 
 export type StepResult = { ok: true; note?: string } | { ok: false; reason: string };
 
+/** Form values are interpolated into email HTML, so escape them first */
+export function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+/**
+ * The lead as JSON, hidden in an HTML comment at the end of the owner alert. Ward SDR's hourly
+ * mailbox check reads it from alerts that pass DKIM for wardconsultingco.com and hands the lead to
+ * Ward CRM, so website leads reach the CRM without a new account, API key or paid service.
+ * Base64 keeps the JSON intact through email encoding and stops "-->" inside text from ending the comment.
+ */
+export type CrmLead = {
+  v: 1;
+  source: "contact_form" | "opportunity_finder";
+  id: string;
+  at: string;
+  name: string;
+  businessName: string;
+  email: string;
+  phone: string;
+  website: string;
+  businessType: string;
+  serviceInterest: string;
+  message: string;
+  followUp: boolean;
+  answers?: Record<string, string | string[]>;
+  recommendation?: { title: string; service: string; complexity: string; estimate: string };
+};
+
+export function crmBlock(lead: CrmLead) {
+  return `<!--WARD-LEAD:${Buffer.from(JSON.stringify(lead), "utf8").toString("base64")}-->`;
+}
+
 /** Logs one line of JSON with no names, addresses or message text in it. */
 export function logEvent(level: "info" | "warn" | "error", event: string, fields: Record<string, unknown> = {}) {
   console[level](JSON.stringify({ event, ...fields }));

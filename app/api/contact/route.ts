@@ -6,7 +6,7 @@ import {
   legacyServiceInterests,
   serviceInterests,
 } from "@/lib/contact";
-import { logEvent, recordInSheet, sendEmail } from "@/lib/leads";
+import { crmBlock, escapeHtml, logEvent, recordInSheet, sendEmail } from "@/lib/leads";
 import {
   MIN_FILL_MS,
   clientIp,
@@ -18,16 +18,6 @@ import {
 } from "@/lib/spam";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-// Form values are interpolated into email HTML, so escape them first
-function escapeHtml(value: string) {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
 
 function isHttpUrl(value: string) {
   try {
@@ -196,6 +186,21 @@ export async function POST(req: NextRequest) {
           }
           <p style="color: #94a3b8; font-size: 12px; margin-top: 24px;">Reference: ${id}</p>
         </div>
+        ${crmBlock({
+          v: 1,
+          source: "contact_form",
+          id,
+          at: new Date().toISOString(),
+          name: body.name,
+          businessName: body.businessName,
+          email: body.email,
+          phone: body.phone,
+          website: body.website,
+          businessType: body.businessType,
+          serviceInterest: body.serviceInterest,
+          message: body.repeatTask ? `${body.problem}\n\nTask repeated daily: ${body.repeatTask}` : body.problem,
+          followUp: true,
+        })}
       `,
       },
       `lead-owner-${id}`,

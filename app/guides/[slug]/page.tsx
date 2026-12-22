@@ -1,0 +1,142 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import CtaBand from "@/components/CtaBand";
+import { type Block, guideBySlug, guides } from "@/lib/guides";
+
+export function generateStaticParams() {
+  return guides.map((g) => ({ slug: g.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const g = guideBySlug((await params).slug);
+  if (!g) return {};
+  return {
+    title: g.metaTitle,
+    description: g.description,
+    alternates: { canonical: `/guides/${g.slug}` },
+    openGraph: { title: g.title, description: g.description, url: `/guides/${g.slug}`, siteName: "Ward Consulting", locale: "en_US", type: "article" },
+  };
+}
+
+function render(b: Block, i: number) {
+  switch (b.type) {
+    case "h2":
+      return <h2 key={i} className="text-2xl font-semibold tracking-tight text-ink mt-12 mb-4">{b.text}</h2>;
+    case "h3":
+      return <h3 key={i} className="text-lg font-semibold text-ink mt-8 mb-3">{b.text}</h3>;
+    case "p":
+      return <p key={i} className="text-slate-700 leading-relaxed mb-4">{b.text}</p>;
+    case "ul":
+      return (
+        <ul key={i} className="list-disc pl-6 space-y-2 text-slate-700 leading-relaxed mb-5">
+          {b.items.map((x) => <li key={x}>{x}</li>)}
+        </ul>
+      );
+    case "ol":
+      return (
+        <ol key={i} className="list-decimal pl-6 space-y-2 text-slate-700 leading-relaxed mb-5">
+          {b.items.map((x) => <li key={x}>{x}</li>)}
+        </ol>
+      );
+    case "note":
+      return <p key={i} className="rounded-xl border border-slate-200 bg-paper p-5 text-slate-700 leading-relaxed my-6">{b.text}</p>;
+    case "table":
+      return (
+        <div key={i} className="my-6 overflow-x-auto rounded-xl border border-slate-200">
+          <table className="w-full text-sm text-left">
+            <caption className="caption-bottom text-xs text-slate-500 p-3 text-left">{b.caption}</caption>
+            <thead className="bg-paper text-ink">
+              <tr>{b.head.map((h) => <th key={h} scope="col" className="px-4 py-3 font-semibold">{h}</th>)}</tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200">
+              {b.rows.map((r, ri) => (
+                <tr key={ri}>{r.map((c, ci) => <td key={ci} className="px-4 py-3 text-slate-700 align-top">{c}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+  }
+}
+
+export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {
+  const g = guideBySlug((await params).slug);
+  if (!g) notFound();
+  const others = guides.filter((x) => x.slug !== g.slug);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: g.title,
+    description: g.description,
+    dateModified: g.updated,
+    author: { "@type": "Organization", name: "Ward Consulting", url: "https://wardconsultingco.com" },
+    publisher: { "@type": "Organization", name: "Ward Consulting" },
+    mainEntityOfPage: `https://wardconsultingco.com/guides/${g.slug}`,
+  };
+  const finderHref = g.finderIndustry ? `/ai-opportunity-finder?industry=${g.finderIndustry}` : "/ai-opportunity-finder";
+  return (
+    <>
+      <Navbar />
+      <main>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <article className="pt-32 sm:pt-36 pb-16 px-4 sm:px-6 lg:px-8 bg-white">
+          <div className="max-w-3xl mx-auto">
+            <p className="text-sm text-slate-500 mb-5">
+              <Link href="/guides" className="font-semibold text-accent hover:text-ink">Guides</Link> · {g.readMinutes} min read · Facts checked{" "}
+              {new Date(g.updated + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", year: "numeric" })}
+            </p>
+            <h1 className="text-4xl sm:text-5xl font-semibold text-ink leading-[1.1] tracking-tight mb-8">{g.title}</h1>
+            <div className="rounded-2xl bg-paper border border-slate-200 p-6 sm:p-7 mb-4">
+              <h2 className="text-sm font-semibold uppercase tracking-[0.12em] text-slate-500 mb-3">The short version</h2>
+              <ul className="space-y-2">
+                {g.summary.map((s) => (
+                  <li key={s} className="flex gap-3 text-slate-800 leading-relaxed">
+                    <span className="mt-2.5 w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" aria-hidden="true" />
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            {g.body.map(render)}
+
+            <div className="mt-12 rounded-2xl bg-ink text-white p-6 sm:p-8">
+              <h2 className="text-xl font-semibold mb-2">See where your business could start</h2>
+              <p className="text-slate-300 leading-relaxed mb-5">Seven quick questions, one practical recommendation, shown right away. No name or email needed.</p>
+              <Link href={finderHref} className="inline-block bg-white hover:bg-slate-100 text-ink font-semibold px-6 py-3.5 rounded-xl text-sm transition-colors">
+                Try the AI Opportunity Finder
+              </Link>
+            </div>
+
+            {g.sources.length > 0 && (
+              <section className="mt-12" aria-labelledby="sources">
+                <h2 id="sources" className="text-sm font-semibold uppercase tracking-[0.12em] text-slate-500 mb-3">Sources</h2>
+                <ul className="space-y-1.5 text-sm">
+                  {g.sources.map((s) => (
+                    <li key={s.url}>
+                      <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-slate-700 underline underline-offset-2 hover:text-ink">{s.label}</a>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-3 text-xs text-slate-500">Prices and rules change. We check the figures on this page against the sources above and update the date at the top when we do. Ward Consulting isn&apos;t affiliated with any company named here.</p>
+              </section>
+            )}
+
+            <section className="mt-12 border-t border-slate-200 pt-8" aria-labelledby="more">
+              <h2 id="more" className="text-lg font-semibold text-ink mb-3">More guides</h2>
+              <ul className="space-y-2">
+                {others.map((o) => (
+                  <li key={o.slug}><Link href={`/guides/${o.slug}`} className="font-semibold text-accent hover:text-ink">{o.title} →</Link></li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        </article>
+        <CtaBand />
+      </main>
+      <Footer />
+    </>
+  );
+}
