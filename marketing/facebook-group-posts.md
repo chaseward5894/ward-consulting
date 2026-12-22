@@ -1,0 +1,112 @@
+# Facebook group posts: drafts for approval
+
+Posted as the **Ward Consulting Page**, never a personal profile. Nothing here is posted until it is approved.
+
+## The four groups and their rules
+
+| Group | Promotion rule | Use it for |
+|---|---|---|
+| Middle TN Small Businesses | One promo post a day. You may answer recommendation requests with your services, but never DM anyone unless they ask. | Intro, tips, replies to "anyone recommend…" posts |
+| HIP Murfreesboro & Smyrna Small Business | At most 3 business posts a week | Intro, then at most 1–2 tips a week |
+| Murfreesboro, TN Connecting With Small Business | No promo ban; be kind and respect privacy | Intro, tips |
+| Small Business of Murfreesboro and Rutherford County | No posted rules | Intro, tips |
+
+## Posting plan
+
+- **One group a day, not all four at once.** The same text in four groups on the same day looks like spam to Facebook and to members.
+- **Order:** intro first in each group, then one tip a week per group at most.
+- **Reply to every comment** on our posts within a day. Never send a DM unless the person asks.
+- Each link is tagged with the group name so GA4 shows which group sends visitors.
+- Leave the composer's **"AI label" off**. These are plain text posts, with no AI-generated images.
+
+| Day | Group | Post |
+|---|---|---|
+| 1 | Middle TN Small Businesses | Intro |
+| 2 | HIP Murfreesboro & Smyrna Small Business | Intro |
+| 3 | Murfreesboro, TN Connecting With Small Business | Intro |
+| 4 | Small Business of Murfreesboro and Rutherford County | Intro |
+| Week 2 | One group a day, rotating | Tip 1 |
+| Week 3 | One group a day, rotating | Tip 2 |
+| Week 4 | One group a day, rotating | Tip 3 |
+
+Link tags use `utm_campaign=fb_groups` with `utm_content` set to the group. `{group}` is one of `middletn`, `hip`, `connecting` or `rutherford`.
+
+---
+
+## Post 1: Intro
+
+> Hi everyone! We're Ward Consulting, a new local company based in Murfreesboro. Thanks for having us.
+>
+> We help small businesses put AI to work on everyday tasks: setting up ChatGPT or Claude for your team, automating the busywork (quotes, follow-ups, routine emails) and training your people to use it well.
+>
+> Plain English, no tech jargon, and we'll tell you honestly if AI isn't a good fit for something.
+>
+> If you're curious where AI could save your business time, there's a free 2-minute assessment on our site. No email needed to see your results:
+> https://wardconsultingco.com/ai-opportunity-finder?utm_source=facebook&utm_medium=social&utm_campaign=fb_groups&utm_content={group}
+>
+> Happy to answer any AI questions in the comments, too. What's one task you wish took less time?
+
+## Post 2 (Tip 1): Three everyday AI tasks for a small business
+
+> Quick AI tip for small business owners 💡
+>
+> Three simple ways to use ChatGPT or Claude this week, no setup needed:
+>
+> 1️⃣ **Rough notes → clean follow-up.** Paste your quick notes from a call or job and ask: "Turn this into a friendly follow-up email to the customer."
+>
+> 2️⃣ **Bullet points → quote description.** List what the job includes and ask for a clear, professional description to put on the quote.
+>
+> 3️⃣ **Same question, same answer.** Keep a list of the questions customers ask most, with your real answers. When one comes in, paste the list and the question and ask for a reply in your words.
+>
+> One rule: always read it before you send it. AI writes the first draft; you're still the expert.
+>
+> Which of these would save you the most time?
+
+## Post 3 (Tip 2): Before you paste anything into ChatGPT
+
+> AI tip: what NOT to paste into ChatGPT, Claude or any AI chat 🔒
+>
+> ❌ Passwords, card numbers or bank details
+> ❌ Social Security numbers or other ID numbers
+> ❌ Customer health, legal or financial details
+>
+> ✅ Do this instead: swap names for "Customer A" and leave out account numbers. The AI still writes a great draft.
+>
+> ✅ Check your settings. Most AI tools have a setting that controls whether your chats can be used to improve their models. Business plans usually have it off by default; on free and personal plans you can usually turn it off yourself.
+>
+> A few minutes of setup makes AI much safer for your business. Questions? Drop them below and we'll answer.
+
+## Post 4 (Tip 3): Find your first AI task
+
+> Not sure where AI fits in your business? Start with one question:
+>
+> **"What do I type, write or explain more than once a week?"**
+>
+> That's usually your best first AI task: estimates, appointment reminders, review replies, job descriptions, the same email to every new customer.
+>
+> Pick one, try it with ChatGPT or Claude for a week, and see how much time it saves.
+>
+> Want a shortcut? Our free 2-minute AI Opportunity Finder suggests a starting point for your type of business. No email needed:
+> https://wardconsultingco.com/ai-opportunity-finder?utm_source=facebook&utm_medium=social&utm_campaign=fb_groups&utm_content={group}
+
+---
+
+## Reply templates (for comments and "anyone recommend…?" posts)
+
+Use these only when someone asks for help with AI, automation, ChatGPT or similar. Don't reply to unrelated requests. In Middle TN Small Businesses, never write "messaging you" or "sending a DM". Answer in the comments and let them reach out.
+
+**Someone asks for an AI or automation recommendation**
+> We're Ward Consulting, a local company here in Murfreesboro. Helping small businesses set up AI (ChatGPT, Claude, automating quotes and follow-ups) is exactly what we do. If it helps, there's a free 2-minute assessment on our site that suggests a starting point: https://wardconsultingco.com/ai-opportunity-finder?utm_source=facebook&utm_medium=social&utm_campaign=fb_groups&utm_content={group}. Happy to answer questions here too!
+
+**Someone asks a general AI question (for example, "is ChatGPT worth paying for?")**
+> Give a genuinely helpful answer in 2–4 sentences, with no link and no pitch. Add "Happy to help if you have more questions!" only if it fits.
+
+**Someone comments "interested" or "how much?" on our post**
+> Thanks! It depends on what you need, and you always get a fixed quote before any work starts. The easiest first step is a free 15-minute call: https://wardconsultingco.com/#contact. Or send the Page a message whenever it's convenient.
+
+## Rules for every post and reply
+
+- Company voice ("we"), never the owner's name or face.
+- No prices, no guaranteed savings or results, no claims about past customers.
+- Never say a business misses calls or loses work, and never claim we've already built an AI phone receptionist for someone.
+- If the Goldman Sachs statistic is used, word it exactly as on the website, with the population named and the no-affiliation line.
