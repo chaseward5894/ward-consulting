@@ -1,6 +1,6 @@
 # Campaign: "Using AI isn't the same as putting AI to work." (drafts, Dec 21, 2026)
 
-**Status: every post and the ad are drafts for review. Nothing has been scheduled, published or built in Ads Manager.**
+**Status (Dec 21, 2026): the owner approved all five posts. G1–G4 are scheduled in Business Suite (11:30 AM CT, photo + caption, no boost). G5 is not scheduled yet: Meta only schedules up to 29 days ahead, so Jan 21 can be set from about Dec 23. The ad is still a proposal, not built in Ads Manager.**
 The five posts already scheduled (Dec 22, Dec 23, Dec 29, Jan 5, Jan 8) were checked and left exactly as they were.
 
 Graphics: [`brand/facebook-posts/campaign/`](../brand/facebook-posts/campaign/) (made from
@@ -26,13 +26,13 @@ savings figures, or anything implying a specific business is behind.
 | Tue Dec 22 | 3 places small businesses get value from AI first | already scheduled |
 | Wed Dec 23 | AI phone receptionist launch | already scheduled |
 | Tue Dec 29 | What happens when a customer fills out your form | already scheduled |
-| **Mon Jan 4** | **G1: 86% vs 15%** (new year, campaign launch) | draft |
+| **Mon Jan 4** | **G1: 86% vs 15%** (new year, campaign launch) | scheduled |
 | Tue Jan 5 | Built for every screen (websites) | already scheduled |
 | Fri Jan 8 | What's one task your team repeats every day? | already scheduled |
-| **Tue Jan 12** | **G2: What we actually do (AI Quick Start)** | draft |
-| **Thu Jan 14** | **G3: AI receptionist for service crews** | draft |
-| **Tue Jan 19** | **G4: What does "AI implementation" actually mean?** | draft |
-| **Thu Jan 21** | **G5: Why we do this** | draft |
+| **Tue Jan 12** | **G2: What we actually do (AI Quick Start)** | scheduled |
+| **Thu Jan 14** | **G3: AI receptionist for service crews** | scheduled |
+| **Tue Jan 19** | **G4: What does "AI implementation" actually mean?** | scheduled |
+| **Thu Jan 21** | **G5: Why we do this** | approved; schedule from Dec 23 (29-day limit) |
 
 Holiday week stays light. G4 is kept away from the Jan 8 post because both are about everyday tasks.
 
