@@ -1,8 +1,7 @@
-// Free 15-minute call booking. Set NEXT_PUBLIC_BOOKING_URL (Vercel → Settings →
-// Environment Variables) to the public link of a free booking page on the
-// business account, e.g. a Google Calendar appointment schedule
-// (https://calendar.app.google/...). Until it is set, every "Book a call"
-// button is hidden and the contact form stays the only way in.
+// Free 15-minute consultation booking: the Google Calendar appointment page on
+// the business account (set up 2026-12-21). NEXT_PUBLIC_BOOKING_URL (Vercel →
+// Settings → Environment Variables) overrides it; setting that variable to
+// "off" hides every booking button, leaving the contact form as the only way in.
 //
 // Only these hosts are accepted, so a typo or a personal calendar link can't
 // slip onto the site. It opens in a new tab as a plain link, so the site's
@@ -20,4 +19,7 @@ function clean(url: string | undefined): string {
   }
 }
 
-export const bookingUrl = clean(process.env.NEXT_PUBLIC_BOOKING_URL);
+const DEFAULT_BOOKING_URL = "https://calendar.app.google/gRVkTfpgE2BK2cu28";
+const configured = process.env.NEXT_PUBLIC_BOOKING_URL?.trim();
+
+export const bookingUrl = configured === "off" ? "" : clean(configured || DEFAULT_BOOKING_URL);

@@ -108,6 +108,7 @@ export default function ImplementationGap() {
               where="implementation_gap"
               className="font-semibold text-accent underline underline-offset-4 hover:text-ink"
             />
+            .
           </p>
         </div>
       </div>

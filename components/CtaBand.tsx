@@ -11,12 +11,13 @@ export default function CtaBand({
 }) {
   return (
     <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-ink text-white">
-      <div className="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+      {/* Text above the buttons: three buttons beside the text squeezed the heading on laptop screens. */}
+      <div className="max-w-6xl mx-auto flex flex-col gap-8">
         <div className="max-w-2xl">
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight mb-3">{title}</h2>
           <p className="text-slate-300 leading-relaxed">{text}</p>
         </div>
-        <div className="flex flex-col sm:flex-row gap-3 flex-shrink-0">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
           <Link
             href="/#contact"
             className="bg-white hover:bg-slate-100 text-ink font-semibold px-7 py-4 rounded-xl text-base text-center transition-colors"
@@ -25,7 +26,6 @@ export default function CtaBand({
           </Link>
           <BookCall
             where="cta_band"
-            label="Book a 15-minute call"
             className="border border-slate-600 hover:border-slate-400 text-white font-semibold px-7 py-4 rounded-xl text-base text-center transition-colors"
           />
           <a
