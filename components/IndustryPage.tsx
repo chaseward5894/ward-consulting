@@ -123,7 +123,7 @@ export default function IndustryPage({ page }: { page: Industry }) {
               </ul>
             </div>
             <div className="lg:col-span-8">
-              <OpportunityFinder initialIndustry={page.finderIndustry} />
+              <OpportunityFinder initialIndustry={page.finderIndustry} location={`industry_${page.finderIndustry}`} />
             </div>
           </div>
         </section>

@@ -15,11 +15,12 @@ type Props = {
   video: Video;
   sizes: string;
   large?: boolean;
+  poster?: string; // overrides video.poster (the homepage uses the overview's original hero still)
 };
 
 // Shows only a lightweight poster until the visitor presses play: no video bytes
 // are downloaded before that, nothing autoplays, and sound only starts on request.
-export default function VideoPlayer({ video, sizes, large = false }: Props) {
+export default function VideoPlayer({ video, sizes, large = false, poster = video.poster }: Props) {
   const [started, setStarted] = useState(false);
   const wrapper = useRef<HTMLDivElement>(null);
   const player = useRef<HTMLVideoElement>(null);
@@ -48,7 +49,7 @@ export default function VideoPlayer({ video, sizes, large = false }: Props) {
         <video
           ref={player}
           src={video.src}
-          poster={video.poster}
+          poster={poster}
           controls
           autoPlay
           playsInline
@@ -64,7 +65,7 @@ export default function VideoPlayer({ video, sizes, large = false }: Props) {
           aria-label={`Play video: ${video.title} (${video.duration})`}
           className="group absolute inset-0 h-full w-full cursor-pointer"
         >
-          <Image src={video.poster} alt="" fill sizes={sizes} className="object-cover" />
+          <Image src={poster} alt="" fill sizes={sizes} className="object-cover" />
           <span className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent" aria-hidden="true" />
           <span
             className={`absolute flex items-center gap-2.5 rounded-full bg-white text-ink font-semibold shadow-lg ring-1 ring-black/5 transition-transform group-hover:scale-[1.03] ${

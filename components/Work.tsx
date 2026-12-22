@@ -17,7 +17,7 @@ export default function Work() {
 
         <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-14">
           <div className="lg:col-span-8">
-            <VideoPlayer video={featuredVideo} large sizes="(min-width: 1152px) 740px, (min-width: 1024px) 66vw, 100vw" />
+            <VideoPlayer video={featuredVideo} large poster="/videos/overview-preview.jpg" sizes="(min-width: 1152px) 740px, (min-width: 1024px) 66vw, 100vw" />
           </div>
           <div className="lg:col-span-4">
             <VideoKindBadge kind={featuredVideo.kind} />

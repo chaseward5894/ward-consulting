@@ -44,12 +44,26 @@ const optionClass = (selected: boolean) =>
 const inputClass =
   "w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-base sm:text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent";
 
-export default function OpportunityFinder({ initialIndustry = "" }: { initialIndustry?: string }) {
+type Intro = { title: string; text: string; badges: string[] };
+
+// One engine, three places: /ai-opportunity-finder, the industry pages and the homepage hero.
+// `location` only labels analytics events (finder_page, home_hero, industry_<id>); the questions,
+// result, email form, consent and CRM capture are identical everywhere.
+export default function OpportunityFinder({
+  initialIndustry = "",
+  location = "finder_page",
+  intro,
+}: {
+  initialIndustry?: string;
+  location?: string;
+  intro?: Intro;
+}) {
   const [answers, setAnswers] = useState<Answers>({ ...emptyAnswers, industry: initialIndustry });
   const [step, setStep] = useState(initialIndustry ? 1 : 0);
   const [done, setDone] = useState(false);
   const started = useRef(false);
   const heading = useRef<HTMLHeadingElement>(null);
+  const box = useRef<HTMLDivElement>(null);
   const firstRender = useRef(true);
 
   const presetIndustry = useCallback((id: string) => {
@@ -63,7 +77,13 @@ export default function OpportunityFinder({ initialIndustry = "" }: { initialInd
       firstRender.current = false;
       return;
     }
-    heading.current?.focus();
+    heading.current?.focus({ preventScroll: true });
+    // Keep the progress bar and question in view (below the fixed header) without jumping when they already are
+    const top = box.current?.getBoundingClientRect().top;
+    // An instant jump: a smooth scroll gets cancelled by the browser's scroll anchoring when the card changes height
+    if (top !== undefined && (top < 72 || top > window.innerHeight * 0.5)) {
+      window.scrollTo({ top: window.scrollY + top - 80, behavior: "instant" });
+    }
   }, [step, done]);
 
   const q: QuestionId = questionOrder[step];
@@ -71,7 +91,7 @@ export default function OpportunityFinder({ initialIndustry = "" }: { initialInd
   function set(id: QuestionId, value: string) {
     if (!started.current) {
       started.current = true;
-      track("finder_start");
+      track("finder_start", { finder_location: location });
     }
     setAnswers((prev) => {
       const next = { ...prev, [id]: value } as Answers;
@@ -106,9 +126,9 @@ export default function OpportunityFinder({ initialIndustry = "" }: { initialInd
     if (done && !reported.current) {
       reported.current = true;
       const r = recommend(answers);
-      track("finder_complete", { finder_task: answers.task, finder_service: r.service.id, finder_industry: answers.industry });
+      track("finder_complete", { finder_task: answers.task, finder_service: r.service.id, finder_industry: answers.industry, finder_location: location });
     }
-  }, [done, answers]);
+  }, [done, answers, location]);
 
   function restart() {
     setAnswers({ ...emptyAnswers });
@@ -118,7 +138,11 @@ export default function OpportunityFinder({ initialIndustry = "" }: { initialInd
   }
 
   if (done) {
-    return <Result answers={answers} onRestart={restart} onBack={() => setDone(false)} headingRef={heading} />;
+    return (
+      <div ref={box}>
+        <Result answers={answers} onRestart={restart} onBack={() => setDone(false)} headingRef={heading} location={location} />
+      </div>
+    );
   }
 
   const { title, help } = questionText(q, answers);
@@ -126,12 +150,27 @@ export default function OpportunityFinder({ initialIndustry = "" }: { initialInd
   const total = questionOrder.length;
 
   return (
-    <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8">
+    <div ref={box} className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-8 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-16px_rgba(15,23,42,0.16)]">
       <Suspense fallback={null}>
         <IndustryFromLink onIndustry={presetIndustry} />
       </Suspense>
 
-      <div className="flex items-center justify-between gap-4 mb-6">
+      {intro && (
+        <div className="mb-4 pb-4 sm:mb-6 sm:pb-6 border-b border-slate-200">
+          <p className="text-lg sm:text-2xl font-semibold tracking-tight text-ink">{intro.title}</p>
+          <p className="mt-1.5 sm:mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">{intro.text}</p>
+          <ul className="mt-2 sm:mt-3 flex flex-wrap items-center gap-x-2 text-sm font-medium text-accent" aria-label="About this assessment">
+            {intro.badges.map((b, i) => (
+              <li key={b} className="flex items-center gap-2">
+                {i > 0 && <span className="text-slate-300" aria-hidden="true">·</span>}
+                {b}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <div className="flex items-center justify-between gap-4 mb-3 sm:mb-6">
         <p className="text-sm text-slate-500" aria-live="polite">
           Question {step + 1} of {total}
         </p>
@@ -141,7 +180,7 @@ export default function OpportunityFinder({ initialIndustry = "" }: { initialInd
           </button>
         )}
       </div>
-      <div className="h-1.5 rounded-full bg-slate-100 mb-8" aria-hidden="true">
+      <div className="h-1.5 rounded-full bg-slate-100 mb-5 sm:mb-8" aria-hidden="true">
         <div className="h-1.5 rounded-full bg-accent transition-all" style={{ width: `${((step + 1) / total) * 100}%` }} />
       </div>
 
@@ -152,7 +191,7 @@ export default function OpportunityFinder({ initialIndustry = "" }: { initialInd
 
       {q === "software" ? (
         <>
-          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2" role="group" aria-label={title}>
+          <div className="mt-4 sm:mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2" role="group" aria-label={title}>
             {options.map((o) => {
               const on = answers.software.includes(o.id);
               return (
@@ -194,7 +233,7 @@ export default function OpportunityFinder({ initialIndustry = "" }: { initialInd
         </>
       ) : (
         <>
-          <div className="mt-6 grid grid-cols-1 gap-2">
+          <div className="mt-4 sm:mt-6 grid grid-cols-1 gap-2">
             {options.map((o) => (
               <button key={o.id} type="button" aria-pressed={answers[q] === o.id} onClick={() => choose(q, o.id)} className={optionClass(answers[q] === o.id)}>
                 {o.label}
@@ -210,7 +249,7 @@ export default function OpportunityFinder({ initialIndustry = "" }: { initialInd
         </>
       )}
 
-      {step === 0 && (
+      {step === 0 && !intro && (
         <p className="mt-8 text-sm text-slate-500">
           About two minutes. You see your result right away, and we don&apos;t ask for your name or email to show it.
         </p>
@@ -246,11 +285,13 @@ function Result({
   onRestart,
   onBack,
   headingRef,
+  location,
 }: {
   answers: Answers;
   onRestart: () => void;
   onBack: () => void;
   headingRef: React.RefObject<HTMLHeadingElement | null>;
+  location: string;
 }) {
   const r = recommend(answers);
   const complexityColor = r.complexity === "Low" ? "bg-green-50 text-green-800" : r.complexity === "Moderate" ? "bg-amber-50 text-amber-800" : "bg-rose-50 text-rose-800";
@@ -319,7 +360,7 @@ function Result({
           <p className="text-sm font-semibold text-ink mb-1">Suggested first step</p>
           <p className="text-slate-700 leading-relaxed">{r.firstStep}</p>
           <div className="mt-5 flex flex-col sm:flex-row gap-3">
-            <BookCall where="finder_result" className="bg-ink hover:bg-slate-800 text-white font-semibold px-6 py-3.5 rounded-xl text-sm text-center transition-colors" />
+            <BookCall where={`finder_result_${location}`} className="bg-ink hover:bg-slate-800 text-white font-semibold px-6 py-3.5 rounded-xl text-sm text-center transition-colors" />
             <Link href={r.service.href} className="bg-white hover:bg-slate-50 text-ink font-semibold px-6 py-3.5 rounded-xl text-sm text-center border border-slate-300 transition-colors">
               About {r.service.name}
             </Link>
@@ -341,12 +382,12 @@ function Result({
         </div>
       </div>
 
-      <SendResult answers={answers} />
+      <SendResult answers={answers} location={location} />
     </div>
   );
 }
 
-function SendResult({ answers }: { answers: Answers }) {
+function SendResult({ answers, location }: { answers: Answers; location: string }) {
   const [form, setForm] = useState({ name: "", businessName: "", email: "", phone: "", notes: "" });
   const [followUp, setFollowUp] = useState(false);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -385,10 +426,10 @@ function SendResult({ answers }: { answers: Answers }) {
       // A consultation lead only when they asked us to follow up; otherwise just a result emailed
       const w = window as unknown as { gtag?: Gtag; fbq?: (...args: unknown[]) => void };
       if (followUp) {
-        if (typeof w.gtag === "function") w.gtag("event", "generate_lead", { event_category: "opportunity_finder" });
+        if (typeof w.gtag === "function") w.gtag("event", "generate_lead", { event_category: "opportunity_finder", finder_location: location });
         if (typeof w.fbq === "function") w.fbq("track", "Lead");
       } else {
-        track("finder_result_emailed");
+        track("finder_result_emailed", { finder_location: location });
       }
     } catch {
       setStatus("error");
