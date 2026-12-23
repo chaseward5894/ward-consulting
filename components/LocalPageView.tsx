@@ -41,7 +41,7 @@ export default function LocalPageView({ page }: { page: LocalPage }) {
                 where={page.finderLocation}
                 className="bg-ink hover:bg-slate-800 text-white font-semibold px-7 py-4 rounded-xl text-base text-center transition-colors"
               />
-              <a href="#finder" className="bg-white hover:bg-slate-50 text-ink font-semibold px-7 py-4 rounded-xl text-base text-center border border-slate-300 transition-colors">
+              <a href="#finder" className="bg-surface hover:bg-paper text-ink font-semibold px-7 py-4 rounded-xl text-base text-center border border-slate-300 transition-colors">
                 Find your first AI opportunity (2 minutes)
               </a>
             </div>
@@ -50,7 +50,7 @@ export default function LocalPageView({ page }: { page: LocalPage }) {
                 <h2 className="text-sm font-semibold text-slate-700 mb-3">{page.towns.label}</h2>
                 <ul className="flex flex-wrap gap-2">
                   {page.towns.list.map((t) => (
-                    <li key={t} className="rounded-full border border-slate-300 bg-white px-3.5 py-1.5 text-sm text-slate-700">{t}</li>
+                    <li key={t} className="rounded-full border border-slate-300 bg-surface px-3.5 py-1.5 text-sm text-slate-700">{t}</li>
                   ))}
                 </ul>
               </div>
@@ -58,7 +58,7 @@ export default function LocalPageView({ page }: { page: LocalPage }) {
           </div>
         </section>
 
-        <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white border-t border-slate-200" aria-labelledby="help-title">
+        <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-surface border-t border-slate-200" aria-labelledby="help-title">
           <div className="max-w-6xl mx-auto">
             <h2 id="help-title" className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink mb-8">{page.helpTitle}</h2>
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -105,7 +105,7 @@ export default function LocalPageView({ page }: { page: LocalPage }) {
           </div>
         </section>
 
-        <section id="finder" className="scroll-mt-20 py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white border-t border-slate-200" aria-labelledby="finder-title">
+        <section id="finder" className="scroll-mt-20 py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-surface border-t border-slate-200" aria-labelledby="finder-title">
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-4">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-3">Free · about 2 minutes</p>

@@ -7,7 +7,7 @@ import { demoVideos, featuredVideo } from "@/lib/videos";
 
 export default function Work() {
   return (
-    <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-y border-slate-200" id="work">
+    <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-surface border-y border-slate-200" id="work">
       <div className="max-w-6xl mx-auto">
         <SectionHeader
           eyebrow="See it in action"

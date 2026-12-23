@@ -60,7 +60,7 @@ export default function CrmShowcase() {
 
       <Reveal className="lg:col-span-7">
         {/* A simplified rendering of the Calls page with fictional records, not a screenshot */}
-        <figure className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden" aria-label="Simplified view of the Ward CRM calls page with fictional sample records">
+        <figure className="rounded-2xl border border-slate-200 bg-surface shadow-sm overflow-hidden" aria-label="Simplified view of the Ward CRM calls page with fictional sample records">
           <div className="flex items-center justify-between border-b border-slate-200 bg-paper px-5 py-3">
             <span className="text-sm font-semibold text-ink">Calls for today</span>
             <span className="text-xs text-slate-500">Sample data</span>

@@ -76,8 +76,8 @@ export default function LeadSystem() {
             The consultation form on our homepage is connected to the working lead system shown in the lead capture video above. Every request sent through it follows these steps.
           </p>
         </div>
-        <Reveal className="bg-white border border-slate-200 rounded-2xl overflow-hidden mb-16">
-          <div className="flex flex-wrap items-center justify-between gap-3 px-6 sm:px-8 py-4 bg-slate-50 border-b border-slate-200">
+        <Reveal className="bg-surface border border-slate-200 rounded-2xl overflow-hidden mb-16">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-6 sm:px-8 py-4 bg-paper border-b border-slate-200">
             <p className="text-sm font-semibold text-ink">Ward Consulting lead system</p>
             <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-green-700 bg-green-50 rounded-full px-3 py-1">
               <span className="w-1.5 h-1.5 rounded-full bg-green-600" aria-hidden="true" />
@@ -86,14 +86,14 @@ export default function LeadSystem() {
           </div>
           <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-px bg-slate-200">
             {liveSteps.map((step, i) => (
-              <li key={step.title} className="bg-white p-6">
+              <li key={step.title} className="bg-surface p-6">
                 <p className="text-xs font-semibold text-accent tabular-nums mb-3">Step {i + 1}</p>
                 <h3 className="text-base font-semibold text-ink mb-2">{step.title}</h3>
                 <p className="text-sm text-slate-600 leading-relaxed [overflow-wrap:anywhere]">{step.detail}</p>
               </li>
             ))}
           </ol>
-          <div className="px-6 sm:px-8 py-5 bg-slate-50 border-t border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="px-6 sm:px-8 py-5 bg-paper border-t border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <p className="text-sm text-slate-600 max-w-2xl">
               Built with a Next.js website, Resend for email, and Google Sheets with Apps Script for tracking. For clients, the same pattern is shaped around the tools they already use.
             </p>
@@ -118,7 +118,7 @@ export default function LeadSystem() {
             <Reveal
               key={example.business}
               delay={(i % 2) * 60}
-              className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 flex flex-col h-full"
+              className="bg-surface border border-slate-200 rounded-2xl p-6 sm:p-7 flex flex-col h-full"
             >
               <div className="flex items-start justify-between gap-3 mb-5">
                 <h3 className="text-base font-semibold text-ink leading-snug">{example.business}</h3>

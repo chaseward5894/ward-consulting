@@ -57,7 +57,7 @@ export default function HowItWorks() {
           </ul>
           <a
             href="#contact"
-            className="flex-shrink-0 bg-white hover:bg-slate-100 text-ink font-semibold px-6 py-3 rounded-xl text-sm text-center transition-colors"
+            className="flex-shrink-0 bg-surface hover:bg-paper text-ink font-semibold px-6 py-3 rounded-xl text-sm text-center transition-colors"
           >
             Request a Free Consultation
           </a>

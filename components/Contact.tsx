@@ -15,7 +15,7 @@ import {
 type FormStatus = "idle" | "loading" | "success" | "error";
 
 const inputClass =
-  "w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-base sm:text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent";
+  "w-full bg-surface border border-slate-300 rounded-xl px-4 py-3 text-base sm:text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent";
 const labelClass = "block text-sm font-medium text-slate-700 mb-1.5";
 
 // randomUUID is missing on some older browsers; any unique-enough string works
@@ -120,7 +120,7 @@ export default function Contact() {
   }
 
   return (
-    <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-t border-slate-200" id="contact">
+    <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-surface border-t border-slate-200" id="contact">
       <Suspense fallback={null}>
         <InterestFromLink onInterest={preselect} />
       </Suspense>
@@ -159,7 +159,7 @@ export default function Contact() {
           </p>
           <BookCall
             where="contact"
-            className="inline-block mb-6 bg-white hover:bg-slate-50 text-ink font-semibold px-6 py-3 rounded-xl text-sm border border-slate-300 transition-colors"
+            className="inline-block mb-6 bg-surface hover:bg-paper text-ink font-semibold px-6 py-3 rounded-xl text-sm border border-slate-300 transition-colors"
           />
           <p className="text-sm text-slate-500">
             Prefer to talk now? Call{" "}

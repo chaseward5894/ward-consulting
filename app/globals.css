@@ -2,7 +2,11 @@
 
 @theme {
   --color-ink: #0f172a;
-  --color-paper: #fafaf8;
+  /* Softer warm background so the site isn't glaring white; surface is for cards. */
+  --color-paper: #f1eee7;
+  --color-surface: #f9f7f2;
+  /* Slightly darker than Tailwind's slate-500 so secondary text stays readable (4.5:1+) on the warmer background. */
+  --color-slate-500: #5b6678;
   --color-accent: #1d4ed8;
   --color-accent-soft: #eff4ff;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;

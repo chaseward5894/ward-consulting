@@ -72,7 +72,7 @@ export default function About() {
 
           <ul className="mt-8 flex flex-wrap gap-2" aria-label="Background">
             {background.map((item) => (
-              <li key={item} className="text-sm text-slate-700 bg-white border border-slate-200 rounded-full px-3.5 py-1.5">
+              <li key={item} className="text-sm text-slate-700 bg-surface border border-slate-200 rounded-full px-3.5 py-1.5">
                 {item}
               </li>
             ))}

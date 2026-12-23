@@ -20,7 +20,7 @@ export default function CtaBand({
         <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
           <Link
             href="/#contact"
-            className="bg-white hover:bg-slate-100 text-ink font-semibold px-7 py-4 rounded-xl text-base text-center transition-colors"
+            className="bg-surface hover:bg-paper text-ink font-semibold px-7 py-4 rounded-xl text-base text-center transition-colors"
           >
             Request a Free Consultation
           </Link>

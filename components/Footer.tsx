@@ -12,7 +12,7 @@ export default function Footer() {
             <span className="text-lg font-bold text-white">
               Ward <span className="text-blue-300">Consulting</span>
             </span>
-            <p className="text-xs font-medium uppercase tracking-[0.14em] text-slate-500 mt-1">
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-slate-400 mt-1">
               AI Consulting &amp; Implementation
             </p>
             <p className="text-sm mt-4 leading-relaxed">
@@ -91,7 +91,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-slate-800 pt-6 text-xs text-slate-500 flex flex-col sm:flex-row justify-between gap-2">
+        <div className="border-t border-slate-800 pt-6 text-xs text-slate-400 flex flex-col sm:flex-row justify-between gap-2">
           <span>© {currentYear} Ward Consulting. All rights reserved.</span>
           <span>
             <Link href="/ai-consulting-murfreesboro-tn" className="hover:text-white transition-colors">AI consulting in Murfreesboro &amp; Rutherford County</Link>

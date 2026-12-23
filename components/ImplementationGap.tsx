@@ -31,7 +31,7 @@ export default function ImplementationGap() {
     <section
       id="ai-implementation"
       aria-labelledby="ai-implementation-title"
-      className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-t border-slate-200"
+      className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-surface border-t border-slate-200"
     >
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
@@ -87,7 +87,7 @@ export default function ImplementationGap() {
           <h3 className="text-xl font-semibold text-ink mb-5">Two easy ways to start</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {starters.map((s, i) => (
-              <Reveal key={s.id} delay={i * 70} className="rounded-2xl border border-slate-200 bg-white p-7 flex flex-col h-full">
+              <Reveal key={s.id} delay={i * 70} className="rounded-2xl border border-slate-200 bg-surface p-7 flex flex-col h-full">
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-2">Starter project</p>
                 <h4 className="text-lg font-semibold text-ink">{s.name}</h4>
                 <p className="mt-1 text-sm font-medium text-slate-500">{s.who}</p>

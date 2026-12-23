@@ -26,13 +26,13 @@ export default function IndustryPage({ page }: { page: Industry }) {
               </a>
               <BookCall
                 where={`industry_${page.finderIndustry}`}
-                className="bg-white hover:bg-slate-50 text-ink font-semibold px-7 py-4 rounded-xl text-base text-center border border-slate-300 transition-colors"
+                className="bg-surface hover:bg-paper text-ink font-semibold px-7 py-4 rounded-xl text-base text-center border border-slate-300 transition-colors"
               />
             </div>
           </div>
         </section>
 
-        <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white border-t border-slate-200" aria-labelledby="hours-title">
+        <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-surface border-t border-slate-200" aria-labelledby="hours-title">
           <div className="max-w-6xl mx-auto">
             <h2 id="hours-title" className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink mb-8">Where the hours usually go</h2>
             <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -52,7 +52,7 @@ export default function IndustryPage({ page }: { page: Industry }) {
             <p className="max-w-3xl text-slate-600 leading-relaxed mb-8">Each idea comes with what it won&apos;t do. We&apos;d rather you know the limits before the first call.</p>
             <ul className="space-y-4">
               {page.opportunities.map((o) => (
-                <li key={o.title} className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8">
+                <li key={o.title} className="rounded-2xl border border-slate-200 bg-surface p-6 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8">
                   <div className="lg:col-span-4">
                     <h3 className="text-lg font-semibold text-ink">{o.title}</h3>
                     <Link href={o.service.href} className="mt-2 inline-block text-sm font-semibold text-accent hover:text-ink">
@@ -72,7 +72,7 @@ export default function IndustryPage({ page }: { page: Industry }) {
           </div>
         </section>
 
-        <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white border-t border-slate-200">
+        <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-surface border-t border-slate-200">
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div>
               <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink mb-6">The practical limits</h2>

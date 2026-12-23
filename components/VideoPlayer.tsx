@@ -68,7 +68,7 @@ export default function VideoPlayer({ video, sizes, large = false, poster = vide
           <Image src={poster} alt="" fill sizes={sizes} className="object-cover" />
           <span className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent" aria-hidden="true" />
           <span
-            className={`absolute flex items-center gap-2.5 rounded-full bg-white text-ink font-semibold shadow-lg ring-1 ring-black/5 transition-transform group-hover:scale-[1.03] ${
+            className={`absolute flex items-center gap-2.5 rounded-full bg-surface text-ink font-semibold shadow-lg ring-1 ring-black/5 transition-transform group-hover:scale-[1.03] ${
               large ? "bottom-3 left-3 pl-1.5 pr-3.5 py-1.5 text-sm sm:bottom-5 sm:left-5 sm:pl-2 sm:pr-5 sm:py-2 sm:text-base" : "bottom-3 left-3 pl-1.5 pr-3.5 py-1.5 text-sm"
             }`}
             aria-hidden="true"

@@ -82,7 +82,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       <Navbar />
       <main>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-        <article className="pt-32 sm:pt-36 pb-16 px-4 sm:px-6 lg:px-8 bg-white">
+        <article className="pt-32 sm:pt-36 pb-16 px-4 sm:px-6 lg:px-8 bg-surface">
           <div className="max-w-3xl mx-auto">
             <p className="text-sm text-slate-500 mb-5">
               <Link href="/guides" className="font-semibold text-accent hover:text-ink">Guides</Link> · {g.readMinutes} min read · Facts checked{" "}
@@ -117,7 +117,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             <div className="mt-12 rounded-2xl bg-ink text-white p-6 sm:p-8">
               <h2 className="text-xl font-semibold mb-2">See where your business could start</h2>
               <p className="text-slate-300 leading-relaxed mb-5">Seven quick questions, one practical recommendation, shown right away. No name or email needed.</p>
-              <Link href={finderHref} className="inline-block bg-white hover:bg-slate-100 text-ink font-semibold px-6 py-3.5 rounded-xl text-sm transition-colors">
+              <Link href={finderHref} className="inline-block bg-surface hover:bg-paper text-ink font-semibold px-6 py-3.5 rounded-xl text-sm transition-colors">
                 Try the AI Opportunity Finder
               </Link>
             </div>

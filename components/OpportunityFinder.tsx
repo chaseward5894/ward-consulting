@@ -39,10 +39,10 @@ function IndustryFromLink({ onIndustry }: { onIndustry: (id: string) => void }) 
 
 const optionClass = (selected: boolean) =>
   `w-full text-left border rounded-xl px-4 py-3.5 text-base sm:text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-    selected ? "border-accent bg-accent-soft text-ink" : "border-slate-300 bg-white text-slate-800 hover:border-slate-400"
+    selected ? "border-accent bg-accent-soft text-ink" : "border-slate-300 bg-surface text-slate-800 hover:border-slate-400"
   }`;
 const inputClass =
-  "w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-base sm:text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent";
+  "w-full bg-surface border border-slate-300 rounded-xl px-4 py-3 text-base sm:text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent";
 
 type Intro = { title: string; text: string; badges: string[] };
 
@@ -150,7 +150,7 @@ export default function OpportunityFinder({
   const total = questionOrder.length;
 
   return (
-    <div ref={box} className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-8 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-16px_rgba(15,23,42,0.16)]">
+    <div ref={box} className="bg-surface border border-slate-200 rounded-2xl p-5 sm:p-8 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-16px_rgba(15,23,42,0.16)]">
       <Suspense fallback={null}>
         <IndustryFromLink onIndustry={presetIndustry} />
       </Suspense>
@@ -209,7 +209,7 @@ export default function OpportunityFinder({
                 >
                   <span className="flex items-start gap-3">
                     <span
-                      className={`mt-0.5 w-4 h-4 flex-shrink-0 rounded border ${on ? "bg-accent border-accent" : "border-slate-400 bg-white"}`}
+                      className={`mt-0.5 w-4 h-4 flex-shrink-0 rounded border ${on ? "bg-accent border-accent" : "border-slate-400 bg-surface"}`}
                       aria-hidden="true"
                     >
                       {on && (
@@ -298,7 +298,7 @@ function Result({
 
   return (
     <div className="space-y-6">
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6">
+      <div className="bg-surface border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-3">Your result</p>
           <h2 ref={headingRef} tabIndex={-1} className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink leading-tight focus:outline-none">
@@ -361,7 +361,7 @@ function Result({
           <p className="text-slate-700 leading-relaxed">{r.firstStep}</p>
           <div className="mt-5 flex flex-col sm:flex-row gap-3">
             <BookCall where={`finder_result_${location}`} className="bg-ink hover:bg-slate-800 text-white font-semibold px-6 py-3.5 rounded-xl text-sm text-center transition-colors" />
-            <Link href={r.service.href} className="bg-white hover:bg-slate-50 text-ink font-semibold px-6 py-3.5 rounded-xl text-sm text-center border border-slate-300 transition-colors">
+            <Link href={r.service.href} className="bg-surface hover:bg-paper text-ink font-semibold px-6 py-3.5 rounded-xl text-sm text-center border border-slate-300 transition-colors">
               About {r.service.name}
             </Link>
           </div>

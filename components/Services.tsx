@@ -48,7 +48,7 @@ export default function Services() {
             <Reveal
               key={service.id}
               delay={i * 70}
-              className="bg-white border border-slate-200 rounded-2xl p-7 h-full flex flex-col hover:border-slate-300 transition-colors"
+              className="bg-surface border border-slate-200 rounded-2xl p-7 h-full flex flex-col hover:border-slate-300 transition-colors"
             >
               {service.id === "ai-receptionist" && (
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-2">New</p>

@@ -40,7 +40,7 @@ export default function Hero() {
             <BookCall
               where="hero"
               label="Book a Free Consultation"
-              className="bg-white hover:bg-slate-50 text-ink font-semibold px-7 py-4 rounded-xl text-base text-center border border-slate-300 transition-colors"
+              className="bg-surface hover:bg-paper text-ink font-semibold px-7 py-4 rounded-xl text-base text-center border border-slate-300 transition-colors"
             />
             <WatchOverview />
           </div>

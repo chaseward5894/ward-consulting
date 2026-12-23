@@ -52,7 +52,7 @@ export default function AIToolsPage() {
           faqs={aiToolsFaqs}
           id="ai-faq"
           title="Questions about AI tools"
-          background="bg-white border-t border-slate-200"
+          background="bg-surface border-t border-slate-200"
         />
         <CtaBand
           title="Find out what your software can connect to"

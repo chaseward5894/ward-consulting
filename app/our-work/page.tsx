@@ -44,7 +44,7 @@ export default function OurWorkPage() {
         >
           <dl className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {labels.map((label) => (
-              <div key={label.kind} className="rounded-xl border border-slate-200 bg-white p-4">
+              <div key={label.kind} className="rounded-xl border border-slate-200 bg-surface p-4">
                 <dt>
                   <VideoKindBadge kind={label.kind} />
                 </dt>
@@ -59,7 +59,7 @@ export default function OurWorkPage() {
             key={video.id}
             id={video.id}
             aria-labelledby={`${video.id}-title`}
-            className={`py-14 sm:py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-200 ${index % 2 === 0 ? "bg-white" : "bg-paper"}`}
+            className={`py-14 sm:py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-200 ${index % 2 === 0 ? "bg-surface" : "bg-paper"}`}
           >
             <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
               <div className="lg:col-span-7">
@@ -105,7 +105,7 @@ export default function OurWorkPage() {
           </div>
         </section>
 
-        <section id="ward-crm" className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-t border-slate-200">
+        <section id="ward-crm" className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-surface border-t border-slate-200">
           <div className="max-w-6xl mx-auto">
             <CrmShowcase />
           </div>

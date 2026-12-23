@@ -26,7 +26,7 @@ export default function GuidesPage() {
         <section className="pb-20 px-4 sm:px-6 lg:px-8 bg-paper">
           <ul className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-5">
             {guides.map((g) => (
-              <li key={g.slug} className="rounded-2xl border border-slate-200 bg-white p-7 flex flex-col">
+              <li key={g.slug} className="rounded-2xl border border-slate-200 bg-surface p-7 flex flex-col">
                 <p className="text-xs text-slate-500 mb-3">{g.readMinutes} min read</p>
                 <h2 className="text-lg font-semibold text-ink leading-snug">
                   <Link href={`/guides/${g.slug}`} className="hover:text-accent">{g.title}</Link>

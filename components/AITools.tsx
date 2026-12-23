@@ -89,8 +89,8 @@ export default function AITools() {
           <h2 className="text-xl font-semibold text-ink mb-4">Hands-on, from choosing tools to keeping them working</h2>
           <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-slate-200 border border-slate-200 rounded-2xl overflow-hidden">
             {steps.map((step, i) => (
-              <li key={step.title} className="bg-white p-5 flex gap-4">
-                <span className="flex-shrink-0 w-7 h-7 rounded-full bg-white border border-slate-300 text-xs font-semibold text-slate-600 flex items-center justify-center tabular-nums">
+              <li key={step.title} className="bg-surface p-5 flex gap-4">
+                <span className="flex-shrink-0 w-7 h-7 rounded-full bg-surface border border-slate-300 text-xs font-semibold text-slate-600 flex items-center justify-center tabular-nums">
                   {i + 1}
                 </span>
                 <div>
@@ -114,7 +114,7 @@ export default function AITools() {
             <Reveal
               key={area.name}
               delay={(i % 3) * 60}
-              className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col h-full"
+              className="bg-surface border border-slate-200 rounded-2xl p-6 flex flex-col h-full"
             >
               <h3 className="text-base font-semibold text-ink mb-1">{area.name}</h3>
               <p className="text-xs text-slate-500 leading-relaxed mb-4">Examples: {area.tools}</p>
