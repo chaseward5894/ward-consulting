@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>10 everyday tasks you can hand to AI this week | Ward Consulting</title>
+<!-- Source for public/ai-tasks-checklist.pdf. Render with:
+     chrome --headless --no-pdf-header-footer --print-to-pdf=public/ai-tasks-checklist.pdf brand/ai-tasks-checklist.html
+     Keep the wording in step with the "ai-tasks-checklist" guide in lib/guides.ts. -->
+<style>
+  @page { size: Letter; margin: 0.38in 0.45in; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Inter, Arial, sans-serif; color: #0f172a; font-size: 9.1pt; line-height: 1.3; }
+  .top { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #1d4ed8; padding-bottom: 8px; }
+  .brand { font-weight: 700; font-size: 13pt; }
+  .brand span { color: #1d4ed8; }
+  .tag { font-size: 8pt; text-transform: uppercase; letter-spacing: 0.14em; color: #64748b; }
+  h1 { font-size: 18.5pt; line-height: 1.12; margin: 10px 0 4px; letter-spacing: -0.01em; }
+  .lede { color: #334155; margin: 0 0 9px; font-size: 9.6pt; }
+  .before { background: #eff4ff; border-radius: 10px; padding: 7px 12px; margin-bottom: 9px; }
+  .before h2 { font-size: 10.5pt; margin: 0 0 4px; color: #1d4ed8; }
+  .before ul { margin: 0; padding-left: 16px; }
+  .before li { margin: 1px 0; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+  .task { border: 1px solid #e2e8f0; border-radius: 10px; padding: 6px 10px; break-inside: avoid; }
+  .task h3 { font-size: 9.7pt; margin: 0 0 2px; display: flex; gap: 7px; align-items: baseline; }
+  .box { flex: 0 0 auto; width: 11px; height: 11px; border: 1.5px solid #1d4ed8; border-radius: 3px; display: inline-block; transform: translateY(1px); }
+  .task p { margin: 2px 0 0; }
+  .lbl { font-weight: 700; color: #1d4ed8; }
+  .chk { color: #475569; }
+  .tips { margin-top: 9px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; break-inside: avoid; }
+  .tips h2 { font-size: 10pt; margin: 0 0 3px; }
+  .tips ul { margin: 0; padding-left: 16px; }
+  .tips li { margin: 1px 0; }
+  .cta { background: #0f172a; color: #fff; border-radius: 10px; padding: 9px 12px; }
+  .cta h2 { color: #fff; }
+  .cta p { margin: 0 0 6px; color: #cbd5e1; }
+  .cta .url { color: #fff; font-weight: 700; }
+  .foot { margin-top: 7px; font-size: 7pt; color: #64748b; }
+  .p2 { break-before: page; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand">Ward <span>Consulting</span></div>
+    <div class="tag">Free checklist · AI for small businesses</div>
+  </div>
+
+  <h1>10 everyday tasks you can hand to AI this week</h1>
+  <p class="lede">No big project needed. Each task below works in ChatGPT or Claude today. AI writes the first draft; you check it and decide what goes out. Tick them off as you try them.</p>
+
+  <div class="before">
+    <h2>Before you start</h2>
+    <ul>
+      <li><b>Use a business account</b> for anything involving customers. OpenAI and Anthropic both say they don't train on business-plan data by default; check the current terms for your plan.</li>
+      <li><b>Never paste in</b> passwords, card or bank numbers, Social Security or tax ID numbers, health information, or anything confidential.</li>
+      <li><b>Read everything</b> before it reaches a customer. AI can sound sure and still get a fact, price or date wrong.</li>
+    </ul>
+  </div>
+
+  <div class="grid">
+    <div class="task">
+      <h3><span class="box"></span>1. Turn a voice memo into a job summary</h3>
+      <p><span class="lbl">Try:</span> "Here's a voice note about a job I just finished. Turn it into a short, friendly update for the customer, plus a list of anything still to do."</p>
+      <p class="chk"><span class="lbl">Check:</span> the work described, measurements, and anything that sounds like a promise.</p>
+    </div>
+    <div class="task">
+      <h3><span class="box"></span>2. Draft replies to weekly questions</h3>
+      <p><span class="lbl">Try:</span> "Here are my answers to the five questions customers ask most. Write a short, friendly reply to this message using only those answers."</p>
+      <p class="chk"><span class="lbl">Check:</span> it didn't add prices, hours or guarantees you didn't give it.</p>
+    </div>
+    <div class="task">
+      <h3><span class="box"></span>3. Write up a quote from rough notes</h3>
+      <p><span class="lbl">Try:</span> "Turn these notes into a clear description of the work for a quote: what's included, what isn't, and how long it should take."</p>
+      <p class="chk"><span class="lbl">Check:</span> every number and the scope. Prices are always yours to set.</p>
+    </div>
+    <div class="task">
+      <h3><span class="box"></span>4. Follow up on a quote that went quiet</h3>
+      <p><span class="lbl">Try:</span> "Write a short, polite follow-up to a customer I sent a quote to last week. No pressure, just checking if they have questions."</p>
+      <p class="chk"><span class="lbl">Check:</span> it sounds like you, and the name and job are right.</p>
+    </div>
+    <div class="task">
+      <h3><span class="box"></span>5. Summarize a long email thread</h3>
+      <p><span class="lbl">Try:</span> "Summarize this thread in five bullet points: what's been agreed, what's still open, and what they're waiting on from me."</p>
+      <p class="chk"><span class="lbl">Check:</span> skim the last two emails yourself. Summaries can miss a late change.</p>
+    </div>
+    <div class="task">
+      <h3><span class="box"></span>6. Turn meeting notes into a to-do list</h3>
+      <p><span class="lbl">Try:</span> "Here are my notes from a meeting. List the decisions, the next steps, and who's doing each one."</p>
+      <p class="chk"><span class="lbl">Check:</span> names and dates. If no one was named, it may guess.</p>
+    </div>
+    <div class="task">
+      <h3><span class="box"></span>7. Fix the tone of a tricky message</h3>
+      <p><span class="lbl">Try:</span> "Make this payment reminder polite but firm. Keep it under 80 words." Or: "Make this reply to an unhappy customer calmer and more helpful."</p>
+      <p class="chk"><span class="lbl">Check:</span> it still says what you need. Softer shouldn't mean vaguer.</p>
+    </div>
+    <div class="task">
+      <h3><span class="box"></span>8. Plan a month of short posts</h3>
+      <p><span class="lbl">Try:</span> "I run a [your business] in [your town]. Suggest eight short, useful posts for this month: seasonal tips, a behind-the-scenes idea and a customer question I could answer."</p>
+      <p class="chk"><span class="lbl">Check:</span> tips are accurate, and nothing claims results or reviews you don't have.</p>
+    </div>
+    <div class="task">
+      <h3><span class="box"></span>9. Write down how a job gets done</h3>
+      <p><span class="lbl">Try:</span> "Here's how I explain [a task] to a new hire. Turn it into a simple step-by-step checklist."</p>
+      <p class="chk"><span class="lbl">Check:</span> walk through it once. AI can't know the shortcut only you use.</p>
+    </div>
+    <div class="task">
+      <h3><span class="box"></span>10. Make sense of a spreadsheet</h3>
+      <p><span class="lbl">Try:</span> "Here are last month's numbers by week. What changed, and what's worth a closer look?" Remove names and account numbers first.</p>
+      <p class="chk"><span class="lbl">Check:</span> any total against the sheet. AI spots patterns well; arithmetic, less so.</p>
+    </div>
+  </div>
+
+  <div class="tips">
+    <div>
+      <h2>Getting better results</h2>
+      <ul>
+        <li>Say who it's writing for and how you talk: "Write like a friendly local contractor, short sentences, no jargon."</li>
+        <li>Give it the facts. It's far better at shaping your information than inventing its own.</li>
+        <li>Ask for two or three versions, then pick and edit.</li>
+        <li>When something works, save the instruction and reuse it next week.</li>
+      </ul>
+    </div>
+    <div class="cta">
+      <h2>Want this set up for your team?</h2>
+      <p>We set up ChatGPT or Claude for small businesses, with instructions written for your work, and train your team on it. The first consultation is free.</p>
+      <p class="url">wardconsultingco.com · (615) 663-9319</p>
+    </div>
+  </div>
+
+  <p class="foot">Ward Consulting · Murfreesboro, Tennessee · Checked December 2026. Ward Consulting isn't affiliated with OpenAI or Anthropic. ChatGPT is a trademark of OpenAI; Claude is a trademark of Anthropic. This checklist is general information, not legal, tax or accounting advice.</p>
+</body>
+</html>

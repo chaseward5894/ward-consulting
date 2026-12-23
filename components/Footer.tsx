@@ -59,6 +59,7 @@ export default function Footer() {
               <p className="text-white text-sm font-semibold mb-3">Services</p>
               <ul className="space-y-1 text-sm">
                 <li><Link href="/services#ai-consulting" className="inline-block py-1 hover:text-white transition-colors">AI Consulting &amp; Implementation</Link></li>
+                <li><Link href="/chatgpt-claude-training" className="inline-block py-1 hover:text-white transition-colors">ChatGPT &amp; Claude Training</Link></li>
                 <li><Link href="/ai-tools" className="inline-block py-1 hover:text-white transition-colors">AI Tools, Plugins &amp; Integrations</Link></li>
                 <li><Link href="/services#ai-receptionist" className="inline-block py-1 hover:text-white transition-colors">AI Phone Receptionist</Link></li>
                 <li><Link href="/services#process-automation" className="inline-block py-1 hover:text-white transition-colors">Business Process Automation</Link></li>
@@ -72,6 +73,7 @@ export default function Footer() {
                 <li><Link href="/ai-opportunity-finder" className="inline-block py-1 hover:text-white transition-colors">AI Opportunity Finder</Link></li>
                 <li><Link href="/ai-for-home-service-businesses" className="inline-block py-1 hover:text-white transition-colors">AI for Home Service Businesses</Link></li>
                 <li><Link href="/ai-for-professional-offices" className="inline-block py-1 hover:text-white transition-colors">AI for Professional Offices</Link></li>
+                <li><Link href="/guides/ai-tasks-checklist" className="inline-block py-1 hover:text-white transition-colors">Free AI Checklist</Link></li>
                 <li><Link href="/guides" className="inline-block py-1 hover:text-white transition-colors">Guides</Link></li>
               </ul>
             </div>
@@ -91,7 +93,11 @@ export default function Footer() {
 
         <div className="border-t border-slate-800 pt-6 text-xs text-slate-500 flex flex-col sm:flex-row justify-between gap-2">
           <span>© {currentYear} Ward Consulting. All rights reserved.</span>
-          <span>Murfreesboro · Smyrna · Nashville, TN</span>
+          <span>
+            <Link href="/ai-consulting-murfreesboro-tn" className="hover:text-white transition-colors">AI consulting in Murfreesboro &amp; Rutherford County</Link>
+            {" · "}
+            <Link href="/ai-consulting-nashville-tn" className="hover:text-white transition-colors">Nashville &amp; Middle Tennessee</Link>
+          </span>
         </div>
       </div>
     </footer>

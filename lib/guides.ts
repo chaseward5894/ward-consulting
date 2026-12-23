@@ -22,6 +22,7 @@ export type Guide = {
   body: Block[];
   sources: { label: string; url: string }[];
   finderIndustry?: string;
+  download?: { label: string; href: string }; // optional printable version in /public
 };
 
 const CHECKED = "December 2026";
@@ -375,6 +376,81 @@ export const guides: Guide[] = [
       { label: "Retell AI: pricing", url: "https://www.retellai.com/pricing" },
       { label: "FCC: AI-generated voices in robocalls (February 2024)", url: "https://www.fcc.gov/document/fcc-makes-ai-generated-voices-robocalls-illegal" },
       { label: "Reporters Committee for Freedom of the Press: Tennessee recording guide", url: "https://www.rcfp.org/reporters-recording-guide/tennessee/" },
+    ],
+  },
+  {
+    slug: "ai-tasks-checklist",
+    title: "10 everyday tasks you can hand to AI this week",
+    metaTitle: "Free Checklist: 10 Everyday Tasks to Hand to AI This Week | Ward Consulting",
+    description:
+      "A free, printable checklist for small business owners: ten everyday tasks ChatGPT or Claude can help with right now, what to type for each one, what to check before you use the result, and what never to paste in.",
+    updated: "2026-12-22",
+    readMinutes: 5,
+    download: { label: "Download the printable checklist (PDF)", href: "/ai-tasks-checklist.pdf" },
+    summary: [
+      "You don't need a big AI project to save time. Most owners can hand off a few small writing and organizing tasks this week with ChatGPT or Claude.",
+      "For each task below there's something to type and something to check. AI writes the first draft; you decide what goes out.",
+      "Use a business plan for business information, and never paste in passwords, card or bank numbers, tax IDs or health information.",
+    ],
+    body: [
+      { type: "h2", text: "Before you start" },
+      {
+        type: "ul",
+        items: [
+          "Use a business account, not a personal one, for anything involving customers or your business. OpenAI and Anthropic both say they don't train their models on data from their business plans by default; check the current terms for the plan you choose.",
+          "Never paste in passwords, card or bank account numbers, Social Security or tax ID numbers, health information, or anything you've promised to keep confidential.",
+          "Read everything before it goes to a customer. AI can sound confident and still get a fact, a price or a date wrong.",
+        ],
+      },
+      { type: "h2", text: "The 10 tasks" },
+      { type: "h3", text: "1. Turn a voice memo into a job summary" },
+      { type: "p", text: "Try: \"Here's a voice note about a job I just finished. Turn it into a short, friendly update for the customer, plus a list of anything still to do.\" Paste the transcript your phone made." },
+      { type: "p", text: "Check: the work described, any measurements, and anything that sounds like a promise." },
+      { type: "h3", text: "2. Draft replies to the questions you get every week" },
+      { type: "p", text: "Try: \"Here are my answers to the five questions customers ask most. Write a short, friendly reply to this message using only those answers.\" Then paste the customer's message." },
+      { type: "p", text: "Check: that it didn't add anything you didn't give it, like prices, hours or guarantees." },
+      { type: "h3", text: "3. Write up a quote from rough notes" },
+      { type: "p", text: "Try: \"Turn these notes into a clear description of the work for a quote: what's included, what isn't, and how long it should take.\"" },
+      { type: "p", text: "Check: every number and the scope. The prices are always yours to set." },
+      { type: "h3", text: "4. Follow up on a quote that went quiet" },
+      { type: "p", text: "Try: \"Write a short, polite follow-up to a customer I sent a quote to last week. No pressure, just checking if they have questions.\"" },
+      { type: "p", text: "Check: the tone sounds like you, and the customer's name and job are right." },
+      { type: "h3", text: "5. Summarize a long email thread before you answer" },
+      { type: "p", text: "Try: \"Summarize this thread in five bullet points: what's been agreed, what's still open, and what they're waiting on from me.\"" },
+      { type: "p", text: "Check: skim the last two emails yourself. Summaries can miss a late change." },
+      { type: "h3", text: "6. Turn meeting notes into a to-do list" },
+      { type: "p", text: "Try: \"Here are my notes from a meeting. List the decisions, the next steps, and who's doing each one.\"" },
+      { type: "p", text: "Check: names and dates. If someone wasn't named in your notes, it may guess." },
+      { type: "h3", text: "7. Fix the tone of a tricky message" },
+      { type: "p", text: "Try: \"Make this payment reminder polite but firm. Keep it under 80 words.\" Or: \"Make this reply to an unhappy customer calmer and more helpful.\"" },
+      { type: "p", text: "Check: it still says what you need it to say. Softer shouldn't mean vaguer." },
+      { type: "h3", text: "8. Plan a month of short posts" },
+      { type: "p", text: "Try: \"I run a [your business] in [your town]. Suggest eight short, useful posts for this month: seasonal tips, a behind-the-scenes idea and a customer question I could answer.\"" },
+      { type: "p", text: "Check: that any tip is accurate for your trade, and that nothing claims results or reviews you don't have." },
+      { type: "h3", text: "9. Write down how a job gets done" },
+      { type: "p", text: "Try: \"Here's how I explain [a task] to a new hire. Turn it into a simple step-by-step checklist.\"" },
+      { type: "p", text: "Check: walk through it once. AI tidies steps up but can't know the shortcut only you use." },
+      { type: "h3", text: "10. Make sense of a spreadsheet" },
+      { type: "p", text: "Try: \"Here are last month's numbers by week. What changed, and what's worth looking at more closely?\" Remove names and account numbers first." },
+      { type: "p", text: "Check: any total it mentions against the sheet itself. AI is good at spotting patterns and less reliable at arithmetic." },
+      { type: "h2", text: "Getting better results" },
+      {
+        type: "ul",
+        items: [
+          "Tell it who it's writing for and how you talk: \"Write like a friendly local contractor, short sentences, no jargon.\"",
+          "Give it the facts. It's much better at shaping your information than inventing its own.",
+          "Ask for two or three versions, then pick and edit.",
+          "When something works, save the instruction so you can reuse it next week.",
+        ],
+      },
+      {
+        type: "note",
+        text: "Want these set up for your whole team, with instructions written for your business? That's what our ChatGPT and Claude setup and training covers. The first consultation is free.",
+      },
+    ],
+    sources: [
+      { label: "OpenAI Help: data and privacy in ChatGPT Business", url: "https://help.openai.com/en/articles/8798634-managing-data-sharing-and-privacy-in-chatgpt-business" },
+      { label: "Anthropic Privacy Center: is my data used for model training?", url: "https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" },
     ],
   },
 ];

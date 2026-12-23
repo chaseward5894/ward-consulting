@@ -100,6 +100,18 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                 ))}
               </ul>
             </div>
+            {g.download && (
+              <a
+                href={g.download.href}
+                download
+                className="inline-flex items-center gap-2 bg-ink hover:bg-slate-800 text-white font-semibold px-6 py-3.5 rounded-xl text-sm transition-colors mb-6"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+                </svg>
+                {g.download.label}
+              </a>
+            )}
             {g.body.map(render)}
 
             <div className="mt-12 rounded-2xl bg-ink text-white p-6 sm:p-8">
