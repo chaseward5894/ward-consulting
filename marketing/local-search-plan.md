@@ -25,7 +25,7 @@ Each one needs you to sign in or verify, so you do the sign-in step. Once you're
   2. Google shows a TXT record. Add it in Namecheap under Advanced DNS as a new TXT record on `@`. Don't touch the existing email-forwarding SPF record.
   3. After it verifies, go to Sitemaps and submit `https://wardconsultingco.com/sitemap.xml`.
   4. Use URL Inspection → Request indexing for the three new pages and the checklist guide once they're live.
-- [ ] **Bing Webmaster Tools** (bing.com/webmasters)
+- [x] **Bing Webmaster Tools**: DONE 2026-12-22. Signed in with the Ward Consulting Google account and imported the site and sitemap from Search Console (Bing has view-only Search Console access). Homepage and the four new pages submitted through URL Submission (limit: 100 a day). Original steps:
   1. Sign in and choose **Import from Google Search Console**. That brings over the verified site and sitemap in one step.
   2. Bing's index also feeds ChatGPT search and Copilot, so this one matters for AI answers.
 - [ ] **Bing Places for Business** (bingplaces.com)
