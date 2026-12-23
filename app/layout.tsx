@@ -30,6 +30,7 @@ export const metadata: Metadata = {
     title: "Ward Consulting | AI Consulting & Implementation for Small Businesses",
     description: SOCIAL_DESCRIPTION,
   },
+  verification: { google: "MMzzpiVajGgthGc4a8-zq1JKXQQnhmmzDPweESFPM8A" },
 };
 
 const services = [
