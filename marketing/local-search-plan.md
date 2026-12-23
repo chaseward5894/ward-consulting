@@ -20,7 +20,7 @@ Google, Bing, Apple and the AI assistants trust a business more when every listi
 
 Each one needs you to sign in or verify, so you do the sign-in step. Once you're signed in, I can fill in the details in Chrome. Each account creation is approved one at a time.
 
-- [ ] **Google Search Console** (search.google.com/search-console)
+- [x] **Google Search Console**: DONE 2026-12-22. Property `https://wardconsultingco.com/` (Ward Consulting Google account) verified with the HTML meta tag in app/layout.tsx; don't remove that tag. Sitemap resubmitted, and indexing requested for the Murfreesboro, Nashville, training and checklist pages. www and http redirect to this address, so the URL-prefix property covers the whole site. A Domain property (DNS TXT, same token) was also started but needs a Namecheap sign-in to finish; it's optional. Original steps, for reference:
   1. Add the property `wardconsultingco.com` as a **Domain** property.
   2. Google shows a TXT record. Add it in Namecheap under Advanced DNS as a new TXT record on `@`. Don't touch the existing email-forwarding SPF record.
   3. After it verifies, go to Sitemaps and submit `https://wardconsultingco.com/sitemap.xml`.
