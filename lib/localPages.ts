@@ -64,7 +64,7 @@ export const localPages: LocalPage[] = [
     howTitle: "Working with a local firm",
     how: [
       { title: "Start with a free 15-minute call", text: "You tell us where the time goes. We tell you honestly whether AI or automation fits, or whether something simpler would do." },
-      { title: "Meet in person or by video", text: "We're in Murfreesboro, so we can sit down at your shop or office anywhere in Rutherford County, or keep it to a video call if that's easier." },
+      { title: "Mostly by video call", text: "Most of the work happens by video call and screen share, so it fits around your day. If you'd rather meet in person, we're local and can do that too." },
       { title: "A written scope and an upfront quote", text: "One clear first project, what's included and what isn't, and the price before any work starts." },
       { title: "Training on your real work", text: "Hands-on training for whoever will use it, a one-page guide, and a check-in once it's been running a couple of weeks." },
     ],
@@ -75,7 +75,7 @@ export const localPages: LocalPage[] = [
       },
       {
         q: "Can we meet in person?",
-        a: "Yes, in Rutherford County. Seeing how the work actually gets done at your shop or office often helps. A video call works just as well if that's easier.",
+        a: "Yes, if you'd prefer. Most work happens by video call, but we're based in Murfreesboro and can meet in person in Rutherford County when it's useful.",
       },
       {
         q: "What kinds of businesses do you help?",
@@ -136,14 +136,14 @@ export const localPages: LocalPage[] = [
     howTitle: "How it works",
     how: [
       { title: "A free 15-minute call", text: "You tell us where the time goes. We tell you honestly whether AI fits, or whether something simpler would do." },
-      { title: "Video first, in person when it helps", text: "Most Nashville-area projects run by video call. We're based in Murfreesboro and can come to you when seeing the work in person makes a difference." },
+      { title: "By video call", text: "Projects run by video call and screen share, so there's no travel on either side. In-person visits are possible if you'd prefer." },
       { title: "A written scope and an upfront quote", text: "One clear first project, what's included and what isn't, and the price before any work starts." },
       { title: "Set up in your name", text: "Accounts, data and logins stay with your business. We test with real examples before anything goes live, then train your team." },
     ],
     faqs: [
       {
         q: "Are you based in Nashville?",
-        a: "We're based in Murfreesboro, about 35 miles southeast, and work with businesses across Nashville and Middle Tennessee. Most work happens by video call, with in-person visits when they help.",
+        a: "We're based in Murfreesboro, about 35 miles southeast, and work with businesses across Nashville and Middle Tennessee. Most work happens by video call; in-person visits are possible if you'd prefer.",
       },
       {
         q: "ChatGPT or Claude: which should my team use?",
@@ -202,7 +202,7 @@ export const localPages: LocalPage[] = [
       { title: "A free 15-minute call", text: "Who's using AI today, for what, and where you'd like it to help. We'll be honest if your team doesn't need any of this." },
       { title: "A look at a week of work", text: "We find the two or three tasks your team repeats most, the ones worth building instructions for first." },
       { title: "Setup and testing", text: "We set up the workspace and instructions, then test them on your real emails and documents until the results are reliable." },
-      { title: "Training and a check-in", text: "In person in Rutherford County or by video anywhere, followed by a check-in once your team has used it for a couple of weeks." },
+      { title: "Training and a check-in", text: "A hands-on session by video (or in person if you'd prefer), then a check-in once your team has used it for a couple of weeks." },
     ],
     faqs: [
       {
@@ -211,7 +211,7 @@ export const localPages: LocalPage[] = [
       },
       {
         q: "Do you train in person?",
-        a: "Yes, in Rutherford County and nearby. Anywhere else, training runs by video call.",
+        a: "Training usually runs by video call, which works well for small teams. If you'd prefer in person, we can arrange that in the Murfreesboro area.",
       },
       {
         q: "Do we need to pay for ChatGPT or Claude?",

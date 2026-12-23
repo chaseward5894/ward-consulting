@@ -1,6 +1,6 @@
 # Local search plan: free listings and Google Business Profile posts
 
-Drafted 2026-12-22. **DRAFT: nothing here is published or submitted until Chase approves it.** Everything here is free. Skip anything that turns out to cost money.
+Drafted 2026-12-22. Website pages approved and published 2026-12-22. The 4 Google Business Profile posts below were approved 2026-12-22 (one a week). Listings still need Chase to sign in for each one. Everything here is free. Skip anything that turns out to cost money.
 
 ## The one rule: same details everywhere
 
@@ -55,7 +55,7 @@ Button: Learn more → `https://wardconsultingco.com/guides/ai-tasks-checklist?u
 
 > Most small teams already use ChatGPT or Claude, each person in their own way, often on personal accounts. A proper setup changes that: the right business plan, instructions written for your work, clear rules about client information, and hands-on training using your real tasks.
 >
-> We do this for small businesses across Murfreesboro, Nashville and Middle Tennessee, in person in Rutherford County or by video. The first consultation is free.
+> We do this for small businesses across Murfreesboro, Nashville and Middle Tennessee. The first consultation is free.
 
 Button: Learn more → `https://wardconsultingco.com/chatgpt-claude-training?utm_source=google&utm_medium=organic&utm_campaign=gbp_posts&utm_content=training`
 

@@ -91,6 +91,15 @@ Link tags use `utm_campaign=fb_groups` with `utm_content` set to the group. `{gr
 
 ---
 
+## Post 5 (Tip 4): Free checklist
+
+Approved 2026-12-22 as a fourth round (Jan 19-22).
+
+> Free for anyone who wants to try AI without a big project: we put together a one-page checklist of 10 everyday tasks you can hand to ChatGPT or Claude this week, with what to type for each one, what to check before you use it, and what never to paste in. No email needed:
+> https://wardconsultingco.com/guides/ai-tasks-checklist?utm_source=facebook&utm_medium=social&utm_campaign=fb_groups&utm_content={group}
+>
+> Which one would save you the most time?
+
 ## Reply templates (for comments and "anyone recommend…?" posts)
 
 Use these only when someone asks for help with AI, automation, ChatGPT or similar. Don't reply to unrelated requests. In Middle TN Small Businesses, never write "messaging you" or "sending a DM". Answer in the comments and let them reach out.
