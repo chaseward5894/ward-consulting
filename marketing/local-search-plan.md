@@ -41,6 +41,8 @@ Each one needs you to sign in or verify, so you do the sign-in step. Once you're
 
 ## Google Business Profile posts (4 weeks, one a week)
 
+**Status (2026-12-22):** Week 1 published Dec 22. Weeks 2-4 scheduled in Google Business Profile for Dec 29, Jan 5 and Jan 12 at 9:00 AM (Google runs them; nothing on this computer needs to be on). Google reviews each post before it shows.
+
 Post as the business (no owner name). Each post uses the "Learn more" button. Links carry `utm_source=google&utm_medium=organic&utm_campaign=gbp_posts` so GA4 shows which posts bring visits. Suggested days: Tuesdays, starting after the GBP edits under review are approved.
 
 ### Week 1: the free checklist
