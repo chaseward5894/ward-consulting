@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/schema";
 import { notFound } from "next/navigation";
 import IndustryPage from "@/components/IndustryPage";
 import { industryBySlug } from "@/lib/industries";
@@ -10,7 +11,7 @@ export const metadata: Metadata = page
       title: page.metaTitle,
       description: page.metaDescription,
       alternates: { canonical: "/ai-for-home-service-businesses" },
-      openGraph: { title: page.metaTitle, description: page.metaDescription, url: "/ai-for-home-service-businesses", siteName: "Ward Consulting", locale: "en_US", type: "website" },
+      openGraph: { images: [OG_IMAGE], title: page.metaTitle, description: page.metaDescription, url: "/ai-for-home-service-businesses", siteName: "Ward Consulting", locale: "en_US", type: "website" },
     }
   : {};
 

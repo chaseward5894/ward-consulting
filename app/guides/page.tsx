@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE, breadcrumbJsonLd, jsonLdString } from "@/lib/schema";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   title: "Plain-English AI Guides for Small Businesses | Ward Consulting",
   description: "Practical guides for small business owners: what AI implementation costs, how to pick your first workflow to automate, and what an AI phone receptionist can really do.",
   alternates: { canonical: "/guides" },
-  openGraph: { title: "AI Guides for Small Businesses | Ward Consulting", description: "Plain-English guides with honest numbers and their sources.", url: "/guides", siteName: "Ward Consulting", locale: "en_US", type: "website" },
+  openGraph: { images: [OG_IMAGE], title: "AI Guides for Small Businesses | Ward Consulting", description: "Plain-English guides with honest numbers and their sources.", url: "/guides", siteName: "Ward Consulting", locale: "en_US", type: "website" },
 };
 
 export default function GuidesPage() {
@@ -18,6 +19,7 @@ export default function GuidesPage() {
     <>
       <Navbar />
       <main>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd([{ name: "Guides", path: "/guides" }])) }} />
         <PageIntro
           eyebrow="Guides"
           title="Plain-English guides to AI for small businesses"

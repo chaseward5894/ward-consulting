@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE, breadcrumbJsonLd, jsonLdString } from "@/lib/schema";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   description:
     "Short videos of the lead capture system running on our website, AI tools connected to everyday business software, and modern websites, each clearly labeled as real or illustrative.",
   alternates: { canonical: "/our-work" },
-  openGraph: {
+  openGraph: { images: [OG_IMAGE],
     title: "Our Work | Ward Consulting",
     description: "See AI and automation working: short demo videos with transcripts.",
     url: "/our-work",
@@ -37,6 +38,7 @@ export default function OurWorkPage() {
     <>
       <Navbar />
       <main>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd([{ name: "Our Work", path: "/our-work" }])) }} />
         <PageIntro
           eyebrow="Our work"
           title="See AI and automation working"

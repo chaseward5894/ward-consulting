@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { allServices } from "@/lib/services";
+import { ORG_ID, jsonLdString } from "@/lib/schema";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Ward Consulting | AI Consulting & Implementation for Small Businesses",
     description: SOCIAL_DESCRIPTION,
   },
@@ -42,11 +43,12 @@ const services = [
   },
 ];
 
-const structuredData = {
-  "@context": "https://schema.org",
+const organization = {
   "@type": "ProfessionalService",
+  "@id": ORG_ID,
   name: "Ward Consulting",
   url: SITE_URL,
+  logo: { "@type": "ImageObject", url: `${SITE_URL}/icon.png`, width: 192, height: 192 },
   description: SOCIAL_DESCRIPTION,
   telephone: "+1-615-663-9319",
   email: "hello@wardconsultingco.com",
@@ -89,6 +91,15 @@ const structuredData = {
   },
 };
 
+// WebSite tells Google the site's name for search results; @graph links it to the business.
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    organization,
+    { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: "Ward Consulting", url: SITE_URL, publisher: { "@id": ORG_ID }, inLanguage: "en-US" },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -102,7 +113,7 @@ export default function RootLayout({
       <body className="font-sans bg-paper text-slate-800 antialiased">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+          dangerouslySetInnerHTML={{ __html: jsonLdString(structuredData) }}
         />
         {children}
         {/* Analytics and the Meta Pixel don't load at all for visitors whose browser
@@ -123,7 +134,7 @@ export default function RootLayout({
           `}</Script>
         )}
         {metaPixelId && (
-          <Script id="meta-pixel-init" strategy="afterInteractive">{`
+          <Script id="meta-pixel-init" strategy="lazyOnload">{`
             if (!navigator.globalPrivacyControl) {
               !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
               n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;

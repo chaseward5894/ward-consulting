@@ -5,8 +5,7 @@ import CtaBand from "@/components/CtaBand";
 import BookCall from "@/components/BookCall";
 import OpportunityFinder from "@/components/OpportunityFinder";
 import type { LocalPage } from "@/lib/localPages";
-
-const SITE_URL = "https://wardconsultingco.com";
+import { ORG_ID, SITE_URL, breadcrumbJsonLd, jsonLdString } from "@/lib/schema";
 
 export default function LocalPageView({ page }: { page: LocalPage }) {
   const jsonLd = [
@@ -16,7 +15,7 @@ export default function LocalPageView({ page }: { page: LocalPage }) {
       name: page.title,
       description: page.metaDescription,
       url: `${SITE_URL}/${page.slug}`,
-      provider: { "@type": "ProfessionalService", name: "Ward Consulting", url: SITE_URL, telephone: "+1-615-663-9319" },
+      provider: { "@type": "ProfessionalService", "@id": ORG_ID, name: "Ward Consulting", url: SITE_URL, telephone: "+1-615-663-9319" },
       areaServed: page.areaServed.map((name) => ({ "@type": "Place", name })),
     },
     {
@@ -24,13 +23,14 @@ export default function LocalPageView({ page }: { page: LocalPage }) {
       "@type": "FAQPage",
       mainEntity: page.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
     },
+    breadcrumbJsonLd([{ name: page.eyebrow, path: `/${page.slug}` }]),
   ];
 
   return (
     <>
       <Navbar />
       <main>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
         <section className="pt-32 sm:pt-36 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 bg-paper">
           <div className="max-w-6xl mx-auto">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-5">{page.eyebrow}</p>

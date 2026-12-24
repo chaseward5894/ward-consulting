@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CtaBand from "@/components/CtaBand";
 import { type Block, guideBySlug, guides } from "@/lib/guides";
+import { OG_IMAGE, ORG_ID, SITE_URL, breadcrumbJsonLd, jsonLdString } from "@/lib/schema";
 
 export function generateStaticParams() {
   return guides.map((g) => ({ slug: g.slug }));
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: g.metaTitle,
     description: g.description,
     alternates: { canonical: `/guides/${g.slug}` },
-    openGraph: { title: g.title, description: g.description, url: `/guides/${g.slug}`, siteName: "Ward Consulting", locale: "en_US", type: "article" },
+    openGraph: { images: [OG_IMAGE], title: g.title, description: g.description, url: `/guides/${g.slug}`, siteName: "Ward Consulting", locale: "en_US", type: "article" },
   };
 }
 
@@ -66,22 +67,26 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const g = guideBySlug((await params).slug);
   if (!g) notFound();
   const others = guides.filter((x) => x.slug !== g.slug);
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: g.title,
-    description: g.description,
-    dateModified: g.updated,
-    author: { "@type": "Organization", name: "Ward Consulting", url: "https://wardconsultingco.com" },
-    publisher: { "@type": "Organization", name: "Ward Consulting" },
-    mainEntityOfPage: `https://wardconsultingco.com/guides/${g.slug}`,
-  };
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: g.title,
+      description: g.description,
+      dateModified: g.updated,
+      image: `${SITE_URL}/opengraph-image.png`,
+      author: { "@type": "Organization", "@id": ORG_ID, name: "Ward Consulting", url: SITE_URL },
+      publisher: { "@type": "Organization", "@id": ORG_ID, name: "Ward Consulting", logo: { "@type": "ImageObject", url: `${SITE_URL}/icon.png` } },
+      mainEntityOfPage: `${SITE_URL}/guides/${g.slug}`,
+    },
+    breadcrumbJsonLd([{ name: "Guides", path: "/guides" }, { name: g.title, path: `/guides/${g.slug}` }]),
+  ];
   const finderHref = g.finderIndustry ? `/ai-opportunity-finder?industry=${g.finderIndustry}` : "/ai-opportunity-finder";
   return (
     <>
       <Navbar />
       <main>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
         <article className="pt-32 sm:pt-36 pb-16 px-4 sm:px-6 lg:px-8 bg-surface">
           <div className="max-w-3xl mx-auto">
             <p className="text-sm text-slate-500 mb-5">

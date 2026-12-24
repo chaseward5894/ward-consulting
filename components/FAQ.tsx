@@ -3,6 +3,7 @@
 import { useState } from "react";
 import SectionHeader from "@/components/SectionHeader";
 import type { Faq } from "@/lib/faqs";
+import { faqJsonLd, jsonLdString } from "@/lib/schema";
 
 type Props = {
   faqs: Faq[];
@@ -23,6 +24,7 @@ export default function FAQ({
 
   return (
     <section className={`py-20 sm:py-24 px-4 sm:px-6 lg:px-8 ${background}`} id={id}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd(faqs)) }} />
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
         <div className="lg:col-span-4">
           <SectionHeader

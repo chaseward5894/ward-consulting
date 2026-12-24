@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE, breadcrumbJsonLd, jsonLdString } from "@/lib/schema";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageIntro from "@/components/PageIntro";
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   description:
     "Help choosing and setting up ChatGPT, Claude and other AI tools, connecting them to QuickBooks, Google Workspace, Microsoft 365 and your CRM through supported integrations, and training your team.",
   alternates: { canonical: "/ai-tools" },
-  openGraph: {
+  openGraph: { images: [OG_IMAGE],
     title: "AI Tools, Plugins & Integrations | Ward Consulting",
     description: "Choose the right AI tools, connect them to the software you already use, and put them to work safely.",
     url: "/ai-tools",
@@ -32,6 +33,7 @@ export default function AIToolsPage() {
     <>
       <Navbar />
       <main>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd([{ name: "AI Tools", path: "/ai-tools" }])) }} />
         <PageIntro
           eyebrow="AI tools, plugins & integrations"
           title="The right AI tools, connected to the software you already use"

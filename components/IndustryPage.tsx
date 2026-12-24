@@ -5,14 +5,32 @@ import CtaBand from "@/components/CtaBand";
 import BookCall from "@/components/BookCall";
 import OpportunityFinder from "@/components/OpportunityFinder";
 import type { Industry } from "@/lib/industries";
+import { ORG_ID, SITE_URL, breadcrumbJsonLd, jsonLdString } from "@/lib/schema";
 
 export default function IndustryPage({ page }: { page: Industry }) {
   // Pages not tied to one business type (e.g. QuickBooks) leave finderIndustry empty so the quiz asks for it.
   const tag = page.finderIndustry || page.slug;
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: page.title,
+      serviceType: page.eyebrow,
+      description: page.metaDescription,
+      url: `${SITE_URL}/${page.slug}`,
+      provider: { "@type": "ProfessionalService", "@id": ORG_ID, name: "Ward Consulting", url: SITE_URL },
+      areaServed: [
+        { "@type": "AdministrativeArea", name: "Middle Tennessee" },
+        { "@type": "Country", name: "United States" },
+      ],
+    },
+    breadcrumbJsonLd([{ name: page.eyebrow, path: `/${page.slug}` }]),
+  ];
   return (
     <>
       <Navbar />
       <main>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
         <section className="pt-32 sm:pt-36 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 bg-paper">
           <div className="max-w-6xl mx-auto">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-5">{page.eyebrow}</p>

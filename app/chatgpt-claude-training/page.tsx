@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/schema";
 import { notFound } from "next/navigation";
 import LocalPageView from "@/components/LocalPageView";
 import { localPageBySlug } from "@/lib/localPages";
@@ -10,7 +11,7 @@ export const metadata: Metadata = page
       title: page.metaTitle,
       description: page.metaDescription,
       alternates: { canonical: "/chatgpt-claude-training" },
-      openGraph: { title: page.metaTitle, description: page.metaDescription, url: "/chatgpt-claude-training", siteName: "Ward Consulting", locale: "en_US", type: "website" },
+      openGraph: { images: [OG_IMAGE], title: page.metaTitle, description: page.metaDescription, url: "/chatgpt-claude-training", siteName: "Ward Consulting", locale: "en_US", type: "website" },
     }
   : {};
 

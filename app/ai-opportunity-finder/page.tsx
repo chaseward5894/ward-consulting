@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE, breadcrumbJsonLd, jsonLdString } from "@/lib/schema";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   description:
     "Answer seven quick questions about how your business runs and see one practical AI or automation opportunity right away: how it would work, the tools involved, what still needs a person and how complex it is.",
   alternates: { canonical: "/ai-opportunity-finder" },
-  openGraph: {
+  openGraph: { images: [OG_IMAGE],
     title: "AI Opportunity Finder | Ward Consulting",
     description: "Seven quick questions, one practical AI opportunity for your business. Free, and you see the result right away.",
     url: "/ai-opportunity-finder",
@@ -30,6 +31,7 @@ export default function FinderPage() {
     <>
       <Navbar />
       <main>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd([{ name: "AI Opportunity Finder", path: "/ai-opportunity-finder" }])) }} />
         <section className="pt-32 sm:pt-36 pb-20 sm:pb-24 px-4 sm:px-6 lg:px-8 bg-paper">
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
             <div className="lg:col-span-4">
