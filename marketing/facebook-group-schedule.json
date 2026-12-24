@@ -9,7 +9,7 @@
   "skipDays": ["2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"],
   "posts": [
     { "date": "2026-12-22", "group": "middletn",   "post": "Post 1: Intro",  "status": "posted", "postedAt": "2026-12-22" },
-    { "date": "2026-12-23", "group": "hip",        "post": "Post 1: Intro",  "status": "pending" },
+    { "date": "2026-12-23", "group": "hip",        "post": "Post 1: Intro",  "status": "pending approval", "postedAt": "2026-12-23", "note": "Submitted as the Page; participation questions answered; waiting for group admin approval." },
     { "date": "2026-12-26", "group": "connecting", "post": "Post 1: Intro",  "status": "pending" },
     { "date": "2026-12-27", "group": "rutherford", "post": "Post 1: Intro",  "status": "pending" },
     { "date": "2026-12-29", "group": "middletn",   "post": "Post 2 (Tip 1)", "status": "pending" },
