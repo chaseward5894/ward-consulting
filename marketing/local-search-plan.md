@@ -77,6 +77,22 @@ Button: Learn more → `https://wardconsultingco.com/guides/first-workflow-to-au
 
 Button: Learn more → `https://wardconsultingco.com/ai-opportunity-finder?utm_source=google&utm_medium=organic&utm_campaign=gbp_posts&utm_content=finder`
 
+### Week 5 (Tue Jan 19, 9:00 AM): ChatGPT vs Claude guide. Approved and scheduled 2026-12-24.
+
+> ChatGPT or Claude: which one should your business use? We wrote a plain-English comparison for small business owners: what each plan costs (the business plans are the same price), how each one handles your data, the one difference that matters if you're a one-person shop, and a simple one-week test to pick the right one for your team.
+>
+> We set up both, so there's no sales pitch for either.
+
+Button: Learn more → `https://wardconsultingco.com/guides/chatgpt-vs-claude-small-business?utm_source=google&utm_medium=organic&utm_campaign=gbp_posts&utm_content=chatgpt_vs_claude`
+
+### Week 6 (Tue Jan 26, 9:00 AM): Claude + QuickBooks guide. Approved and scheduled 2026-12-24.
+
+> Use QuickBooks Online? Claude can now connect to it through Intuit's official connector, so you can ask "Who owes us money?" in plain English and have it draft invoices and payment reminders for you to check before anything goes out.
+>
+> Our step-by-step guide covers the setup, the permission settings we recommend so nothing changes without your OK, and how to move over if you used the older connector.
+
+Button: Learn more → `https://wardconsultingco.com/guides/connect-claude-to-quickbooks?utm_source=google&utm_medium=organic&utm_campaign=gbp_posts&utm_content=claude_quickbooks`
+
 ## Checks before anything goes out
 
 - Leads with AI; no owner name; no OpenAI/Anthropic partnership claims; integrations say "where supported".
