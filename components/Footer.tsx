@@ -73,6 +73,7 @@ export default function Footer() {
                 <li><Link href="/ai-opportunity-finder" className="inline-block py-1 hover:text-white transition-colors">AI Opportunity Finder</Link></li>
                 <li><Link href="/ai-for-home-service-businesses" className="inline-block py-1 hover:text-white transition-colors">AI for Home Service Businesses</Link></li>
                 <li><Link href="/ai-for-professional-offices" className="inline-block py-1 hover:text-white transition-colors">AI for Professional Offices</Link></li>
+                <li><Link href="/ai-for-quickbooks" className="inline-block py-1 hover:text-white transition-colors">AI for QuickBooks</Link></li>
                 <li><Link href="/guides/ai-tasks-checklist" className="inline-block py-1 hover:text-white transition-colors">Free AI Checklist</Link></li>
                 <li><Link href="/guides" className="inline-block py-1 hover:text-white transition-colors">Guides</Link></li>
               </ul>

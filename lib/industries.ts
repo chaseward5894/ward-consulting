@@ -3,7 +3,7 @@
 
 export type Industry = {
   slug: string;
-  finderIndustry: string; // lib/finder.ts industry id
+  finderIndustry: string; // lib/finder.ts industry id, or "" to let the quiz ask
   metaTitle: string;
   metaDescription: string;
   eyebrow: string;
@@ -152,6 +152,71 @@ export const industryPages: Industry[] = [
     guides: [
       { label: "How to find your first workflow worth automating", href: "/guides/first-workflow-to-automate" },
       { label: "What does AI implementation cost a small business?", href: "/guides/ai-implementation-cost" },
+    ],
+  },
+  {
+    slug: "ai-for-quickbooks",
+    finderIndustry: "",
+    metaTitle: "AI for QuickBooks: Connect Claude to QuickBooks Online | Ward Consulting",
+    metaDescription:
+      "Claude can now connect to QuickBooks Online through Intuit's official connector. What it can do for a small business (reports in plain English, invoice reminders, estimates from emails, a weekly money summary), what it can't, and how to set it up safely.",
+    eyebrow: "QuickBooks & bookkeeping",
+    title: "AI for QuickBooks, with a person still in charge of the books",
+    intro:
+      "Most small businesses already keep their numbers in QuickBooks. The hours go into the work around it: chasing unpaid invoices, pulling reports, turning emails into estimates and getting things ready for the bookkeeper. Claude can now connect to QuickBooks Online through Intuit's official connector, so it can read your reports and draft invoices, estimates and reminders for you to check. We set that up safely and train your team to use it.",
+    whoFor:
+      "Small businesses that use QuickBooks Online, and the office managers and bookkeepers who work in it, usually with 1 to 50 people, in Murfreesboro, Nashville and the rest of Middle Tennessee, or anywhere remotely.",
+    processes: [
+      { title: "Chasing unpaid invoices", text: "Checking who's overdue, deciding who to nudge and writing the same reminder again and again." },
+      { title: "Estimates and invoices", text: "Retyping what a customer asked for in an email into an estimate, then into an invoice." },
+      { title: "\"How are we doing?\"", text: "Running reports and digging through them to answer a simple question about cash, sales or bills." },
+      { title: "Bills coming due", text: "Keeping track of what's due when, so nothing is paid late and nothing is paid twice." },
+      { title: "Month-end prep", text: "Gathering the open questions, missing receipts and odd transactions for your bookkeeper or CPA." },
+      { title: "Typing the same data twice", text: "Customer details and job notes copied by hand from email, forms or job software into QuickBooks." },
+    ],
+    opportunities: [
+      {
+        title: "Ask your books questions in plain English",
+        how: "Once Claude is connected to QuickBooks, you can ask things like \"Who owes us money, and how overdue is each one?\", \"How did this month compare to last month?\" or \"Which bills are due in the next two weeks?\" and get an answer drawn from your QuickBooks reports.",
+        limit: "Answers are only as current as your books. It explains what's in QuickBooks; it doesn't give accounting or tax advice, and your accountant still owns the books.",
+        service: { label: "AI Quick Start", href: "/?service=ai-quick-start#contact" },
+      },
+      {
+        title: "Overdue-invoice reminders in your words",
+        how: "Claude finds overdue invoices and drafts a reminder for each one, polite at first and firmer as it ages, written the way you'd say it. You read them and choose which go out.",
+        limit: "Nothing is sent without your OK until you trust it. You decide who's left out, like a customer you're already talking to.",
+        service: { label: "Customer & Sales Automation", href: "/services#customer-automation" },
+      },
+      {
+        title: "Turn a customer email into an estimate or invoice",
+        how: "Give Claude a customer's email thread and it drafts the matching estimate or invoice in QuickBooks, with the customer, items and notes filled in.",
+        limit: "Prices, tax and terms are always checked by a person before anything goes to a customer.",
+        service: { label: "Customer & Sales Automation", href: "/services#customer-automation" },
+      },
+      {
+        title: "A one-page money summary every week",
+        how: "On a schedule you pick, a short summary lands in your inbox: cash on hand, what came in, what's overdue and what's due soon, in plain English.",
+        limit: "For the first few weeks we check the numbers against QuickBooks together. Any decision based on them stays yours.",
+        service: { label: "Business Process Automation", href: "/services#process-automation" },
+      },
+      {
+        title: "A cleaner handoff to your bookkeeper",
+        how: "Before month-end, Claude pulls together a list of uncategorized transactions, open questions and missing details, so your bookkeeper or CPA gets one tidy list instead of a pile of emails.",
+        limit: "How things are categorized, and anything with a tax effect, is your bookkeeper's or CPA's call. We don't give accounting or tax advice.",
+        service: { label: "Business Process Automation", href: "/services#process-automation" },
+      },
+    ],
+    limits: [
+      "This uses Intuit's official QuickBooks connector for Claude, which covers QuickBooks Online in the US. What it can do depends on your QuickBooks plan, and if you're on QuickBooks Desktop we'll tell you honestly what's possible.",
+      "Connector names and features change. Intuit is moving users to a new QuickBooks connector in January 2027, and we always set up the current official one. Ward Consulting isn't affiliated with Intuit or Anthropic.",
+      "Claude works with the access of the person who signs in. We set it up with only the access that task needs, where your plan allows, and have it ask before it changes records or sends anything to a customer.",
+      "Use a business plan, not a personal account, and decide upfront what never goes into an AI tool, such as bank account numbers and tax IDs.",
+      "On Xero or NetSuite instead? Both have their own official Claude connectors (Xero's is read-only), so much of this still applies, where supported.",
+    ],
+    start: implementation,
+    guides: [
+      { label: "10 tasks to hand to ChatGPT or Claude this week (free checklist)", href: "/guides/ai-tasks-checklist" },
+      { label: "How to find your first workflow worth automating", href: "/guides/first-workflow-to-automate" },
     ],
   },
 ];

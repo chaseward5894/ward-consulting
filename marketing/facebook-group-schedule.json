@@ -27,6 +27,10 @@
     { "date": "2027-01-19", "group": "middletn",   "post": "Post 5 (Tip 4)", "status": "pending" },
     { "date": "2027-01-20", "group": "hip",        "post": "Post 5 (Tip 4)", "status": "pending" },
     { "date": "2027-01-21", "group": "connecting", "post": "Post 5 (Tip 4)", "status": "pending" },
-    { "date": "2027-01-22", "group": "rutherford", "post": "Post 5 (Tip 4)", "status": "pending" }
+    { "date": "2027-01-22", "group": "rutherford", "post": "Post 5 (Tip 4)", "status": "pending" },
+    { "date": "2027-01-25", "group": "middletn",   "post": "Post 6 (Tip 5)", "status": "pending" },
+    { "date": "2027-01-26", "group": "hip",        "post": "Post 6 (Tip 5)", "status": "pending" },
+    { "date": "2027-01-27", "group": "connecting", "post": "Post 6 (Tip 5)", "status": "pending" },
+    { "date": "2027-01-28", "group": "rutherford", "post": "Post 6 (Tip 5)", "status": "pending" }
   ]
 }

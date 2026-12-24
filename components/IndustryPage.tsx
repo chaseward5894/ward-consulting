@@ -7,6 +7,8 @@ import OpportunityFinder from "@/components/OpportunityFinder";
 import type { Industry } from "@/lib/industries";
 
 export default function IndustryPage({ page }: { page: Industry }) {
+  // Pages not tied to one business type (e.g. QuickBooks) leave finderIndustry empty so the quiz asks for it.
+  const tag = page.finderIndustry || page.slug;
   return (
     <>
       <Navbar />
@@ -25,7 +27,7 @@ export default function IndustryPage({ page }: { page: Industry }) {
                 Find your first AI opportunity (2 minutes)
               </a>
               <BookCall
-                where={`industry_${page.finderIndustry}`}
+                where={`industry_${tag}`}
                 className="bg-surface hover:bg-paper text-ink font-semibold px-7 py-4 rounded-xl text-base text-center border border-slate-300 transition-colors"
               />
             </div>
@@ -123,7 +125,7 @@ export default function IndustryPage({ page }: { page: Industry }) {
               </ul>
             </div>
             <div className="lg:col-span-8">
-              <OpportunityFinder initialIndustry={page.finderIndustry} location={`industry_${page.finderIndustry}`} />
+              <OpportunityFinder initialIndustry={page.finderIndustry} location={`industry_${tag}`} />
             </div>
           </div>
         </section>

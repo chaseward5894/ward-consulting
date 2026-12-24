@@ -100,6 +100,25 @@ Approved 2026-12-22 as a fourth round (Jan 19-22).
 >
 > Which one would save you the most time?
 
+## Post 6 (Tip 5): Claude + QuickBooks
+
+Approved by Chase 2026-12-23. Scheduled Jan 25-28, 2027.
+
+> Tip for anyone on QuickBooks Online: Claude (the AI assistant) can now connect to QuickBooks through Intuit's official connector. Once it's connected, you can ask questions in plain English, like:
+>
+> • "Who owes us money, and how overdue is each one?"
+> • "How did this month compare to last month?"
+> • "Which bills are due in the next two weeks?"
+>
+> It can also draft invoices, estimates and payment reminders for you to look over before anything goes out.
+>
+> Two cautions: use a business plan, not a personal account, and keep your bookkeeper in the loop. It reads your books; it doesn't replace the person who keeps them. And if you connected QuickBooks to Claude earlier this year, Intuit is moving everyone to a new connector in January.
+>
+> We wrote up what it can and can't do here:
+> https://wardconsultingco.com/ai-for-quickbooks?utm_source=facebook&utm_medium=social&utm_campaign=fb_groups&utm_content={group}
+>
+> What's the QuickBooks task you'd hand off first?
+
 ## Reply templates (for comments and "anyone recommend…?" posts)
 
 Use these only when someone asks for help with AI, automation, ChatGPT or similar. Don't reply to unrelated requests. In Middle TN Small Businesses, never write "messaging you" or "sending a DM". Answer in the comments and let them reach out.
