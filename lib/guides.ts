@@ -693,6 +693,125 @@ export const guides: Guide[] = [
       { label: "Anthropic Privacy Center: is my data used for model training?", url: "https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" },
     ],
   },
+  {
+    slug: "is-it-safe-to-use-chatgpt-claude-business",
+    title: "Is it safe to put business information in ChatGPT or Claude?",
+    metaTitle: "Is It Safe to Put Business Information in ChatGPT or Claude? | Ward Consulting",
+    description:
+      "A plain-English answer for small business owners: what ChatGPT and Claude do with what you type, which plans keep your data out of model training, the settings to check today, and a simple rule for what never to paste in.",
+    updated: "2026-12-24",
+    readMinutes: 6,
+    finderIndustry: "",
+    summary: [
+      "For most everyday business work, yes, as long as you use the right plan and settings. The real risks are personal accounts with training switched on, pasting in things that should never go into any online tool, and connecting software with more access than it needs.",
+      "On the business plans, ChatGPT Business and Claude Team, both companies say they don't use your data to train their models by default.",
+      "On personal plans, ChatGPT shares your chats for training unless you switch it off, and Claude uses your chats for training only if you allow it. Both can be changed in settings in under a minute.",
+      "Some things never belong in any AI chat: passwords, card and bank numbers, Social Security and tax ID numbers, health information, and anything you've promised to keep confidential.",
+    ],
+    body: [
+      { type: "h2", text: "What happens to what you type" },
+      {
+        type: "p",
+        text: "When you use ChatGPT or Claude, your chats are stored on the company's servers so you can scroll back through your history. The two questions that matter are whether your chats can be used to train future versions of the AI, and how long they're kept. The answers depend on your plan:",
+      },
+      {
+        type: "table",
+        caption: `From each company's help and privacy pages, checked ${CHECKED}. Policies change; check the current terms for the plan you use.`,
+        head: ["Plan", "Used to train the AI?", "Worth knowing"],
+        rows: [
+          ["ChatGPT Free, Plus or Pro (personal)", "Yes, unless you turn off \"Improve the model for everyone\" in Settings, then Data controls", "Temporary chats aren't used for training and may be kept for up to 30 days for safety."],
+          ["ChatGPT Business", "No, unless the workspace owner opts in", "Each person's chats are private to them unless they share a link inside the workspace."],
+          ["Claude Free, Pro or Max (personal)", "Only if you allow it in Claude's privacy settings", "If you allow it, chats may be kept in de-identified form for up to 5 years. Deleted chats leave Anthropic's systems within 30 days. Incognito chats are never used for training."],
+          ["Claude Team", "No, by default", "Giving a thumbs up or down sends the whole conversation to Anthropic, where it's kept for up to 5 years and may be used for training. Owners can switch that button off."],
+        ],
+      },
+      {
+        type: "p",
+        text: "Both business plans give you central control over who has access, and OpenAI says ChatGPT Business data is encrypted in transit and at rest. The access part matters more than it sounds: when someone leaves, you can remove their access, and the company's chats don't leave with them on a personal account.",
+      },
+      { type: "h2", text: "A simple rule for your team: green, yellow, red" },
+      { type: "h3", text: "Green: fine on a business plan" },
+      {
+        type: "ul",
+        items: [
+          "Drafting emails, quotes and job descriptions from your own notes",
+          "Writing up your procedures and checklists",
+          "Marketing posts, website copy and replies to common questions",
+          "Summarizing public information, like a supplier's product sheet",
+        ],
+      },
+      { type: "h3", text: "Yellow: fine on a business plan, but only include what's needed" },
+      {
+        type: "ul",
+        items: [
+          "Customer names and job details: use first names or initials when the full details don't matter",
+          "Your own numbers, like sales by month: leave out account numbers and anything that identifies a person",
+          "Contracts and long documents: check that you're allowed to share them under the agreement first",
+        ],
+      },
+      { type: "h3", text: "Red: never paste into any AI chat" },
+      {
+        type: "ul",
+        items: [
+          "Passwords, logins and security codes",
+          "Card numbers, bank account and routing numbers",
+          "Social Security numbers, tax ID numbers and copies of IDs",
+          "Health information",
+          "Anything you've promised under a contract or NDA to keep confidential",
+        ],
+      },
+      { type: "h2", text: "Six settings to check today" },
+      {
+        type: "ol",
+        items: [
+          "Put company work on a business plan. ChatGPT Business can start with one seat; Claude Team needs at least two.",
+          "If you use a personal account for anything work-related, switch off training. In ChatGPT: Settings, Data controls, then turn off \"Improve the model for everyone\". In Claude: Settings, Privacy, then turn off \"Help improve our AI models\".",
+          "For a one-off question you'd rather not keep, use a temporary chat in ChatGPT or an incognito chat in Claude.",
+          "Think before you give a thumbs up or down on a chat that includes customer details. On Claude, that sends the whole conversation to Anthropic, even on a business plan. Claude Team owners can turn the button off under Organization settings, then Data and Privacy.",
+          "Give connected apps the least access that works. A connection to your email, files or QuickBooks can see whatever your login can see. Have the AI ask before it changes or sends anything, and disconnect what you don't use.",
+          "Protect the AI account like your email account: a strong sign-in, and remove people's access the day they leave.",
+        ],
+      },
+      { type: "h2", text: "Risks no setting can fix" },
+      {
+        type: "ul",
+        items: [
+          "Wrong answers. AI can sound confident and still get a number, date or price wrong. Check anything that matters before you act on it.",
+          "Sending without reading. Every customer-facing message should be read by a person before it goes out.",
+          "Staff quietly using their own accounts. If people find AI useful, they'll use it either way. Giving them an approved tool and a few clear rules is safer than a ban nobody follows.",
+        ],
+      },
+      { type: "h2", text: "A one-page AI policy you can copy" },
+      {
+        type: "ol",
+        items: [
+          "We use [ChatGPT Business / Claude Team] for company work, never personal accounts.",
+          "Never paste in passwords, card or bank numbers, Social Security or tax ID numbers, or health information.",
+          "Use first names or initials for customers unless the full details are needed.",
+          "A person reads everything before it goes to a customer.",
+          "Check every number, date and price against the source.",
+          "Ask [name] before connecting the AI to any other app.",
+        ],
+      },
+      {
+        type: "p",
+        text: "If you work in healthcare or handle patient information, HIPAA has its own requirements. Talk to the vendor about their HIPAA options and to your compliance advisor before using any AI tool with patient data.",
+      },
+      {
+        type: "note",
+        text: "This guide is general information, not legal advice. If you'd like help choosing a plan, setting it up safely and writing simple rules for your team, that's part of our ChatGPT and Claude setup and training, and the first consultation is free. Ward Consulting isn't affiliated with OpenAI or Anthropic.",
+      },
+    ],
+    sources: [
+      { label: "OpenAI Help: data controls in ChatGPT", url: "https://help.openai.com/en/articles/7730893-data-controls-faq" },
+      { label: "OpenAI Help: data and privacy in ChatGPT Business", url: "https://help.openai.com/en/articles/8798634-managing-data-sharing-and-privacy-in-chatgpt-business" },
+      { label: "Anthropic Privacy Center: is my data used for model training? (personal plans)", url: "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training" },
+      { label: "Anthropic Privacy Center: how do I change my model improvement settings?", url: "https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings" },
+      { label: "Anthropic Privacy Center: how long do you store my data? (personal plans)", url: "https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data" },
+      { label: "Anthropic Privacy Center: is my data used for model training? (business plans)", url: "https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" },
+      { label: "Claude Help Center: use connectors to extend Claude's capabilities", url: "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities" },
+    ],
+  },
 ];
 
 export function guideBySlug(slug: string) {
