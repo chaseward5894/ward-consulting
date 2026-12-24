@@ -1,36 +1,176 @@
 {
   "about": "Daily Facebook group posts for the Ward Consulting Page. Text comes from marketing/facebook-group-posts.md. Approved by the owner on 2026-12-22. The scheduled task 'facebook-group-posts' posts at most one item a day and records the result here. Never on 12-24, 12-25, 12-31 or 01-01.",
   "groups": {
-    "middletn":   { "name": "Middle TN Small Businesses", "url": "https://www.facebook.com/groups/1479881809521941/" },
-    "hip":        { "name": "HIP Murfreesboro & Smyrna Small Business", "url": "https://www.facebook.com/groups/893602067941376/" },
-    "connecting": { "name": "Murfreesboro, TN Connecting With Small Business", "url": "https://www.facebook.com/groups/427633917984414/" },
-    "rutherford": { "name": "Small Business of Murfreesboro and Rutherford County", "url": "https://www.facebook.com/groups/197727572612635/" }
+    "middletn": {
+      "name": "Middle TN Small Businesses",
+      "url": "https://www.facebook.com/groups/1479881809521941/"
+    },
+    "hip": {
+      "name": "HIP Murfreesboro & Smyrna Small Business",
+      "url": "https://www.facebook.com/groups/893602067941376/"
+    },
+    "connecting": {
+      "name": "Murfreesboro, TN Connecting With Small Business",
+      "url": "https://www.facebook.com/groups/427633917984414/"
+    },
+    "rutherford": {
+      "name": "Small Business of Murfreesboro and Rutherford County",
+      "url": "https://www.facebook.com/groups/197727572612635/"
+    }
   },
-  "skipDays": ["2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"],
+  "skipDays": [
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-31",
+    "2027-01-01"
+  ],
   "posts": [
-    { "date": "2026-12-22", "group": "middletn",   "post": "Post 1: Intro",  "status": "posted", "postedAt": "2026-12-22" },
-    { "date": "2026-12-23", "group": "hip",        "post": "Post 1: Intro",  "status": "pending approval", "postedAt": "2026-12-23", "note": "Submitted as the Page; participation questions answered; waiting for group admin approval." },
-    { "date": "2026-12-26", "group": "connecting", "post": "Post 1: Intro",  "status": "pending" },
-    { "date": "2026-12-27", "group": "rutherford", "post": "Post 1: Intro",  "status": "pending" },
-    { "date": "2026-12-29", "group": "middletn",   "post": "Post 2 (Tip 1)", "status": "pending" },
-    { "date": "2026-12-30", "group": "hip",        "post": "Post 2 (Tip 1)", "status": "pending" },
-    { "date": "2027-01-02", "group": "connecting", "post": "Post 2 (Tip 1)", "status": "pending" },
-    { "date": "2027-01-03", "group": "rutherford", "post": "Post 2 (Tip 1)", "status": "pending" },
-    { "date": "2027-01-05", "group": "middletn",   "post": "Post 3 (Tip 2)", "status": "pending" },
-    { "date": "2027-01-06", "group": "hip",        "post": "Post 3 (Tip 2)", "status": "pending" },
-    { "date": "2027-01-07", "group": "connecting", "post": "Post 3 (Tip 2)", "status": "pending" },
-    { "date": "2027-01-08", "group": "rutherford", "post": "Post 3 (Tip 2)", "status": "pending" },
-    { "date": "2027-01-12", "group": "middletn",   "post": "Post 4 (Tip 3)", "status": "pending" },
-    { "date": "2027-01-13", "group": "hip",        "post": "Post 4 (Tip 3)", "status": "pending" },
-    { "date": "2027-01-14", "group": "connecting", "post": "Post 4 (Tip 3)", "status": "pending" },
-    { "date": "2027-01-15", "group": "rutherford", "post": "Post 4 (Tip 3)", "status": "pending" },
-    { "date": "2027-01-19", "group": "middletn",   "post": "Post 5 (Tip 4)", "status": "pending" },
-    { "date": "2027-01-20", "group": "hip",        "post": "Post 5 (Tip 4)", "status": "pending" },
-    { "date": "2027-01-21", "group": "connecting", "post": "Post 5 (Tip 4)", "status": "pending" },
-    { "date": "2027-01-22", "group": "rutherford", "post": "Post 5 (Tip 4)", "status": "pending" },
-    { "date": "2027-01-25", "group": "middletn",   "post": "Post 6 (Tip 5)", "status": "pending" },
-    { "date": "2027-01-26", "group": "hip",        "post": "Post 6 (Tip 5)", "status": "pending" },
-    { "date": "2027-01-27", "group": "connecting", "post": "Post 6 (Tip 5)", "status": "pending" },
-    { "date": "2027-01-28", "group": "rutherford", "post": "Post 6 (Tip 5)", "status": "pending" }
+    {
+      "date": "2026-12-22",
+      "group": "middletn",
+      "post": "Post 1: Intro",
+      "status": "posted",
+      "postedAt": "2026-12-22"
+    },
+    {
+      "date": "2026-12-23",
+      "group": "hip",
+      "post": "Post 1: Intro",
+      "status": "declined",
+      "postedAt": "2026-12-23",
+      "note": "Auto-declined by the group on 2026-12-24: \"New profile: author has had their Facebook account for 3 months or less\" (the Page dates from mid-Dec 2026). The same day the admins approved the Page to post and comment. The post can be edited until 2027-01-07."
+    },
+    {
+      "date": "2026-12-26",
+      "group": "connecting",
+      "post": "Post 1: Intro",
+      "status": "pending"
+    },
+    {
+      "date": "2026-12-27",
+      "group": "rutherford",
+      "post": "Post 1: Intro",
+      "status": "pending"
+    },
+    {
+      "date": "2026-12-29",
+      "group": "middletn",
+      "post": "Post 2 (Tip 1)",
+      "status": "pending"
+    },
+    {
+      "date": "2026-12-30",
+      "group": "hip",
+      "post": "Post 2 (Tip 1)",
+      "status": "pending"
+    },
+    {
+      "date": "2027-01-02",
+      "group": "connecting",
+      "post": "Post 2 (Tip 1)",
+      "status": "pending"
+    },
+    {
+      "date": "2027-01-03",
+      "group": "rutherford",
+      "post": "Post 2 (Tip 1)",
+      "status": "pending"
+    },
+    {
+      "date": "2027-01-05",
+      "group": "middletn",
+      "post": "Post 3 (Tip 2)",
+      "status": "pending"
+    },
+    {
+      "date": "2027-01-06",
+      "group": "hip",
+      "post": "Post 3 (Tip 2)",
+      "status": "pending"
+    },
+    {
+      "date": "2027-01-07",
+      "group": "connecting",
+      "post": "Post 3 (Tip 2)",
+      "status": "pending"
+    },
+    {
+      "date": "2027-01-08",
+      "group": "rutherford",
+      "post": "Post 3 (Tip 2)",
+      "status": "pending"
+    },
+    {
+      "date": "2027-01-12",
+      "group": "middletn",
+      "post": "Post 4 (Tip 3)",
+      "status": "pending"
+    },
+    {
+      "date": "2027-01-13",
+      "group": "hip",
+      "post": "Post 4 (Tip 3)",
+      "status": "pending"
+    },
+    {
+      "date": "2027-01-14",
+      "group": "connecting",
+      "post": "Post 4 (Tip 3)",
+      "status": "pending"
+    },
+    {
+      "date": "2027-01-15",
+      "group": "rutherford",
+      "post": "Post 4 (Tip 3)",
+      "status": "pending"
+    },
+    {
+      "date": "2027-01-19",
+      "group": "middletn",
+      "post": "Post 5 (Tip 4)",
+      "status": "pending"
+    },
+    {
+      "date": "2027-01-20",
+      "group": "hip",
+      "post": "Post 5 (Tip 4)",
+      "status": "pending"
+    },
+    {
+      "date": "2027-01-21",
+      "group": "connecting",
+      "post": "Post 5 (Tip 4)",
+      "status": "pending"
+    },
+    {
+      "date": "2027-01-22",
+      "group": "rutherford",
+      "post": "Post 5 (Tip 4)",
+      "status": "pending"
+    },
+    {
+      "date": "2027-01-25",
+      "group": "middletn",
+      "post": "Post 6 (Tip 5)",
+      "status": "pending"
+    },
+    {
+      "date": "2027-01-26",
+      "group": "hip",
+      "post": "Post 6 (Tip 5)",
+      "status": "pending"
+    },
+    {
+      "date": "2027-01-27",
+      "group": "connecting",
+      "post": "Post 6 (Tip 5)",
+      "status": "pending"
+    },
+    {
+      "date": "2027-01-28",
+      "group": "rutherford",
+      "post": "Post 6 (Tip 5)",
+      "status": "pending"
+    }
   ]
 }
