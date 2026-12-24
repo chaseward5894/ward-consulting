@@ -29,6 +29,8 @@ Posted as the **Ward Consulting Page**, never a personal profile. Nothing here i
 | Week 3 | One group a day, rotating | Tip 2 |
 | Week 4 | One group a day, rotating | Tip 3 |
 
+**HIP paused (2026-12-24):** HIP auto-declines posts from accounts under 3 months old, so its tips are marked "paused" in the schedule until about 2027-03-16.
+
 Link tags use `utm_campaign=fb_groups` with `utm_content` set to the group. `{group}` is one of `middletn`, `hip`, `connecting` or `rutherford`.
 
 ---
@@ -74,6 +76,8 @@ Link tags use `utm_campaign=fb_groups` with `utm_content` set to the group. `{gr
 >
 > ✅ Check your settings. Most AI tools have a setting that controls whether your chats can be used to improve their models. Business plans usually have it off by default; on free and personal plans you can usually turn it off yourself.
 >
+> We put the privacy settings for each plan on one page: https://wardconsultingco.com/guides/is-it-safe-to-use-chatgpt-claude-business?utm_source=facebook&utm_medium=social&utm_campaign=fb_groups&utm_content={group}
+>
 > A few minutes of setup makes AI much safer for your business. Questions? Drop them below and we'll answer.
 
 ## Post 4 (Tip 3): Find your first AI task
@@ -118,6 +122,21 @@ Approved by Chase 2026-12-23. Scheduled Jan 25-28, 2027.
 > https://wardconsultingco.com/ai-for-quickbooks?utm_source=facebook&utm_medium=social&utm_campaign=fb_groups&utm_content={group}
 >
 > What's the QuickBooks task you'd hand off first?
+
+## Post 7 (Tip 6): ChatGPT or Claude?
+
+Approved by Chase 2026-12-24. Scheduled Feb 1-4, 2027 (HIP paused until about mid-March). Vendor prices: re-check before posting.
+
+> AI tip: ChatGPT or Claude? 🤔
+>
+> We get asked this a lot. For everyday work like emails, quotes and summaries, both do the job well, and the business plans cost the same ($25 a seat a month, or $20 billed yearly).
+>
+> The one real difference for small shops: ChatGPT Business lets you start with a single seat, while Claude Team needs at least two.
+>
+> The bigger win is putting your whole team on one business plan and using it the same way. We wrote a plain-English comparison with prices, privacy settings and a one-week test to pick the right one:
+> https://wardconsultingco.com/guides/chatgpt-vs-claude-small-business?utm_source=facebook&utm_medium=social&utm_campaign=fb_groups&utm_content={group}
+>
+> Which one does your team use?
 
 ## Reply templates (for comments and "anyone recommend…?" posts)
 

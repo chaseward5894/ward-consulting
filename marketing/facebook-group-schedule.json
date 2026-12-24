@@ -1,5 +1,5 @@
 {
-  "about": "Daily Facebook group posts for the Ward Consulting Page. Text comes from marketing/facebook-group-posts.md. Approved by the owner on 2026-12-22. The scheduled task 'facebook-group-posts' posts at most one item a day and records the result here. Never on 12-24, 12-25, 12-31 or 01-01.",
+  "about": "Daily Facebook group posts for the Ward Consulting Page. Text comes from marketing/facebook-group-posts.md. Approved by the owner on 2026-12-22. The scheduled task 'facebook-group-posts' posts at most one item a day and records the result here. Never on 12-24, 12-25, 12-31 or 01-01. Posts with status \"paused\" are skipped. Post 7 (Tip 6) quotes vendor prices: check them before posting (see the task).",
   "groups": {
     "middletn": {
       "name": "Middle TN Small Businesses",
@@ -62,7 +62,8 @@
       "date": "2026-12-30",
       "group": "hip",
       "post": "Post 2 (Tip 1)",
-      "status": "pending"
+      "status": "paused",
+      "note": "Paused 2026-12-24 (owner approved): HIP auto-declines posts from accounts under 3 months old. Resume about 2027-03-16."
     },
     {
       "date": "2027-01-02",
@@ -86,7 +87,8 @@
       "date": "2027-01-06",
       "group": "hip",
       "post": "Post 3 (Tip 2)",
-      "status": "pending"
+      "status": "paused",
+      "note": "Paused 2026-12-24 (owner approved): HIP auto-declines posts from accounts under 3 months old. Resume about 2027-03-16."
     },
     {
       "date": "2027-01-07",
@@ -110,7 +112,8 @@
       "date": "2027-01-13",
       "group": "hip",
       "post": "Post 4 (Tip 3)",
-      "status": "pending"
+      "status": "paused",
+      "note": "Paused 2026-12-24 (owner approved): HIP auto-declines posts from accounts under 3 months old. Resume about 2027-03-16."
     },
     {
       "date": "2027-01-14",
@@ -134,7 +137,8 @@
       "date": "2027-01-20",
       "group": "hip",
       "post": "Post 5 (Tip 4)",
-      "status": "pending"
+      "status": "paused",
+      "note": "Paused 2026-12-24 (owner approved): HIP auto-declines posts from accounts under 3 months old. Resume about 2027-03-16."
     },
     {
       "date": "2027-01-21",
@@ -158,7 +162,8 @@
       "date": "2027-01-26",
       "group": "hip",
       "post": "Post 6 (Tip 5)",
-      "status": "pending"
+      "status": "paused",
+      "note": "Paused 2026-12-24 (owner approved): HIP auto-declines posts from accounts under 3 months old. Resume about 2027-03-16."
     },
     {
       "date": "2027-01-27",
@@ -170,6 +175,31 @@
       "date": "2027-01-28",
       "group": "rutherford",
       "post": "Post 6 (Tip 5)",
+      "status": "pending"
+    },
+    {
+      "date": "2027-02-01",
+      "group": "middletn",
+      "post": "Post 7 (Tip 6)",
+      "status": "pending"
+    },
+    {
+      "date": "2027-02-02",
+      "group": "hip",
+      "post": "Post 7 (Tip 6)",
+      "status": "paused",
+      "note": "Paused 2026-12-24 (owner approved): HIP new-account rule. Resume about 2027-03-16."
+    },
+    {
+      "date": "2027-02-03",
+      "group": "connecting",
+      "post": "Post 7 (Tip 6)",
+      "status": "pending"
+    },
+    {
+      "date": "2027-02-04",
+      "group": "rutherford",
+      "post": "Post 7 (Tip 6)",
       "status": "pending"
     }
   ]
