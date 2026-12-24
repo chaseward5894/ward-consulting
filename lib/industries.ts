@@ -215,6 +215,7 @@ export const industryPages: Industry[] = [
     ],
     start: implementation,
     guides: [
+      { label: "How to connect Claude to QuickBooks Online, step by step", href: "/guides/connect-claude-to-quickbooks" },
       { label: "10 tasks to hand to ChatGPT or Claude this week (free checklist)", href: "/guides/ai-tasks-checklist" },
       { label: "How to find your first workflow worth automating", href: "/guides/first-workflow-to-automate" },
     ],

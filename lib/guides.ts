@@ -453,6 +453,246 @@ export const guides: Guide[] = [
       { label: "Anthropic Privacy Center: is my data used for model training?", url: "https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" },
     ],
   },
+  {
+    slug: "chatgpt-vs-claude-small-business",
+    title: "ChatGPT vs Claude: which one should a small business use?",
+    metaTitle: "ChatGPT vs Claude for a Small Business: Prices, Privacy and How to Choose | Ward Consulting",
+    description:
+      "A plain-English comparison of ChatGPT and Claude for small business owners: published prices for personal and business plans, how each handles your data, the practical differences, and a simple one-week test to pick the right one.",
+    updated: "2026-12-23",
+    readMinutes: 6,
+    finderIndustry: "",
+    summary: [
+      "For most everyday small business work (emails, quotes, summaries, checklists), either ChatGPT or Claude will do the job well. The bigger decision is putting your team on a business plan and using it the same way.",
+      "Business plans cost the same: $25 per standard seat per month, or $20 billed annually, for both ChatGPT Business and Claude Team (checked " + CHECKED + ").",
+      "One practical difference for very small businesses: Claude Team needs at least two members, while a ChatGPT Business workspace can start with one seat.",
+      "The best way to choose is to run the same real task through both for a week, then pick the one your team actually likes using.",
+    ],
+    body: [
+      { type: "h2", text: "What they have in common" },
+      {
+        type: "p",
+        text: "ChatGPT (made by OpenAI) and Claude (made by Anthropic) are both AI assistants you talk to in plain English. Both work on the web, on desktop and on your phone. Both can draft and rewrite writing, summarize long documents, read spreadsheets and PDFs, search the web, and connect to other software, such as Google Workspace and Microsoft 365, where supported. Intuit makes an official QuickBooks Online connection for each of them.",
+      },
+      {
+        type: "p",
+        text: "So for the tasks most small businesses start with, the gap between them is smaller than online arguments suggest. Both are good at writing a polite payment reminder or turning job notes into a quote description.",
+      },
+      { type: "h2", text: "Published prices" },
+      {
+        type: "table",
+        caption: `Published U.S. list prices before tax, checked ${CHECKED}. Prices and plan names change often; check the vendor's page before you buy.`,
+        head: ["Plan", "ChatGPT", "Claude"],
+        rows: [
+          ["Free", "$0", "$0"],
+          ["Low-cost personal plan", "Go: $8 per month (may include ads)", "No equivalent"],
+          ["Standard personal plan", "Plus: $20 per month", "Pro: $20 per month, or $17 per month billed annually"],
+          ["Heavy personal use", "Pro: from $100 per month", "Max: $100 per month; Ultra: $200 per month"],
+          ["Business, standard seat", "ChatGPT Business: $25 per user per month, or $20 billed annually", "Claude Team: $25 per member per month, or $20 billed annually"],
+          ["Business, premium seat (more usage)", "$125 per month, or $100 billed annually", "$125 per month, or $100 billed annually"],
+          ["Business plan size", "1 to 200 seats", "2 to 150 seats"],
+        ],
+      },
+      { type: "h2", text: "Your data: personal plans vs business plans" },
+      {
+        type: "ul",
+        items: [
+          "On the free and personal plans of both, your chats can be used to improve the companies' models unless you switch that off in your settings. Both offer that opt-out.",
+          "On ChatGPT Business and Claude Team, both companies say they don't train their models on your business data by default. Business plans also give you one bill and let you control who has access, so when someone leaves, their access goes with them.",
+          "Whichever you pick, never paste in passwords, card or bank numbers, Social Security or tax ID numbers, or health information.",
+        ],
+      },
+      { type: "h2", text: "The differences that matter for a small business" },
+      { type: "h3", text: "Team size" },
+      {
+        type: "p",
+        text: "If you're a one-person business, ChatGPT Business lets you start with a single seat. Claude Team needs at least two, so a solo owner using Claude would usually start on Pro and switch off model training in the privacy settings.",
+      },
+      { type: "h3", text: "Images" },
+      {
+        type: "p",
+        text: "ChatGPT can create images from a description on all its plans, with limits on the free plan. If you want quick graphics for social posts, that's a point in its favor. Claude's plans focus on writing, documents, slides and spreadsheets rather than image creation.",
+      },
+      { type: "h3", text: "The software you already use" },
+      {
+        type: "p",
+        text: "Both connect to a long and growing list of business software. Before you choose, check the connection you care about most, whether that's your email, your calendar, your file storage or QuickBooks, and check whether it can only read your information or can also make changes. Some connections are read-only, and some need a business plan.",
+      },
+      { type: "h3", text: "How it feels to use" },
+      {
+        type: "p",
+        text: "This is the honest tiebreaker. People tend to prefer one tool's writing style over the other's, and a tool your team likes is a tool your team will actually use. You won't know which one your team prefers until they try both on real work.",
+      },
+      { type: "h2", text: "A simple one-week test" },
+      {
+        type: "ol",
+        items: [
+          "Pick one task your team does every week, like replying to the same customer questions or writing up job notes.",
+          "Write down the instructions you'd give a new hire for that task: your tone, your usual answers, what never to promise.",
+          "Use the free plans of both for a week. Give each the same instructions and the same task, with names and private details removed.",
+          "Compare the results: which needed less fixing, which sounded more like you, and which your team reached for without being reminded.",
+          "Pick one. Put everyone on the business plan of that tool, save your instructions so the whole team uses them, and skip paying for both unless you have a clear reason.",
+        ],
+      },
+      { type: "h2", text: "Common mistakes" },
+      {
+        type: "ul",
+        items: [
+          "Everyone on their own personal account, with company information spread across accounts the business doesn't control.",
+          "Each person using a different tool in a different way, so nothing gets shared or improved.",
+          "No written instructions, so every chat starts from scratch and the results are uneven.",
+          "Trusting numbers, dates or prices in a draft without checking them. Both tools can sound confident and still be wrong.",
+        ],
+      },
+      {
+        type: "note",
+        text: "We set up both, so we don't need you to pick ours. If you'd like help choosing, setting up the business plan and training your team, the first consultation is free. Ward Consulting isn't affiliated with OpenAI or Anthropic.",
+      },
+    ],
+    sources: [
+      { label: "ChatGPT plans and pricing", url: "https://chatgpt.com/pricing" },
+      { label: "ChatGPT Business pricing", url: "https://openai.com/business/pricing/" },
+      { label: "Claude plans and pricing", url: "https://claude.com/pricing" },
+      { label: "Claude Help Center: what is the Team plan?", url: "https://support.claude.com/en/articles/9266767-what-is-the-team-plan" },
+      { label: "OpenAI Help: data and privacy in ChatGPT Business", url: "https://help.openai.com/en/articles/8798634-managing-data-sharing-and-privacy-in-chatgpt-business" },
+      { label: "Anthropic Privacy Center: is my data used for model training?", url: "https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" },
+    ],
+  },
+  {
+    slug: "connect-claude-to-quickbooks",
+    title: "How to connect Claude to QuickBooks Online, step by step",
+    metaTitle: "How to Connect Claude to QuickBooks Online (Step by Step) | Ward Consulting",
+    description:
+      "Step-by-step instructions for connecting Claude to QuickBooks Online with Intuit's official connector: what you need first, the exact clicks, safe permission settings, how to switch from the retiring connector, and what to try first.",
+    updated: "2026-12-23",
+    readMinutes: 7,
+    finderIndustry: "",
+    summary: [
+      "Intuit makes an official connector called Intuit QuickBooks that links Claude to QuickBooks Online. It's listed in Claude's directory.",
+      "Once connected, you can ask about your books in plain English and have Claude draft invoices, estimates and reminders. Intuit's connector shows a preview and asks you to confirm before anything is sent.",
+      "If you connected QuickBooks to Claude before, the older connector is retiring and stops working in January 2027. Connect the new one, then disconnect the old one.",
+      "Set it up with care: use a business plan, have Claude ask before it changes anything, and keep your bookkeeper in charge of the books.",
+    ],
+    body: [
+      { type: "h2", text: "Before you start" },
+      {
+        type: "ul",
+        items: [
+          "A QuickBooks Online subscription. Intuit's AI connections are built for U.S. customers; outside the U.S., check Intuit's site first. This connector is for QuickBooks Online. If you're on QuickBooks Desktop, it won't connect directly.",
+          "A QuickBooks login that can see the company you want to connect. Claude can only see and do what your QuickBooks user is allowed to.",
+          "A Claude account. Connectors work on every Claude plan, but for business books we recommend Claude Team, which doesn't train on your data by default. On a personal plan, switch off model training in Claude's privacy settings first.",
+          "On Claude Team, an owner has to add the connector for the organization before anyone can connect it (step 1).",
+          "A word with your bookkeeper or accountant. They should know before anything new can touch the books.",
+        ],
+      },
+      { type: "h2", text: "Step by step" },
+      {
+        type: "note",
+        text: `These steps match Claude on the web and the desktop app as of ${CHECKED}. Menu names change from time to time; if something looks different, Claude's help article on connectors (linked below) has the current path.`,
+      },
+      { type: "h3", text: "1. On Claude Team: add the connector for your organization" },
+      {
+        type: "p",
+        text: "An owner goes to Organization settings, then Connectors, clicks Browse connectors, finds Intuit QuickBooks and clicks Add to your team. This only makes it available. Each person still connects their own QuickBooks login. On a personal plan, skip this step.",
+      },
+      { type: "h3", text: "2. Open the connectors list" },
+      {
+        type: "p",
+        text: "In a Claude chat, click the + button in the lower left (or type /), hover over Connectors and choose Manage connectors. Then click the + next to Connectors to browse the directory.",
+      },
+      { type: "h3", text: "3. Find the right QuickBooks connector" },
+      {
+        type: "p",
+        text: "Search for QuickBooks and choose the one named Intuit QuickBooks, made by Intuit QuickBooks. Skip anything marked [Retiring], and be careful with QuickBooks connectors made by other companies. Accountants who manage clients' books should look at Intuit Accountant Suite instead, which is in beta.",
+      },
+      { type: "h3", text: "4. Connect and sign in to QuickBooks" },
+      {
+        type: "p",
+        text: "Click Connect, sign in with your Intuit account, choose the QuickBooks company you want Claude to use and approve access. You'll come back to Claude when it's done.",
+      },
+      { type: "h3", text: "5. Turn it on in a chat" },
+      {
+        type: "p",
+        text: "Start a new chat, click + again, hover over Connectors and make sure Intuit QuickBooks is switched on. Claude will now use it when your question is about your books.",
+      },
+      { type: "h3", text: "6. Ask a read-only question first" },
+      {
+        type: "p",
+        text: "Try: \"Show me our accounts receivable aging summary.\" Then open the same report in QuickBooks and check that the totals match. Start with questions like this before you let Claude draft or send anything.",
+      },
+      { type: "h3", text: "7. Decide what Claude can do without asking" },
+      {
+        type: "p",
+        text: "The connector can do far more than read reports. It can create and send invoices, record bills and payments, categorize bank transactions and add journal entries. On Claude Team, an owner can set each of these under Organization settings, then Connectors, on the connector's Tools tab, to Always allow, Always ask or Blocked. On any plan, you can have Claude ask before using a tool.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Reading reports and looking up customers: fine to allow.",
+          "Anything that creates, sends, changes or deletes: set to Always ask.",
+          "Anything you aren't ready to use yet, such as payroll changes, bank feed changes or journal entries: block it until your bookkeeper agrees.",
+        ],
+      },
+      { type: "h2", text: "Moving over from the old QuickBooks connector" },
+      {
+        type: "p",
+        text: "Intuit is retiring its earlier connector, now shown as [Retiring] Intuit QuickBooks. It was removed from Claude's directory on December 22, 2026 and stops working in January 2027. To switch, connect the new Intuit QuickBooks connector using the steps above, move over any saved instructions or scheduled tasks that used the old one, then disconnect the old one from your connectors list. Disconnecting doesn't delete anything in QuickBooks.",
+      },
+      { type: "h2", text: "What to try first" },
+      { type: "h3", text: "Questions" },
+      {
+        type: "ul",
+        items: [
+          "\"Who owes us money, and how overdue is each one?\"",
+          "\"How did this month compare to last month?\"",
+          "\"Which bills are due in the next two weeks?\"",
+          "\"Which customers brought in the most revenue this year?\"",
+        ],
+      },
+      { type: "h3", text: "Drafts for you to check" },
+      {
+        type: "ul",
+        items: [
+          "Paste a customer's email and ask for a matching estimate or invoice draft.",
+          "Ask for friendly reminders on invoices more than 30 days overdue, with the tone matched to how late each one is.",
+          "Ask for a short weekly summary of money in, money out and what's coming due.",
+        ],
+      },
+      { type: "h2", text: "What it doesn't replace" },
+      {
+        type: "ul",
+        items: [
+          "Your bookkeeper or accountant. Claude explains what's in your books; it doesn't give accounting or tax advice.",
+          "Checking the numbers. For the first few weeks, compare anything important against the report in QuickBooks.",
+          "Your judgment on anything going to a customer. Read every invoice and reminder before you confirm it.",
+        ],
+      },
+      { type: "h2", text: "If something goes wrong" },
+      {
+        type: "ul",
+        items: [
+          "Wrong company showing up: disconnect the connector, connect again and choose the right company when you sign in.",
+          "On Claude Team and you can't find the connector: an owner needs to add it first. You can ask for it with the Request button on the connector's page.",
+          "The sign-in window doesn't open: allow pop-ups for claude.ai in your browser and try again.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Use ChatGPT instead? Intuit also offers an official QuickBooks plugin in ChatGPT for U.S. QuickBooks Online customers, and the same cautions apply.",
+      },
+      {
+        type: "note",
+        text: "Want it set up safely for your team, with permissions your bookkeeper is comfortable with and instructions written around how you work? That's part of our AI for QuickBooks setup, and the first consultation is free. Ward Consulting isn't affiliated with Intuit or Anthropic.",
+      },
+    ],
+    sources: [
+      { label: "Claude directory: Intuit QuickBooks", url: "https://claude.com/marketplace/plugins/intuit-quickbooks-labs" },
+      { label: "Claude directory: [Retiring] Intuit QuickBooks", url: "https://claude.com/marketplace/plugins/quickbooks" },
+      { label: "Claude Help Center: use connectors to extend Claude's capabilities", url: "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities" },
+      { label: "Intuit: connect QuickBooks Online to ChatGPT", url: "https://quickbooks.intuit.com/learn-support/en-us/help-article/mobile-and-apps/connect-quickbooks-online-chatgpt/L0RDe9RPd_US_en_US" },
+      { label: "Anthropic Privacy Center: is my data used for model training?", url: "https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" },
+    ],
+  },
 ];
 
 export function guideBySlug(slug: string) {

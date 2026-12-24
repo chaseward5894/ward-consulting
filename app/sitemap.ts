@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/ai-consulting-murfreesboro-tn`, lastModified: "2026-12-22", changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/ai-consulting-nashville-tn`, lastModified: "2026-12-22", changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/chatgpt-claude-training`, lastModified: "2026-12-22", changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE_URL}/guides`, lastModified: "2026-12-21", changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE_URL}/guides`, lastModified: "2026-12-23", changeFrequency: "monthly", priority: 0.6 },
     ...guides.map((g) => ({ url: `${SITE_URL}/guides/${g.slug}`, lastModified: g.updated, changeFrequency: "monthly" as const, priority: 0.6 })),
     { url: `${SITE_URL}/privacy`, lastModified: "2026-12-07", changeFrequency: "yearly", priority: 0.3 },
   ];
