@@ -73,6 +73,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       "@type": "Article",
       headline: g.title,
       description: g.description,
+      datePublished: g.updated,
       dateModified: g.updated,
       image: `${SITE_URL}/opengraph-image.png`,
       author: { "@type": "Organization", "@id": ORG_ID, name: "Ward Consulting", url: SITE_URL },

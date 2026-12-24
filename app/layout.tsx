@@ -51,6 +51,8 @@ const organization = {
   logo: { "@type": "ImageObject", url: `${SITE_URL}/icon.png`, width: 192, height: 192 },
   description: SOCIAL_DESCRIPTION,
   telephone: "+1-615-663-9319",
+  // City-level only: a service-area business, no street address published.
+  address: { "@type": "PostalAddress", addressLocality: "Murfreesboro", addressRegion: "TN", postalCode: "37130", addressCountry: "US" },
   email: "hello@wardconsultingco.com",
   sameAs: ["https://www.facebook.com/wardconsultingtn"],
   image: `${SITE_URL}/chase.jpg`,
