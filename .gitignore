@@ -31,3 +31,6 @@ next-env.d.ts
 
 # Local Claude Code settings
 .claude/settings.local.json
+
+# Private working notes (drafts naming real people) - never commit
+marketing/private/
