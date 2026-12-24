@@ -16,6 +16,33 @@
     "rutherford": {
       "name": "Small Business of Murfreesboro and Rutherford County",
       "url": "https://www.facebook.com/groups/197727572612635/"
+    },
+    "sbnash": {
+      "name": "Small Business Nashville",
+      "url": "https://www.facebook.com/groups/691252671461597/",
+      "joined": "2026-12-24"
+    },
+    "nashsb": {
+      "name": "Nashville small business",
+      "url": "https://www.facebook.com/groups/729499593811168/",
+      "joined": "2026-12-24"
+    },
+    "iheart": {
+      "name": "I ❤️ Middle Tennessee Business",
+      "url": "https://www.facebook.com/groups/2798004620387057/",
+      "joined": "2026-12-24"
+    },
+    "franklin": {
+      "name": "Franklin TN And Brentwood TN Small Businesses",
+      "url": "https://www.facebook.com/groups/325677193154375/",
+      "joined": "not yet (join planned about 2026-12-28)"
+    },
+    "nsbo": {
+      "name": "Nashville Small Business Owners",
+      "url": "https://www.facebook.com/groups/375634632792115/",
+      "joined": "not yet (join planned about 2026-12-28)",
+      "commentsOnly": true,
+      "note": "Discussion/mentoring group, rule \"Live in Nashville, and be an entrepreneur\". Never post here; comments only, owner-approved, no links."
     }
   },
   "skipDays": [
@@ -53,6 +80,12 @@
       "status": "pending"
     },
     {
+      "date": "2026-12-28",
+      "group": "sbnash",
+      "post": "Post 1: Intro",
+      "status": "pending"
+    },
+    {
       "date": "2026-12-29",
       "group": "middletn",
       "post": "Post 2 (Tip 1)",
@@ -66,6 +99,12 @@
       "note": "Paused 2026-12-24 (owner approved): HIP auto-declines posts from accounts under 3 months old. Resume about 2027-03-16."
     },
     {
+      "date": "2026-12-30",
+      "group": "nashsb",
+      "post": "Post 1: Intro",
+      "status": "pending"
+    },
+    {
       "date": "2027-01-02",
       "group": "connecting",
       "post": "Post 2 (Tip 1)",
@@ -74,6 +113,12 @@
     {
       "date": "2027-01-03",
       "group": "rutherford",
+      "post": "Post 2 (Tip 1)",
+      "status": "pending"
+    },
+    {
+      "date": "2027-01-04",
+      "group": "sbnash",
       "post": "Post 2 (Tip 1)",
       "status": "pending"
     },
@@ -91,6 +136,12 @@
       "note": "Paused 2026-12-24 (owner approved): HIP auto-declines posts from accounts under 3 months old. Resume about 2027-03-16."
     },
     {
+      "date": "2027-01-06",
+      "group": "iheart",
+      "post": "Post 1: Intro",
+      "status": "pending"
+    },
+    {
       "date": "2027-01-07",
       "group": "connecting",
       "post": "Post 3 (Tip 2)",
@@ -100,6 +151,25 @@
       "date": "2027-01-08",
       "group": "rutherford",
       "post": "Post 3 (Tip 2)",
+      "status": "pending"
+    },
+    {
+      "date": "2027-01-09",
+      "group": "nashsb",
+      "post": "Post 2 (Tip 1)",
+      "status": "pending"
+    },
+    {
+      "date": "2027-01-10",
+      "group": "franklin",
+      "post": "Post 1: Intro",
+      "status": "paused",
+      "note": "Waiting for the group join (planned about 2026-12-28); set to pending once joined."
+    },
+    {
+      "date": "2027-01-11",
+      "group": "iheart",
+      "post": "Post 2 (Tip 1)",
       "status": "pending"
     },
     {
@@ -116,6 +186,12 @@
       "note": "Paused 2026-12-24 (owner approved): HIP auto-declines posts from accounts under 3 months old. Resume about 2027-03-16."
     },
     {
+      "date": "2027-01-13",
+      "group": "sbnash",
+      "post": "Post 3 (Tip 2)",
+      "status": "pending"
+    },
+    {
       "date": "2027-01-14",
       "group": "connecting",
       "post": "Post 4 (Tip 3)",
@@ -125,6 +201,25 @@
       "date": "2027-01-15",
       "group": "rutherford",
       "post": "Post 4 (Tip 3)",
+      "status": "pending"
+    },
+    {
+      "date": "2027-01-16",
+      "group": "franklin",
+      "post": "Post 2 (Tip 1)",
+      "status": "paused",
+      "note": "Waiting for the group join (planned about 2026-12-28); set to pending once joined."
+    },
+    {
+      "date": "2027-01-17",
+      "group": "nashsb",
+      "post": "Post 3 (Tip 2)",
+      "status": "pending"
+    },
+    {
+      "date": "2027-01-18",
+      "group": "iheart",
+      "post": "Post 3 (Tip 2)",
       "status": "pending"
     },
     {
@@ -141,6 +236,12 @@
       "note": "Paused 2026-12-24 (owner approved): HIP auto-declines posts from accounts under 3 months old. Resume about 2027-03-16."
     },
     {
+      "date": "2027-01-20",
+      "group": "sbnash",
+      "post": "Post 4 (Tip 3)",
+      "status": "pending"
+    },
+    {
       "date": "2027-01-21",
       "group": "connecting",
       "post": "Post 5 (Tip 4)",
@@ -150,6 +251,19 @@
       "date": "2027-01-22",
       "group": "rutherford",
       "post": "Post 5 (Tip 4)",
+      "status": "pending"
+    },
+    {
+      "date": "2027-01-23",
+      "group": "franklin",
+      "post": "Post 3 (Tip 2)",
+      "status": "paused",
+      "note": "Waiting for the group join (planned about 2026-12-28); set to pending once joined."
+    },
+    {
+      "date": "2027-01-24",
+      "group": "nashsb",
+      "post": "Post 4 (Tip 3)",
       "status": "pending"
     },
     {
@@ -166,6 +280,12 @@
       "note": "Paused 2026-12-24 (owner approved): HIP auto-declines posts from accounts under 3 months old. Resume about 2027-03-16."
     },
     {
+      "date": "2027-01-26",
+      "group": "iheart",
+      "post": "Post 4 (Tip 3)",
+      "status": "pending"
+    },
+    {
       "date": "2027-01-27",
       "group": "connecting",
       "post": "Post 6 (Tip 5)",
@@ -175,6 +295,25 @@
       "date": "2027-01-28",
       "group": "rutherford",
       "post": "Post 6 (Tip 5)",
+      "status": "pending"
+    },
+    {
+      "date": "2027-01-29",
+      "group": "sbnash",
+      "post": "Post 5 (Tip 4)",
+      "status": "pending"
+    },
+    {
+      "date": "2027-01-30",
+      "group": "franklin",
+      "post": "Post 4 (Tip 3)",
+      "status": "paused",
+      "note": "Waiting for the group join (planned about 2026-12-28); set to pending once joined."
+    },
+    {
+      "date": "2027-01-31",
+      "group": "nashsb",
+      "post": "Post 5 (Tip 4)",
       "status": "pending"
     },
     {
@@ -191,6 +330,12 @@
       "note": "Paused 2026-12-24 (owner approved): HIP new-account rule. Resume about 2027-03-16."
     },
     {
+      "date": "2027-02-02",
+      "group": "iheart",
+      "post": "Post 5 (Tip 4)",
+      "status": "pending"
+    },
+    {
       "date": "2027-02-03",
       "group": "connecting",
       "post": "Post 7 (Tip 6)",
@@ -201,6 +346,38 @@
       "group": "rutherford",
       "post": "Post 7 (Tip 6)",
       "status": "pending"
+    },
+    {
+      "date": "2027-02-05",
+      "group": "sbnash",
+      "post": "Post 7 (Tip 6)",
+      "status": "pending"
+    },
+    {
+      "date": "2027-02-06",
+      "group": "franklin",
+      "post": "Post 5 (Tip 4)",
+      "status": "paused",
+      "note": "Waiting for the group join (planned about 2026-12-28); set to pending once joined."
+    },
+    {
+      "date": "2027-02-07",
+      "group": "nashsb",
+      "post": "Post 7 (Tip 6)",
+      "status": "pending"
+    },
+    {
+      "date": "2027-02-09",
+      "group": "iheart",
+      "post": "Post 7 (Tip 6)",
+      "status": "pending"
+    },
+    {
+      "date": "2027-02-13",
+      "group": "franklin",
+      "post": "Post 7 (Tip 6)",
+      "status": "paused",
+      "note": "Waiting for the group join (planned about 2026-12-28); set to pending once joined."
     }
   ]
 }

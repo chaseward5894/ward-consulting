@@ -2,7 +2,7 @@
 
 Posted as the **Ward Consulting Page**, never a personal profile. Nothing here is posted until it is approved.
 
-## The four groups and their rules
+## The groups and their rules
 
 | Group | Promotion rule | Use it for |
 |---|---|---|
@@ -10,6 +10,13 @@ Posted as the **Ward Consulting Page**, never a personal profile. Nothing here i
 | HIP Murfreesboro & Smyrna Small Business | At most 3 business posts a week | Intro, then at most 1–2 tips a week |
 | Murfreesboro, TN Connecting With Small Business | No promo ban; be kind and respect privacy | Intro, tips |
 | Small Business of Murfreesboro and Rutherford County | No posted rules | Intro, tips |
+| Small Business Nashville (`sbnash`, joined 2026-12-24) | Promotion welcome ("share your promotional information") | Intro, tips |
+| Nashville small business (`nashsb`, joined 2026-12-24) | Exists "to help the small business person promote your work" | Intro, tips |
+| I ❤️ Middle Tennessee Business (`iheart`, joined 2026-12-24) | Be kind; no hate speech. Admins spotlight one local business a week | Intro, tips |
+| Franklin TN And Brentwood TN Small Businesses (`franklin`, join about 2026-12-28) | No posted rules | Intro, tips |
+| Nashville Small Business Owners (`nsbo`, join about 2026-12-28) | "Live in Nashville, and be an entrepreneur" | Comments only, owner-approved, no links. Never post |
+
+New groups get Intro, Tips 1–4 and Tip 6, one group post a day across all groups. They don't get Tip 5: its "January" connector wording is out of date after January.
 
 ## Posting plan
 
@@ -31,7 +38,7 @@ Posted as the **Ward Consulting Page**, never a personal profile. Nothing here i
 
 **HIP paused (2026-12-24):** HIP auto-declines posts from accounts under 3 months old, so its tips are marked "paused" in the schedule until about 2027-03-16.
 
-Link tags use `utm_campaign=fb_groups` with `utm_content` set to the group. `{group}` is one of `middletn`, `hip`, `connecting` or `rutherford`.
+Link tags use `utm_campaign=fb_groups` with `utm_content` set to the group. `{group}` is the group key: `middletn`, `hip`, `connecting`, `rutherford`, `sbnash`, `nashsb`, `iheart` or `franklin`.
 
 ---
 
