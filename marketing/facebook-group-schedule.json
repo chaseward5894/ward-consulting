@@ -367,10 +367,31 @@
       "status": "pending"
     },
     {
+      "date": "2027-02-08",
+      "group": "middletn",
+      "post": "Post 9 (Tip 7)",
+      "status": "pending",
+      "note": "Approved 2026-12-24."
+    },
+    {
       "date": "2027-02-09",
       "group": "iheart",
       "post": "Post 7 (Tip 6)",
       "status": "pending"
+    },
+    {
+      "date": "2027-02-10",
+      "group": "connecting",
+      "post": "Post 9 (Tip 7)",
+      "status": "pending",
+      "note": "Approved 2026-12-24."
+    },
+    {
+      "date": "2027-02-11",
+      "group": "rutherford",
+      "post": "Post 9 (Tip 7)",
+      "status": "pending",
+      "note": "Approved 2026-12-24."
     },
     {
       "date": "2027-02-12",
@@ -398,6 +419,13 @@
       "status": "pending"
     },
     {
+      "date": "2027-02-19",
+      "group": "sbnash",
+      "post": "Post 9 (Tip 7)",
+      "status": "pending",
+      "note": "Approved 2026-12-24."
+    },
+    {
       "date": "2027-02-20",
       "group": "franklin",
       "post": "Post 8 (Tip 5, spring)",
@@ -405,11 +433,39 @@
       "note": "Waiting for the group join (planned about 2026-12-28); set to pending once joined."
     },
     {
+      "date": "2027-02-21",
+      "group": "nashsb",
+      "post": "Post 9 (Tip 7)",
+      "status": "pending",
+      "note": "Approved 2026-12-24."
+    },
+    {
+      "date": "2027-02-23",
+      "group": "iheart",
+      "post": "Post 9 (Tip 7)",
+      "status": "pending",
+      "note": "Approved 2026-12-24."
+    },
+    {
+      "date": "2027-02-27",
+      "group": "franklin",
+      "post": "Post 9 (Tip 7)",
+      "status": "paused",
+      "note": "Approved 2026-12-24. Paused until the Page is accepted into Franklin."
+    },
+    {
       "date": "2027-04-28",
       "group": "hip",
       "post": "Post 8 (Tip 5, spring)",
       "status": "paused",
       "note": "Paused 2026-12-24 (owner approved): HIP new-account rule. Resume after Post 7 (about 2027-04-28)."
+    },
+    {
+      "date": "2027-05-05",
+      "group": "hip",
+      "post": "Post 9 (Tip 7)",
+      "status": "paused",
+      "note": "Paused 2026-12-24 (owner approved): HIP new-account rule. Resume after Post 8 (about 2027-05-05)."
     }
   ]
 }

@@ -164,6 +164,23 @@ Approved by Chase 2026-12-24. Same as Tip 5, with the connector line updated for
 >
 > What's the QuickBooks task you'd hand off first?
 
+## Post 9 (Tip 7): Quotes with AI
+
+Approved by Chase 2026-12-24. Scheduled Feb 8-27, 2027 (Franklin paused until joined; HIP paused, add after its other posts when it resumes).
+
+> AI tip: let ChatGPT write the quote, not the price ✍️
+>
+> If writing quotes eats up your evenings, this one's for you. Jot down a few notes from the job (or record a voice memo), and ChatGPT or Claude can turn them into a clean, professional quote: the scope, what's included and what isn't, the timeline and your terms.
+>
+> Two rules that keep it safe:
+> 1. You supply the prices. Tell it to write [PRICE NEEDED] instead of guessing.
+> 2. Read every quote before it goes out, and check the math.
+>
+> We wrote a step-by-step guide with example instructions you can copy:
+> https://wardconsultingco.com/guides/chatgpt-quotes-and-estimates?utm_source=facebook&utm_medium=social&utm_campaign=fb_groups&utm_content={group}
+>
+> How long does a typical quote take you right now?
+
 ## Reply templates (for comments and "anyone recommend…?" posts)
 
 Use these only when someone asks for help with AI, automation, ChatGPT or similar. Don't reply to unrelated requests. In Middle TN Small Businesses, never write "messaging you" or "sending a DM". Answer in the comments and let them reach out.

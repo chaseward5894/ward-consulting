@@ -93,6 +93,20 @@ Button: Learn more → `https://wardconsultingco.com/guides/chatgpt-vs-claude-sm
 
 Button: Learn more → `https://wardconsultingco.com/guides/connect-claude-to-quickbooks?utm_source=google&utm_medium=organic&utm_campaign=gbp_posts&utm_content=claude_quickbooks`
 
+### Week 7 (Tue Feb 2, 9:00 AM): ChatGPT quotes guide. Approved 2026-12-24.
+
+> Writing quotes by hand? AI can turn a few job notes or a voice memo into a clear, professional quote with your scope, terms and timeline, while you stay in charge of the prices. Our free guide shows how to set it up once in ChatGPT or Claude, with example instructions you can copy and a checklist to run before any quote goes out.
+
+Button: Learn more → `https://wardconsultingco.com/guides/chatgpt-quotes-and-estimates?utm_source=google&utm_medium=organic&utm_campaign=gbp_posts&utm_content=chatgpt_quotes`
+
+### Week 8 (Tue Feb 9, 9:00 AM): HVAC and plumbing guide. Approved 2026-12-24.
+
+> Run an HVAC or plumbing business? Our new guide covers where AI actually helps in a trade business: turning job notes into customer-friendly summaries, quotes, tune-up reminders and review replies. It also shows how to check the AI features already built into software like Housecall Pro, Jobber and ServiceTitan before paying for anything new, and what to keep in human hands.
+>
+> We're based in Murfreesboro and work with home-service businesses across Middle Tennessee.
+
+Button: Learn more → `https://wardconsultingco.com/guides/ai-for-hvac-and-plumbing?utm_source=google&utm_medium=organic&utm_campaign=gbp_posts&utm_content=hvac_plumbing`
+
 ## Checks before anything goes out
 
 - Leads with AI; no owner name; no OpenAI/Anthropic partnership claims; integrations say "where supported".
