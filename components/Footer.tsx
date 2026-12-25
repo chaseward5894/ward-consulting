@@ -92,12 +92,12 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-slate-800 pt-6 text-xs text-slate-400 flex flex-col sm:flex-row justify-between gap-2">
+        <div className="border-t border-slate-800 pt-6 text-xs text-slate-400 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <span>© {currentYear} Ward Consulting. All rights reserved.</span>
-          <span>
-            <Link href="/ai-consulting-murfreesboro-tn" className="hover:text-white transition-colors">AI consulting in Murfreesboro &amp; Rutherford County</Link>
-            {" · "}
-            <Link href="/ai-consulting-nashville-tn" className="hover:text-white transition-colors">Nashville &amp; Middle Tennessee</Link>
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <Link href="/ai-consulting-murfreesboro-tn" className="inline-block py-1.5 hover:text-white transition-colors">AI consulting in Murfreesboro &amp; Rutherford County</Link>
+            <span aria-hidden="true">·</span>
+            <Link href="/ai-consulting-nashville-tn" className="inline-block py-1.5 hover:text-white transition-colors">Nashville &amp; Middle Tennessee</Link>
           </span>
         </div>
       </div>
