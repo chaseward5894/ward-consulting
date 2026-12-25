@@ -86,6 +86,8 @@ export const industryPages: Industry[] = [
     ],
     start: implementation,
     guides: [
+      { label: "AI for HVAC and plumbing businesses: where to start", href: "/guides/ai-for-hvac-and-plumbing" },
+      { label: "How to use ChatGPT to write quotes and estimates", href: "/guides/chatgpt-quotes-and-estimates" },
       { label: "What can an AI phone receptionist actually do?", href: "/guides/ai-phone-receptionist" },
       { label: "How to find your first workflow worth automating", href: "/guides/first-workflow-to-automate" },
     ],

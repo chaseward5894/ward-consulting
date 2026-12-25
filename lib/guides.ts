@@ -812,6 +812,229 @@ export const guides: Guide[] = [
       { label: "Claude Help Center: use connectors to extend Claude's capabilities", url: "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities" },
     ],
   },
+  {
+    slug: "chatgpt-quotes-and-estimates",
+    title: "How to use ChatGPT to write quotes and estimates",
+    metaTitle: "How to Use ChatGPT to Write Quotes and Estimates | Ward Consulting",
+    description:
+      "A step-by-step way for small businesses to turn job notes into clear, professional quotes with ChatGPT or Claude: what to set up once, a prompt you can copy, and the checks to make before anything goes to a customer.",
+    updated: "2026-12-24",
+    readMinutes: 7,
+    finderIndustry: "",
+    summary: [
+      "AI is good at turning rough job notes into a clear, professional quote: the scope, what's included and what isn't, the timeline and your terms. It is not where your prices come from. You supply the numbers.",
+      "Set it up once with a few of your best past quotes, your price list and your standard terms. After that, each quote starts from a couple of minutes of notes instead of a blank page.",
+      "Read every quote before it goes out. Check the numbers against your price list, check the math, and remove anything the AI added that you didn't say, like a warranty or a promise about timing.",
+      "Use a business plan or turn off model training on a personal account, and leave out anything sensitive, such as card numbers. A customer's name and the job address are usually all a quote needs.",
+    ],
+    body: [
+      { type: "h2", text: "What AI does well, and what it doesn't" },
+      {
+        type: "ul",
+        items: [
+          "Does well: turning shorthand notes or a voice memo into clear sentences, organizing the quote into sections, keeping your wording and terms consistent, and listing the questions you still need to ask the customer.",
+          "Does well: drafting the cover message, and a polite follow-up a few days later.",
+          "Doesn't do: decide your prices, measure the job, or know what you agreed with the customer on site. If it isn't in your notes, it shouldn't be in the quote.",
+          "Can get wrong: arithmetic, and details it fills in on its own. It sometimes adds things that sound reasonable but that you never said. That's why every quote gets a read-through.",
+        ],
+      },
+      { type: "h2", text: "Before you start: gather three things" },
+      {
+        type: "ol",
+        items: [
+          "Two or three of your best past quotes, with customer names and addresses removed. These teach the AI your format and tone.",
+          "Your price list or rates: labor rates, common line items, materials markup, trip or minimum charges. Whatever you normally use.",
+          "Your standard terms: how long a quote is valid, payment terms, deposits, what's excluded, and any warranty you actually offer. Use the terms you already have. If you're writing new ones, have them reviewed by your attorney.",
+        ],
+      },
+      { type: "h2", text: "Set it up once: a quotes project" },
+      {
+        type: "p",
+        text: `Both ChatGPT and Claude let you create a project: a workspace that keeps your files and instructions, so you don't have to paste them in every time. ChatGPT says Projects are available on all its plans, including free ones. Claude offers Projects on every plan, with free accounts limited to five (both checked ${CHECKED}). For business work, use a business plan, or at least switch off model training on a personal account. Our guide on whether it's safe to put business information in ChatGPT or Claude covers the settings.`,
+      },
+      {
+        type: "ol",
+        items: [
+          "Create a project called \"Quotes\".",
+          "Upload your past quotes, your price list and your standard terms as files.",
+          "Paste instructions like the example below into the project's instructions, and edit them to fit your business.",
+          "Test it on a job you've already quoted, and compare the draft with what you actually sent.",
+        ],
+      },
+      { type: "h3", text: "Example project instructions" },
+      {
+        type: "note",
+        text: "You write quotes for [business name], a [trade] business in [city]. Use the format and tone of the example quotes in this project. Use only the prices in the price list file; if an item isn't on the list, write [PRICE NEEDED] instead of guessing. Include: a short summary of the job, the scope in plain language, what's included, what's not included, the timeline if I gave one, the price broken into line items with a total, and our standard terms from the terms file. Don't add warranties, guarantees, dates or promises that aren't in my notes or the terms file. After the quote, list any assumptions you made and any questions I should ask the customer.",
+      },
+      { type: "h2", text: "Writing a quote, step by step" },
+      {
+        type: "ol",
+        items: [
+          "After the visit, write or dictate your notes: what the customer wants, measurements, materials, anything unusual, and anything you promised. Most phones can turn a voice memo into text.",
+          "Open your Quotes project and paste the notes, with a line like: \"Write a quote for this job for [customer name].\"",
+          "Read the assumptions and questions it lists at the end. Answer them, or fix your notes and ask it to update the quote.",
+          "Check the quote against the list in the next section.",
+          "Copy it into your quoting or invoicing software, or your usual template, and send it the way you normally do.",
+        ],
+      },
+      { type: "h3", text: "What the notes and the draft look like" },
+      {
+        type: "table",
+        caption: "An illustrative example with made-up details. Prices come from your own price list.",
+        head: ["Your notes", "What the draft turns it into"],
+        rows: [
+          ["\"Repaint 2 bedrooms + hall, walls only, customer picks color, move furniture to center, 2 days\"", "A job summary, a scope section listing the three rooms and \"walls only\", and an exclusions line for ceilings, trim and doors"],
+          ["\"Patch 4-5 nail holes, one water stain in bedroom 2\"", "A prep line item, plus a question: \"Has the cause of the water stain been fixed? Painting over an active leak isn't covered.\""],
+          ["\"Deposit like usual\"", "Your deposit and payment wording, copied from your terms file"],
+        ],
+      },
+      { type: "h2", text: "Check these before you send" },
+      {
+        type: "ul",
+        items: [
+          "Every price matches your price list, and nothing says [PRICE NEEDED].",
+          "The math: line items add up to the total, and any tax is handled the way you normally handle it.",
+          "The scope matches what you'll actually do, and the exclusions are right.",
+          "The customer's name, address and job details are correct.",
+          "Nothing was added that you didn't say: no warranty, guarantee, start date or extra work that isn't in your notes or terms.",
+          "It sounds like you. If it's too stiff or too long, tell it to make it shorter and plainer.",
+        ],
+      },
+      { type: "h2", text: "Follow-ups" },
+      {
+        type: "p",
+        text: "A quote that goes quiet isn't always a no. Sometimes the customer just got busy. Ask the same project to draft a short, friendly follow-up message for three days later and another for a week later. You still decide when to send them. If follow-ups take a lot of your week, they're often a good first task to automate. Our guide to finding your first workflow worth automating explains how to pick one.",
+      },
+      { type: "h2", text: "Mistakes to avoid" },
+      {
+        type: "ul",
+        items: [
+          "Letting the AI choose prices. If it doesn't have a number from you, it shouldn't make one up. The [PRICE NEEDED] instruction catches this.",
+          "Sending without reading. One read-through catches the wrong total, the wrong address and the promise you didn't make.",
+          "Using a personal account with model training switched on for customer work.",
+          "Pasting in things a quote doesn't need, such as card numbers or a customer's other personal details.",
+          "Starting from scratch every time. The project's files and instructions are what make the drafts consistent.",
+        ],
+      },
+      { type: "h2", text: "If your software can help" },
+      {
+        type: "p",
+        text: "Some quoting, field-service and accounting tools now include AI writing features, where your plan includes them. It's worth checking what you already pay for before adding anything. If you use QuickBooks Online, Claude can also connect to it through Intuit's official connector and draft estimates for you to review. Our step-by-step guide to connecting Claude to QuickBooks covers the setup.",
+      },
+      {
+        type: "note",
+        text: "If you'd like help setting up a quotes project with your own templates, prices and terms, and training your team to use it, that's part of our ChatGPT and Claude setup, and the first consultation is free. Ward Consulting isn't affiliated with OpenAI, Anthropic or Intuit.",
+      },
+    ],
+    sources: [
+      { label: "OpenAI Help: Projects in ChatGPT", url: "https://help.openai.com/en/articles/10169521-projects-in-chatgpt" },
+      { label: "Claude Help Center: what are projects?", url: "https://support.claude.com/en/articles/9517075-what-are-projects" },
+    ],
+  },
+  {
+    slug: "ai-for-hvac-and-plumbing",
+    title: "AI for HVAC and plumbing businesses: where to start",
+    metaTitle: "AI for HVAC and Plumbing Businesses: Where to Start | Ward Consulting",
+    description:
+      "A practical starting point for HVAC and plumbing business owners: the office tasks where AI helps most, what to keep in human hands, the AI features your job software may already have, and a simple two-week plan.",
+    updated: "2026-12-24",
+    readMinutes: 7,
+    finderIndustry: "home-service",
+    summary: [
+      "Start in the office, not the truck. The quickest wins are the writing and admin around each job: quotes, job summaries, customer messages, maintenance reminders and review replies.",
+      "Check the software you already pay for first. Job software such as Housecall Pro, Jobber and ServiceTitan now includes AI features, depending on your plan.",
+      "Keep people in charge of diagnosis, safety, pricing and anything you promise a customer. AI drafts; you decide.",
+      "Pick one task, try it for two weeks, and write down the time it takes before and after. Keep it if it helps, and drop it if it doesn't.",
+    ],
+    body: [
+      { type: "h2", text: "Five places AI helps most in a trade business" },
+      {
+        type: "ol",
+        items: [
+          "Job notes into clear summaries. A tech's shorthand (\"replaced cap, cleaned coil, 410A ok\") becomes a customer-friendly summary for the invoice or a follow-up email.",
+          "Quotes and estimates. Your notes become a clear, consistent quote using your prices and terms. Our guide on using ChatGPT to write quotes and estimates walks through it.",
+          "Customer messages. Appointment confirmations, \"we're on the way\" texts, seasonal tune-up reminders and maintenance plan renewals, drafted in your voice.",
+          "Reviews. Short, personal replies to Google reviews, and a friendly review request after a job goes well.",
+          "Calls, where it fits. AI phone receptionists can answer, take details and book or pass along requests. They suit some businesses better than others. Our guide on what an AI phone receptionist can actually do covers the trade-offs.",
+        ],
+      },
+      { type: "h2", text: "What to keep in human hands" },
+      {
+        type: "ul",
+        items: [
+          "Diagnosis and repair decisions. AI can't see the equipment, and a confident-sounding wrong answer is worse than none.",
+          "Anything about safety. Gas smells, carbon monoxide alarms, flooding and electrical hazards should get your usual emergency instructions, written by you, not improvised by an AI.",
+          "Pricing. AI can format your prices; it shouldn't set them.",
+          "Code, permit and licensing questions. Check with your local code official or licensing board, not a chatbot.",
+          "Promises to customers. Warranties, arrival times and guarantees should only come from you.",
+        ],
+      },
+      { type: "h2", text: "Check the software you already pay for" },
+      {
+        type: "p",
+        text: "If you run your jobs in field-service software, look at its AI features before adding a separate tool. What's included depends on your plan, and some features are paid add-ons. A few examples from the vendors' own pages:",
+      },
+      {
+        type: "table",
+        caption: `From each vendor's website, checked ${CHECKED}. Features and plans change, so confirm what your plan includes. We haven't tested every feature, and Ward Consulting isn't affiliated with these companies.`,
+        head: ["Software", "AI features the vendor describes"],
+        rows: [
+          ["Housecall Pro", "An \"AI Team\" built into the account (Analyst, Coach, Marketing and Help AI are included), plus CSR AI, an optional add-on that answers calls around the clock"],
+          ["Jobber", "Receptionist, which answers calls and texts, books visits, takes requests and passes things to you when needed"],
+          ["ServiceTitan", "Titan Intelligence, a set of AI features across the platform, including an AI assistant called Atlas"],
+        ],
+      },
+      {
+        type: "p",
+        text: "If your software doesn't cover a task, a business plan for ChatGPT or Claude usually can, using copy and paste to start. Our ChatGPT vs Claude guide compares the two for small businesses.",
+      },
+      { type: "h2", text: "A two-week starter plan" },
+      {
+        type: "ol",
+        items: [
+          "Day 1: pick one task from the list above that eats time every week. Write down roughly how long it takes now.",
+          "Day 1: set it up. Turn on the feature in your job software, or create a project in ChatGPT or Claude with a few real examples (names removed) and simple instructions.",
+          "Days 2 to 10: use it on every job where the task comes up. A person reads everything before a customer sees it.",
+          "Day 14: compare the time it takes now with your starting number, and note what you had to fix. Keep it, adjust the instructions, or drop it.",
+        ],
+      },
+      { type: "h3", text: "Example: a seasonal tune-up reminder" },
+      {
+        type: "note",
+        text: "Prompt to try: \"Write a short, friendly text message reminding our maintenance customers that it's time to schedule their spring AC tune-up. Mention that booking early gets them a better choice of times. Keep it under 300 characters, sign it [business name], and include a placeholder for our booking link. Don't mention any price or discount.\" Then check it, add your real link, and send it the way you normally text customers, following your usual opt-in and opt-out rules.",
+      },
+      { type: "h2", text: "More prompts to try" },
+      {
+        type: "ul",
+        items: [
+          "\"Turn these technician notes into a short summary a homeowner will understand. Explain what we found and what we did, with no jargon. Don't add recommendations that aren't in the notes.\"",
+          "\"Write a warm two-sentence reply to this Google review. Thank them by first name and mention the job they described. No discounts or promises.\"",
+          "\"Draft a follow-up email for a customer who got a quote for a water heater replacement a week ago and hasn't replied. Friendly, short, no pressure.\"",
+          "\"Here are our five most common customer questions and our answers. Turn them into short, consistent replies the office can copy and paste.\"",
+        ],
+      },
+      { type: "h2", text: "Common mistakes" },
+      {
+        type: "ul",
+        items: [
+          "Trying to automate everything at once. One task that works beats five half-finished ones.",
+          "Letting AI messages go straight to customers before you trust them.",
+          "Buying a new tool before checking what your job software already includes.",
+          "Using personal accounts for customer information. Use a business plan, or switch off model training. Our guide on whether it's safe to put business information in ChatGPT or Claude shows how.",
+        ],
+      },
+      {
+        type: "note",
+        text: "If you'd like help picking the right first task, switching on what your job software already does, or setting up ChatGPT or Claude for your office, the first consultation is free. We don't do the trade work, and we can't promise a particular result. Ward Consulting isn't affiliated with Housecall Pro, Jobber, ServiceTitan, OpenAI or Anthropic.",
+      },
+    ],
+    sources: [
+      { label: "Housecall Pro Help: AI Team overview", url: "https://help.housecallpro.com/en/articles/9311875-ai-team-overview" },
+      { label: "Jobber: AI Receptionist", url: "https://www.getjobber.com/features/ai-receptionist/" },
+      { label: "ServiceTitan: introducing Titan Intelligence", url: "https://www.servicetitan.com/blog/titan-intelligence" },
+      { label: "ServiceTitan: Pantheon 2025 keynote (Atlas)", url: "https://www.servicetitan.com/press/servicetitan-introducing-the-next-evolution-of-ai-at-pantheon-2025-keynote" },
+    ],
+  },
 ];
 
 export function guideBySlug(slug: string) {

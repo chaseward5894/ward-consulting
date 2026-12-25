@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/ai-tools`, lastModified: updated, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/our-work`, lastModified: updated, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/ai-opportunity-finder`, lastModified: "2026-12-21", changeFrequency: "monthly", priority: 0.9 },
-    { url: `${SITE_URL}/ai-for-home-service-businesses`, lastModified: "2026-12-21", changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/ai-for-home-service-businesses`, lastModified: "2026-12-24", changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/ai-for-professional-offices`, lastModified: "2026-12-21", changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/ai-for-quickbooks`, lastModified: "2026-12-23", changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/ai-consulting-murfreesboro-tn`, lastModified: "2026-12-22", changeFrequency: "monthly", priority: 0.8 },
