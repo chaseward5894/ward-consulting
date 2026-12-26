@@ -71,7 +71,9 @@
       "date": "2026-12-26",
       "group": "connecting",
       "post": "Post 1: Intro",
-      "status": "pending"
+      "status": "declined",
+      "postedAt": "2026-12-26",
+      "note": "Submitted 2026-12-26 with the approved participation answers; declined within about a minute, so likely automatic. Facebook shows no reason. Not live in the group. The post can be edited until 2027-01-09."
     },
     {
       "date": "2026-12-27",
