@@ -14,6 +14,13 @@ Posted as the **Ward Consulting Page**, never a personal profile. Nothing here i
 | Nashville small business (`nashsb`, joined 2026-12-24) | Exists "to help the small business person promote your work" | Intro, tips |
 | I ❤️ Middle Tennessee Business (`iheart`, joined 2026-12-24) | Be kind; no hate speech. Admins spotlight one local business a week | Intro, tips |
 | Franklin TN And Brentwood TN Small Businesses (`franklin`, join about 2026-12-28) | No posted rules | Intro, tips |
+| Franklin & Brentwood Tn. Small Businesses (`fbsb`, joined 2026-12-26) | No animal sales, no political ads, no large corporations | Intro Jan 2; tips only if accepted |
+| Nashville Entrepreneurs (`nashent`, joined 2026-12-26) | No posted rules; networking and ideas | Intro Jan 7; tips only if accepted |
+| I Heart Spring Hill, TN for Businesses (`springhill`, joined 2026-12-26) | "A place for local businesses to promote" | Intro Jan 14; tips only if accepted |
+| Tennessee Small Business Owner Network (`tnsbon`, joined 2026-12-26) | Be kind; no hate speech | Intro Jan 21; tips only if accepted |
+| Lebanon Small Business Circle (`lebanon`, joined 2026-12-26) | No posted rules | Intro Jan 27; tips only if accepted |
+| Support Small Business Williamson County (`wilco`, joined 2026-12-26) | No posted rules (run by Williamson, Inc.) | Intro Feb 3; tips only if accepted |
+| Networking For Awesome People - TN (`nap`, joined 2026-12-26) | Self-promotion **only on Mondays**; code of conduct | Intro Mon Feb 15; any later post must be on a Monday |
 | Nashville Small Business Owners (`nsbo`, join about 2026-12-28) | "Live in Nashville, and be an entrepreneur" | Comments only, owner-approved, no links. Never post |
 
 New groups get Intro, Tips 1–4 and Tip 6, one group post a day across all groups. They don't get Tip 5: its "January" connector wording is out of date after January.
@@ -38,7 +45,7 @@ New groups get Intro, Tips 1–4 and Tip 6, one group post a day across all grou
 
 **HIP paused (2026-12-24):** HIP auto-declines posts from accounts under 3 months old, so its tips are marked "paused" in the schedule until about 2027-03-16.
 
-Link tags use `utm_campaign=fb_groups` with `utm_content` set to the group. `{group}` is the group key: `middletn`, `hip`, `connecting`, `rutherford`, `sbnash`, `nashsb`, `iheart` or `franklin`.
+Link tags use `utm_campaign=fb_groups` with `utm_content` set to the group. `{group}` is the group key: `middletn`, `hip`, `connecting`, `rutherford`, `sbnash`, `nashsb`, `iheart`, `franklin`, `fbsb`, `nashent`, `springhill`, `tnsbon`, `lebanon`, `wilco` or `nap`.
 
 ---
 

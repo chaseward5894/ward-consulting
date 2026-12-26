@@ -48,43 +48,43 @@
       "name": "Franklin & Brentwood Tn. Small Businesses",
       "url": "https://www.facebook.com/groups/527038561141744/",
       "joined": "2026-12-26",
-      "note": "28.4K members. Rules: no animal sales, no political ads, no large corporations. No posts scheduled yet."
+      "note": "28.4K members. Rules: no animal sales, no political ads, no large corporations. Intro scheduled; tips only after it's accepted."
     },
     "nashent": {
       "name": "Nashville Entrepreneurs",
       "url": "https://www.facebook.com/groups/73842243143/",
       "joined": "2026-12-26",
-      "note": "17K members, networking and ideas, no posted rules. No posts scheduled yet."
+      "note": "17K members, networking and ideas, no posted rules. Intro scheduled; tips only after it's accepted."
     },
     "springhill": {
       "name": "I Heart Spring Hill, TN for Businesses",
       "url": "https://www.facebook.com/groups/1522154595096766/",
       "joined": "2026-12-26",
-      "note": "2.8K members, 'a place for local businesses to promote'. No posts scheduled yet."
+      "note": "2.8K members, 'a place for local businesses to promote'. Intro scheduled; tips only after it's accepted."
     },
     "tnsbon": {
       "name": "Tennessee Small Business Owner Network",
       "url": "https://www.facebook.com/groups/tennesseesmallbiz/",
       "joined": "2026-12-26",
-      "note": "1.8K members, be kind / no hate speech. No posts scheduled yet."
+      "note": "1.8K members, be kind / no hate speech. Intro scheduled; tips only after it's accepted."
     },
     "nap": {
       "name": "Networking For Awesome People - TN",
       "url": "https://www.facebook.com/groups/networkingforawesomepeople/",
       "joined": "2026-12-26",
-      "note": "2.5K members (Smyrna/Nolensville/Murfreesboro), run by Inforule Social Media. Self-promotion ONLY on Mondays; code of conduct applies. No posts scheduled yet."
+      "note": "2.5K members (Smyrna/Nolensville/Murfreesboro), run by Inforule Social Media. Self-promotion ONLY on Mondays; code of conduct applies. Intro scheduled; tips only after it's accepted."
     },
     "lebanon": {
       "name": "Lebanon Small Business Circle",
       "url": "https://www.facebook.com/groups/2366194127203605/",
       "joined": "2026-12-26",
-      "note": "739 members, new group, no posted rules. No posts scheduled yet."
+      "note": "739 members, new group, no posted rules. Intro scheduled; tips only after it's accepted."
     },
     "wilco": {
       "name": "Support Small Business Williamson County",
       "url": "https://www.facebook.com/groups/912592354028612/",
       "joined": "2026-12-26",
-      "note": "490 members, admin Williamson, Inc. No posted rules. No posts scheduled yet."
+      "note": "490 members, admin Williamson, Inc. No posted rules. Intro scheduled; tips only after it's accepted."
     }
   },
   "skipDays": [
@@ -156,6 +156,13 @@
       "note": "Paused 2026-12-26 (owner approved): intro auto-declined, likely the new-account rule. Resumes about 2027-03-19."
     },
     {
+      "date": "2027-01-02",
+      "group": "fbsb",
+      "post": "Post 1: Intro",
+      "status": "pending",
+      "note": "Approved 2026-12-26. Intro first; tips get added only if the group accepts it."
+    },
+    {
       "date": "2027-01-03",
       "group": "rutherford",
       "post": "Post 2 (Tip 1)",
@@ -192,6 +199,13 @@
       "post": "Post 3 (Tip 2)",
       "status": "paused",
       "note": "Paused 2026-12-26 (owner approved): intro auto-declined, likely the new-account rule. Resumes about 2027-03-19."
+    },
+    {
+      "date": "2027-01-07",
+      "group": "nashent",
+      "post": "Post 1: Intro",
+      "status": "pending",
+      "note": "Approved 2026-12-26. Intro first; tips get added only if the group accepts it."
     },
     {
       "date": "2027-01-08",
@@ -245,6 +259,13 @@
       "note": "Paused 2026-12-26 (owner approved): intro auto-declined, likely the new-account rule. Resumes about 2027-03-19."
     },
     {
+      "date": "2027-01-14",
+      "group": "springhill",
+      "post": "Post 1: Intro",
+      "status": "pending",
+      "note": "Approved 2026-12-26. Intro first; tips get added only if the group accepts it."
+    },
+    {
       "date": "2027-01-15",
       "group": "rutherford",
       "post": "Post 4 (Tip 3)",
@@ -296,6 +317,13 @@
       "note": "Paused 2026-12-26 (owner approved): intro auto-declined, likely the new-account rule. Resumes about 2027-03-19."
     },
     {
+      "date": "2027-01-21",
+      "group": "tnsbon",
+      "post": "Post 1: Intro",
+      "status": "pending",
+      "note": "Approved 2026-12-26. Intro first; tips get added only if the group accepts it."
+    },
+    {
       "date": "2027-01-22",
       "group": "rutherford",
       "post": "Post 5 (Tip 4)",
@@ -339,6 +367,13 @@
       "post": "Post 6 (Tip 5)",
       "status": "paused",
       "note": "Paused 2026-12-26 (owner approved): intro auto-declined, likely the new-account rule. Resumes about 2027-03-19."
+    },
+    {
+      "date": "2027-01-27",
+      "group": "lebanon",
+      "post": "Post 1: Intro",
+      "status": "pending",
+      "note": "Approved 2026-12-26. Intro first; tips get added only if the group accepts it."
     },
     {
       "date": "2027-01-28",
@@ -390,6 +425,13 @@
       "post": "Post 7 (Tip 6)",
       "status": "paused",
       "note": "Paused 2026-12-26 (owner approved): intro auto-declined, likely the new-account rule. Resumes about 2027-03-19."
+    },
+    {
+      "date": "2027-02-03",
+      "group": "wilco",
+      "post": "Post 1: Intro",
+      "status": "pending",
+      "note": "Approved 2026-12-26. Intro first; tips get added only if the group accepts it."
     },
     {
       "date": "2027-02-04",
@@ -461,6 +503,13 @@
       "group": "nashsb",
       "post": "Post 8 (Tip 5, spring)",
       "status": "pending"
+    },
+    {
+      "date": "2027-02-15",
+      "group": "nap",
+      "post": "Post 1: Intro",
+      "status": "pending",
+      "note": "Approved 2026-12-26. Intro first; tips get added only if the group accepts it. Monday: this group allows self-promotion only on Mondays."
     },
     {
       "date": "2027-02-16",
