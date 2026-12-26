@@ -110,7 +110,8 @@
       "date": "2027-01-02",
       "group": "connecting",
       "post": "Post 2 (Tip 1)",
-      "status": "pending"
+      "status": "paused",
+      "note": "Paused 2026-12-26 (owner approved): intro auto-declined, likely the new-account rule. Resumes about 2027-03-19."
     },
     {
       "date": "2027-01-03",
@@ -147,7 +148,8 @@
       "date": "2027-01-07",
       "group": "connecting",
       "post": "Post 3 (Tip 2)",
-      "status": "pending"
+      "status": "paused",
+      "note": "Paused 2026-12-26 (owner approved): intro auto-declined, likely the new-account rule. Resumes about 2027-03-19."
     },
     {
       "date": "2027-01-08",
@@ -197,7 +199,8 @@
       "date": "2027-01-14",
       "group": "connecting",
       "post": "Post 4 (Tip 3)",
-      "status": "pending"
+      "status": "paused",
+      "note": "Paused 2026-12-26 (owner approved): intro auto-declined, likely the new-account rule. Resumes about 2027-03-19."
     },
     {
       "date": "2027-01-15",
@@ -247,7 +250,8 @@
       "date": "2027-01-21",
       "group": "connecting",
       "post": "Post 5 (Tip 4)",
-      "status": "pending"
+      "status": "paused",
+      "note": "Paused 2026-12-26 (owner approved): intro auto-declined, likely the new-account rule. Resumes about 2027-03-19."
     },
     {
       "date": "2027-01-22",
@@ -291,7 +295,8 @@
       "date": "2027-01-27",
       "group": "connecting",
       "post": "Post 6 (Tip 5)",
-      "status": "pending"
+      "status": "paused",
+      "note": "Paused 2026-12-26 (owner approved): intro auto-declined, likely the new-account rule. Resumes about 2027-03-19."
     },
     {
       "date": "2027-01-28",
@@ -341,7 +346,8 @@
       "date": "2027-02-03",
       "group": "connecting",
       "post": "Post 7 (Tip 6)",
-      "status": "pending"
+      "status": "paused",
+      "note": "Paused 2026-12-26 (owner approved): intro auto-declined, likely the new-account rule. Resumes about 2027-03-19."
     },
     {
       "date": "2027-02-04",
@@ -385,8 +391,8 @@
       "date": "2027-02-10",
       "group": "connecting",
       "post": "Post 9 (Tip 7)",
-      "status": "pending",
-      "note": "Approved 2026-12-24."
+      "status": "paused",
+      "note": "Paused 2026-12-26 (owner approved): intro auto-declined, likely the new-account rule. Resumes about 2027-03-19."
     },
     {
       "date": "2027-02-11",
@@ -461,6 +467,13 @@
       "post": "Post 8 (Tip 5, spring)",
       "status": "paused",
       "note": "Paused 2026-12-24 (owner approved): HIP new-account rule. Resume after Post 7 (about 2027-04-28)."
+    },
+    {
+      "date": "2027-04-30",
+      "group": "connecting",
+      "post": "Post 8 (Tip 5, spring)",
+      "status": "paused",
+      "note": "Paused 2026-12-26 (owner approved): replaces Post 6 here when Connecting resumes."
     },
     {
       "date": "2027-05-05",
