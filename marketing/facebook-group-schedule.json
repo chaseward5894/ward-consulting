@@ -168,7 +168,8 @@
       "date": "2027-01-03",
       "group": "rutherford",
       "post": "Post 2 (Tip 1)",
-      "status": "pending"
+      "status": "paused",
+      "note": "Paused 2026-12-28 (owner approved): intro auto-declined, likely the new-account rule. Resume about mid-March 2027."
     },
     {
       "date": "2027-01-04",
@@ -213,7 +214,8 @@
       "date": "2027-01-08",
       "group": "rutherford",
       "post": "Post 3 (Tip 2)",
-      "status": "pending"
+      "status": "paused",
+      "note": "Paused 2026-12-28 (owner approved): intro auto-declined, likely the new-account rule. Resume about mid-March 2027."
     },
     {
       "date": "2027-01-09",
@@ -270,7 +272,8 @@
       "date": "2027-01-15",
       "group": "rutherford",
       "post": "Post 4 (Tip 3)",
-      "status": "pending"
+      "status": "paused",
+      "note": "Paused 2026-12-28 (owner approved): intro auto-declined, likely the new-account rule. Resume about mid-March 2027."
     },
     {
       "date": "2027-01-16",
@@ -327,7 +330,8 @@
       "date": "2027-01-22",
       "group": "rutherford",
       "post": "Post 5 (Tip 4)",
-      "status": "pending"
+      "status": "paused",
+      "note": "Paused 2026-12-28 (owner approved): intro auto-declined, likely the new-account rule. Resume about mid-March 2027."
     },
     {
       "date": "2027-01-23",
@@ -378,7 +382,8 @@
       "date": "2027-01-28",
       "group": "rutherford",
       "post": "Post 6 (Tip 5)",
-      "status": "pending"
+      "status": "paused",
+      "note": "Paused 2026-12-28 (owner approved): intro auto-declined, likely the new-account rule. Resume about mid-March 2027."
     },
     {
       "date": "2027-01-29",
@@ -435,7 +440,8 @@
       "date": "2027-02-04",
       "group": "rutherford",
       "post": "Post 7 (Tip 6)",
-      "status": "pending"
+      "status": "paused",
+      "note": "Paused 2026-12-28 (owner approved): intro auto-declined, likely the new-account rule. Resume about mid-March 2027."
     },
     {
       "date": "2027-02-05",
@@ -479,8 +485,8 @@
       "date": "2027-02-11",
       "group": "rutherford",
       "post": "Post 9 (Tip 7)",
-      "status": "pending",
-      "note": "Approved 2026-12-24."
+      "status": "paused",
+      "note": "Paused 2026-12-28 (owner approved): intro auto-declined, likely the new-account rule. Resume about mid-March 2027."
     },
     {
       "date": "2027-02-12",
