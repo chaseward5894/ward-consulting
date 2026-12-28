@@ -18,6 +18,13 @@ export const credentials: Credential[] = [
     issued: "2026-12-28",
     verifyUrl: "https://academy.claude.com/verify/2f97b328bb3f451aad62bd7687ee23d3",
   },
+  {
+    course: "Claude 101",
+    issuer: "Claude Academy",
+    issuerNote: "Anthropic's learning platform",
+    issued: "2026-12-28",
+    verifyUrl: "https://academy.claude.com/verify/17af004ee662fa745b469e65b37dcea3",
+  },
 ];
 
 export function issuedLabel(iso: string) {
