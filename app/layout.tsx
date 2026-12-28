@@ -1,3 +1,4 @@
+import { credentials } from "@/lib/credentials";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Script from "next/script";
@@ -56,7 +57,19 @@ const organization = {
   email: "hello@wardconsultingco.com",
   sameAs: ["https://www.facebook.com/wardconsultingtn"],
   image: `${SITE_URL}/chase.jpg`,
-  founder: { "@type": "Person", name: "Chase Ward" },
+  founder: {
+    "@type": "Person",
+    name: "Chase Ward",
+    // Course completion badges, each with its public verification page
+    hasCredential: credentials.map((c) => ({
+      "@type": "EducationalOccupationalCredential",
+      name: c.course,
+      credentialCategory: "Course completion badge",
+      dateCreated: c.issued,
+      url: c.verifyUrl,
+      recognizedBy: { "@type": "Organization", name: c.issuer },
+    })),
+  },
   areaServed: [
     { "@type": "City", name: "Murfreesboro, TN" },
     { "@type": "City", name: "Smyrna, TN" },

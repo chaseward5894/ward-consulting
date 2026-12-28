@@ -5,6 +5,7 @@ import CtaBand from "@/components/CtaBand";
 import BookCall from "@/components/BookCall";
 import OpportunityFinder from "@/components/OpportunityFinder";
 import FAQ from "@/components/FAQ";
+import Credentials from "@/components/Credentials";
 import { primaryCta, secondaryCta } from "@/lib/cta";
 import type { LocalPage } from "@/lib/localPages";
 import { ORG_ID, SITE_URL, breadcrumbJsonLd, jsonLdString } from "@/lib/schema";
@@ -66,7 +67,10 @@ export default function LocalPageView({ page }: { page: LocalPage }) {
           </div>
         </section>
 
-        <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-paper border-t border-slate-200">
+        {/* The training page shows the courses we've completed */}
+        {page.slug === "chatgpt-claude-training" && <Credentials />}
+
+        <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-surface border-t border-slate-200">
           <div className="max-w-6xl mx-auto">
             <div>
               <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink mb-6">{page.howTitle}</h2>
@@ -90,10 +94,10 @@ export default function LocalPageView({ page }: { page: LocalPage }) {
         <FAQ
           faqs={page.faqs.map((f) => ({ question: f.q, answer: f.a }))}
           id="local-faq"
-          background="bg-surface border-t border-slate-200"
+          background="bg-paper border-t border-slate-200"
         />
 
-        <section id="finder" className="scroll-mt-20 py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-paper border-t border-slate-200" aria-labelledby="finder-title">
+        <section id="finder" className="scroll-mt-20 py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-surface border-t border-slate-200" aria-labelledby="finder-title">
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-4">
               <h2 id="finder-title" className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink mb-2">Find your first AI opportunity</h2>
