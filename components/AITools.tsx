@@ -1,5 +1,5 @@
 import Reveal from "@/components/Reveal";
-import Link from "next/link";
+import BookCall from "@/components/BookCall";
 
 // Product names are examples of tools we can help evaluate and set up. They were
 // checked against the providers' own announcements in Dec 2026; availability
@@ -120,7 +120,7 @@ export default function AITools() {
               <p className="text-xs text-slate-500 leading-relaxed mb-4">Examples: {area.tools}</p>
               <ul className="space-y-2 mb-5">
                 {area.items.map((item) => (
-                  <li key={item} className="flex gap-3 text-sm text-slate-700">
+                  <li key={item} className="flex gap-3 text-base sm:text-sm text-slate-700">
                     <span className="mt-2 w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" aria-hidden="true" />
                     {item}
                   </li>
@@ -135,23 +135,21 @@ export default function AITools() {
           <Reveal delay={120} className="rounded-2xl p-6 flex flex-col justify-between h-full border border-dashed border-slate-300">
             <div>
               <h3 className="text-base font-semibold text-ink mb-2">Not sure what&apos;s possible?</h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
+              <p className="text-base sm:text-sm text-slate-600 leading-relaxed">
                 Tell us which software you use today. We&apos;ll find out what can connect to AI, what it would cost to run, and whether it&apos;s worth it.
               </p>
             </div>
-            <Link
-              href="/#contact"
-              className="mt-6 inline-block bg-ink hover:bg-slate-800 text-white font-semibold px-5 py-3 rounded-xl text-sm text-center transition-colors"
-            >
-              Request a Free Consultation
-            </Link>
+            <BookCall
+              where="ai_tools_card"
+              fallback
+              className="mt-6 inline-flex items-center justify-center gap-2 bg-ink hover:bg-slate-800 text-white font-semibold px-5 py-3 rounded-xl text-sm text-center transition-colors"
+            />
           </Reveal>
         </div>
 
         {/* Security and boundaries */}
         <Reveal className="bg-ink text-white rounded-2xl p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-300 mb-4">Secure by design</p>
             <h2 className="text-2xl font-semibold tracking-tight mb-4">AI that assists. People who decide.</h2>
             <p className="text-slate-300 leading-relaxed">
               AI tools prepare, organize and draft. Consequential financial, legal, payroll and customer-facing decisions stay with you and your qualified staff, with review built into the workflow.
@@ -160,7 +158,7 @@ export default function AITools() {
           <div className="lg:col-span-7">
             <ul className="space-y-3 mb-6">
               {safeguards.map((item) => (
-                <li key={item} className="flex gap-3 text-sm text-slate-200">
+                <li key={item} className="flex gap-3 text-base sm:text-sm text-slate-200">
                   <svg className="w-4 h-4 flex-shrink-0 mt-0.5 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>

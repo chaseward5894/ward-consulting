@@ -36,7 +36,7 @@ test("every possible answer path produces a complete result", () => {
 
 test("estimates state their assumptions and come from the visitor's own hours", () => {
   const r = F.recommend(base);
-  assert.match(r.estimate.text, /Roughly 1\.5–5 hours a week/); // 5×0.3=1.5, 10×0.5=5
+  assert.match(r.estimate.text, /Roughly 1–5 hours a week/); // 5×0.3=1.5 rounded down, 10×0.5=5
   assert.equal(r.estimate.assumptions.length, 3);
   assert.match(r.estimate.assumptions[0], /5 to 10 hours a week/);
   assert.match(r.estimate.assumptions[1], /30–50%/);
@@ -49,6 +49,20 @@ test("no number without the visitor's input", () => {
   assert.equal(calls.service.name, "AI Phone Receptionist Setup");
 });
 
+test("rarely missing the phone gets an honest 'not yet', not a receptionist pitch", () => {
+  const r = F.recommend({ ...base, task: "calls", hours: "calls-rare" });
+  assert.match(r.opportunityTitle, /isn't worth it yet/);
+  assert.equal(r.estimate, null);
+  assert.notEqual(r.service.name, "AI Phone Receptionist Setup");
+});
+
+test("estimates use whole hours", () => {
+  for (const h of F.hoursOptions) {
+    const r = F.recommend({ ...base, hours: h.id });
+    if (r.estimate) assert.doesNotMatch(r.estimate.text, /\d\.\d/, h.id);
+  }
+});
+
 test("tiny tasks are flagged as possibly not worth automating", () => {
   const r = F.recommend({ ...base, task: "inbox", industry: "professional-office", hours: "under-2" });
   assert.match(r.estimate.text, /too small/);
@@ -57,8 +71,8 @@ test("tiny tasks are flagged as possibly not worth automating", () => {
 test("branching: tasks and the time question depend on earlier answers", () => {
   assert.ok(F.tasksFor("home-service").some((t) => t.id === "quote-followup"));
   assert.ok(!F.tasksFor("professional-office").some((t) => t.id === "quote-followup"));
-  assert.equal(F.questionText("hours", { ...base, task: "calls" }).title.includes("calls"), true);
-  assert.equal(F.optionsFor("hours", { ...base, task: "calls" })[0].id, "calls-few");
+  assert.equal(F.questionText("hours", { ...base, task: "calls" }).title.includes("phone"), true);
+  assert.equal(F.optionsFor("hours", { ...base, task: "calls" })[0].id, "calls-rare");
 });
 
 test("validation rejects answers that weren't offered", () => {

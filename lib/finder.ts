@@ -41,7 +41,7 @@ export const sizes: Option[] = [
 
 // Every task an industry can pick. Labels are written the way an owner would say it.
 const taskLabels: Record<string, string> = {
-  calls: "Answering the phone, including missed and after-hours calls",
+  calls: "Answering the phone, including after hours and during jobs",
   "lead-response": "Getting back to new inquiries quickly",
   "quote-followup": "Following up on quotes and estimates",
   scheduling: "Scheduling, confirmations and reminders",
@@ -80,9 +80,10 @@ export const hoursOptions: Option[] = [
 
 // The task decides whether this question is about time or about calls
 export const callOptions: Option[] = [
-  { id: "calls-few", label: "A few a week" },
-  { id: "calls-daily", label: "One or two most days" },
-  { id: "calls-many", label: "Several every day" },
+  { id: "calls-rare", label: "Rarely or never" },
+  { id: "calls-few", label: "A few times a week" },
+  { id: "calls-daily", label: "Once or twice most days" },
+  { id: "calls-many", label: "Several times every day" },
   { id: "unsure", label: "Not sure" },
 ];
 
@@ -122,7 +123,7 @@ export function questionText(id: QuestionId, a: Answers): { title: string; help?
     case "task": return { title: "Which of these takes the most time or causes the most frustration?", help: "Pick the one you'd fix first." };
     case "hours":
       return a.task === "calls"
-        ? { title: "How many calls go unanswered in a typical week?", help: "Missed, after hours, or while you're on a job. A rough guess is fine." }
+        ? { title: "How often can't you get to the phone?", help: "Think of a typical week: calls during a job, after hours or on weekends. A rough guess is fine." }
         : { title: "About how much time does that take each week, across everyone?", help: "A rough guess is fine." };
     case "software": return { title: "What do you use to run the business today?", help: "Pick all that apply." };
     case "obstacle": return { title: "What has stopped you from fixing it so far?" };
@@ -195,7 +196,7 @@ const plays: Record<string, Play> = {
   calls: {
     title: "An AI phone receptionist for the calls you can't take",
     how: [
-      "Calls you miss, or every call after hours, forward to an AI receptionist set up in your business's own account.",
+      "Calls you can't get to, or every call after hours, forward to an AI receptionist set up in your business's own account.",
       "It answers with your business name, tells callers it's an AI assistant, and handles common questions using answers you approve.",
       "It takes the caller's name, number and what they need, then texts or emails you a short summary.",
       "Urgent calls, or callers who ask for a person, transfer to you or your team.",
@@ -207,6 +208,19 @@ const plays: Record<string, Play> = {
     ],
     base: 1,
     service: "receptionist",
+    share: null,
+  },
+  // Picked the phone, but says they rarely can't get to it: an honest "not yet"
+  "calls-rare": {
+    title: "A phone receptionist probably isn't worth it yet",
+    how: [
+      "Keep answering the phone the way you do now. If you rarely can't get to it, a receptionist would cost more than it saves.",
+      "If that changes, your phone provider's call log shows how many calls went to voicemail. That's the number to check first.",
+      "In the meantime, AI can help with the work around the calls: replies to messages, quotes and follow-ups, and the paperwork after the job.",
+    ],
+    review: ["Anything AI drafts for you, before it goes to a customer"],
+    base: 0,
+    service: "quick-start",
     share: null,
   },
   "lead-response": {
@@ -405,7 +419,8 @@ const concerns: Record<string, string> = {
 };
 
 const problemPhrases: Record<string, string> = {
-  calls: "Calls are going unanswered, and in a business like yours a missed call is often a missed job.",
+  calls: "You said answering the phone takes the most time. If calls come in while you're on a job or after hours, those are the ones an AI receptionist can cover.",
+  "calls-rare": "You said answering the phone takes the most time, but that you can usually get to it. That's good news: you may not need a receptionist at all.",
   "lead-response": "New inquiries wait too long for a reply, which is when customers move on to the next business.",
   "quote-followup": "Quotes go out, then nobody follows up, so work you've already priced slips away.",
   scheduling: "Booking and reminders take back-and-forth calls and texts that eat into the day.",
@@ -465,12 +480,10 @@ function complexityFor(a: Answers, play: Play): { level: Complexity; why: string
   return { level, why: why.length ? `${base} In your case, ${why.join("; ")}.` : base };
 }
 
-function round(n: number) {
-  return n < 2 ? Math.round(n * 2) / 2 : Math.round(n);
-}
 
 function estimateFor(a: Answers, play: Play): Recommendation["estimate"] {
   if (a.task === "calls") {
+    if (a.hours === "calls-rare") return null;
     return {
       text: "We don't put a number on this without your real call volume. Your phone provider's call log usually shows how many calls went to voicemail last month: that number, and how many of those callers were new customers, tells us whether a receptionist is worth it.",
       assumptions: [],
@@ -479,8 +492,9 @@ function estimateFor(a: Answers, play: Play): Recommendation["estimate"] {
   const range = hoursRange[a.hours];
   if (!range || !play.share) return null;
   const rawHigh = range[1] * play.share[1];
-  const low = round(range[0] * play.share[0]);
-  const high = round(rawHigh);
+  // Whole hours only: round the low end down and the high end to the nearest hour
+  const low = Math.floor(range[0] * play.share[0]);
+  const high = Math.max(1, Math.round(rawHigh));
   const pct = `${Math.round(play.share[0] * 100)}–${Math.round(play.share[1] * 100)}%`;
   const assumptions = [
     `You told us the task takes ${hoursOptions.find((h) => h.id === a.hours)!.label.toLowerCase()}${a.hours === "20+" ? " (we used 20–30 hours)" : ""}.`,
@@ -493,7 +507,8 @@ function estimateFor(a: Answers, play: Play): Recommendation["estimate"] {
       assumptions,
     };
   }
-  return { text: `Roughly ${low}–${high} hours a week back, once it's set up and your team is used to it.`, assumptions };
+  const amount = low < 1 ? `Up to ${high} ${high === 1 ? "hour" : "hours"}` : `Roughly ${low}–${high} hours`;
+  return { text: `${amount} a week back, once it's set up and your team is used to it.`, assumptions };
 }
 
 function firstStepFor(a: Answers, svc: (typeof services)[keyof typeof services]): string {
@@ -502,7 +517,8 @@ function firstStepFor(a: Answers, svc: (typeof services)[keyof typeof services])
 }
 
 export function recommend(a: Answers): Recommendation {
-  const play = plays[a.task] || plays["customer-questions"];
+  const key = a.task === "calls" && a.hours === "calls-rare" ? "calls-rare" : a.task;
+  const play = plays[key] || plays["customer-questions"];
   const svc = services[play.service];
   const c = complexityFor(a, play);
   const estimate = estimateFor(a, play);
@@ -512,14 +528,14 @@ export function recommend(a: Answers): Recommendation {
   const summary = [
     `Industry: ${industry}; size: ${size}`,
     `Biggest task: ${taskLabel}`,
-    `${a.task === "calls" ? "Unanswered calls" : "Time"}: ${optionsFor("hours", a).find((o) => o.id === a.hours)?.label || "—"}`,
+    `${a.task === "calls" ? "Can't get to the phone" : "Time"}: ${optionsFor("hours", a).find((o) => o.id === a.hours)?.label || "—"}`,
     `Software: ${a.software.map((id) => softwareOptions.find((o) => o.id === id)?.label).filter(Boolean).join(", ") || "—"}`,
     `Obstacle: ${obstacles.find((o) => o.id === a.obstacle)?.label || "—"}`,
     `Timeline: ${timelines.find((t) => t.id === a.timeline)?.label || "Not given"}`,
     `Recommended: ${play.title} → ${svc.name} (complexity ${c.level})`,
   ].join("\n");
   return {
-    problem: problemPhrases[a.task] || "",
+    problem: problemPhrases[key] || "",
     opportunityTitle: play.title,
     howItWorks: play.how,
     tools: toolsFor(a, play),

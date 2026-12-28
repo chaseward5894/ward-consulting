@@ -4,6 +4,8 @@ import Footer from "@/components/Footer";
 import CtaBand from "@/components/CtaBand";
 import BookCall from "@/components/BookCall";
 import OpportunityFinder from "@/components/OpportunityFinder";
+import FAQ from "@/components/FAQ";
+import { primaryCta, secondaryCta } from "@/lib/cta";
 import type { LocalPage } from "@/lib/localPages";
 import { ORG_ID, SITE_URL, breadcrumbJsonLd, jsonLdString } from "@/lib/schema";
 
@@ -18,30 +20,21 @@ export default function LocalPageView({ page }: { page: LocalPage }) {
       provider: { "@type": "ProfessionalService", "@id": ORG_ID, name: "Ward Consulting", url: SITE_URL, telephone: "+1-615-663-9319" },
       areaServed: page.areaServed.map((name) => ({ "@type": "Place", name })),
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: page.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-    },
     breadcrumbJsonLd([{ name: page.eyebrow, path: `/${page.slug}` }]),
   ];
 
   return (
     <>
       <Navbar />
-      <main>
+      <main id="main" tabIndex={-1} className="focus:outline-none">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
         <section className="pt-32 sm:pt-36 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 bg-paper">
           <div className="max-w-6xl mx-auto">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-5">{page.eyebrow}</p>
             <h1 className="max-w-4xl text-4xl sm:text-5xl font-semibold text-ink leading-[1.1] tracking-tight mb-6">{page.title}</h1>
             <p className="max-w-3xl text-lg text-slate-600 leading-relaxed">{page.intro}</p>
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
-              <BookCall
-                where={page.finderLocation}
-                className="bg-ink hover:bg-slate-800 text-white font-semibold px-7 py-4 rounded-xl text-base text-center transition-colors"
-              />
-              <a href="#finder" className="bg-surface hover:bg-paper text-ink font-semibold px-7 py-4 rounded-xl text-base text-center border border-slate-300 transition-colors">
+              <BookCall where={page.finderLocation} fallback className={primaryCta} />
+              <a href="#finder" className={secondaryCta}>
                 Find your first AI opportunity (2 minutes)
               </a>
             </div>
@@ -66,7 +59,7 @@ export default function LocalPageView({ page }: { page: LocalPage }) {
                 <li key={h.title} className="rounded-2xl border border-slate-200 bg-paper p-6 flex flex-col">
                   <h3 className="text-lg font-semibold text-ink mb-2">{h.title}</h3>
                   <p className="text-slate-600 leading-relaxed flex-1">{h.text}</p>
-                  <Link href={h.href} className="mt-4 text-sm font-semibold text-accent hover:text-ink">{h.link} →</Link>
+                  <Link href={h.href} className="tap mt-4 self-start text-sm font-semibold text-accent hover:text-ink">{h.link} →</Link>
                 </li>
               ))}
             </ul>
@@ -74,10 +67,10 @@ export default function LocalPageView({ page }: { page: LocalPage }) {
         </section>
 
         <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-paper border-t border-slate-200">
-          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <div className="max-w-6xl mx-auto">
             <div>
               <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink mb-6">{page.howTitle}</h2>
-              <ol className="space-y-4">
+              <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-6">
                 {page.how.map((s, i) => (
                   <li key={s.title} className="flex gap-4">
                     <span className="flex-shrink-0 w-8 h-8 rounded-full bg-accent-soft text-accent text-sm font-semibold flex items-center justify-center" aria-hidden="true">
@@ -85,35 +78,30 @@ export default function LocalPageView({ page }: { page: LocalPage }) {
                     </span>
                     <div>
                       <h3 className="font-semibold text-ink">{s.title}</h3>
-                      <p className="text-sm text-slate-600 leading-relaxed mt-0.5">{s.text}</p>
+                      <p className="text-base sm:text-sm text-slate-600 leading-relaxed mt-0.5">{s.text}</p>
                     </div>
                   </li>
                 ))}
               </ol>
             </div>
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink mb-6">Common questions</h2>
-              <dl className="space-y-5">
-                {page.faqs.map((f) => (
-                  <div key={f.q}>
-                    <dt className="font-semibold text-ink">{f.q}</dt>
-                    <dd className="text-sm text-slate-600 leading-relaxed mt-1">{f.a}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
           </div>
         </section>
 
-        <section id="finder" className="scroll-mt-20 py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-surface border-t border-slate-200" aria-labelledby="finder-title">
+        <FAQ
+          faqs={page.faqs.map((f) => ({ question: f.q, answer: f.a }))}
+          id="local-faq"
+          background="bg-surface border-t border-slate-200"
+        />
+
+        <section id="finder" className="scroll-mt-20 py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-paper border-t border-slate-200" aria-labelledby="finder-title">
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-3">Free · about 2 minutes</p>
-              <h2 id="finder-title" className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink mb-4">Find your first AI opportunity</h2>
+              <h2 id="finder-title" className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink mb-2">Find your first AI opportunity</h2>
+              <p className="text-sm font-medium text-accent mb-4">Free · about 2 minutes</p>
               <p className="text-slate-600 leading-relaxed">
                 A few questions about your business, and you&apos;ll see one practical place to start right away. No name or email needed to see it.
               </p>
-              <Link href="/guides/ai-tasks-checklist" className="mt-6 inline-block text-sm font-semibold text-accent hover:text-ink">
+              <Link href="/guides/ai-tasks-checklist" className="tap mt-6 inline-block text-sm font-semibold text-accent hover:text-ink">
                 Free checklist: 10 tasks to hand to AI this week →
               </Link>
             </div>

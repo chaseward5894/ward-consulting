@@ -32,14 +32,14 @@ export const industryPages: Industry[] = [
     finderIndustry: "home-service",
     metaTitle: "AI for Home Service Businesses in Middle Tennessee | Ward Consulting",
     metaDescription:
-      "Practical AI for HVAC, plumbing, electrical, roofing, landscaping and cleaning businesses: answering missed calls, replying to new inquiries, following up on quotes and asking for reviews. What it can do, what it can't, and how to start.",
+      "Practical AI for HVAC, plumbing, electrical, roofing, landscaping and cleaning businesses: covering calls you can't take, replying to new inquiries, following up on quotes and asking for reviews. What it can do, what it can't, and how to start.",
     eyebrow: "Home & trade services",
     title: "AI for home service businesses, starting with the phone and the follow-up",
     intro:
-      "In a trade business the office work happens between jobs, often from the truck. Calls go to voicemail while you're on a roof, quotes go out and nobody follows up, and the paperwork waits until evening. That gap between the call, the job and getting paid is where AI and simple automation help most.",
+      "In a trade business the office work happens between jobs, often from the truck. The phone rings while you're on a roof, quotes go out and wait for a follow-up, and the paperwork waits until evening. That gap between the call, the job and getting paid is where AI and simple automation help most.",
     whoFor: "HVAC, plumbing, electrical, roofing, landscaping, cleaning, pest control, painting and other trades, usually with 1 to 50 people, in Murfreesboro, Smyrna, Nashville and the rest of Middle Tennessee.",
     processes: [
-      { title: "Calls you can't take", text: "Calls during a job, after hours and on weekends. A missed call from a new customer often means they call the next business on the list." },
+      { title: "Calls you can't take", text: "Calls during a job, after hours and on weekends. If a new customer can't reach anyone, they may call the next business on the list." },
       { title: "New inquiries", text: "Website forms, Facebook messages and emails that wait hours for a reply because everyone's in the field." },
       { title: "Quotes and estimates", text: "Written up at night, sent, then forgotten unless someone remembers to follow up." },
       { title: "Scheduling and reminders", text: "Back-and-forth calls and texts to find a time, and no-shows when nobody confirmed." },
@@ -48,8 +48,8 @@ export const industryPages: Industry[] = [
     ],
     opportunities: [
       {
-        title: "Answer the calls you miss",
-        how: "An AI receptionist answers missed or after-hours calls in your business's name, handles common questions from answers you approve, takes the caller's details and texts you a summary. Urgent calls transfer to you.",
+        title: "Cover the calls you can't take",
+        how: "An AI receptionist answers the calls you can't get to, or every call after hours, in your business's name, handles common questions from answers you approve, takes the caller's details and texts you a summary. Urgent calls transfer to you.",
         limit: "It tells callers it's an AI assistant. It doesn't diagnose problems, quote prices you haven't approved or promise times. It's a newer service for us, so every setup is tested with you before it takes a real call.",
         service: { label: "AI Phone Receptionist Setup", href: "/services#ai-receptionist" },
       },

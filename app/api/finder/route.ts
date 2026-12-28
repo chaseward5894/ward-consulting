@@ -18,11 +18,11 @@ const limits = { name: 120, businessName: 160, email: 254, phone: 40, notes: 100
 
 // The leads sheet keeps the contact form's business types
 const sheetBusinessType: Record<string, string> = {
-  "home-service": "Other Home or Trade Service",
-  "professional-office": "Professional Services",
-  appointments: "Health & Wellness",
-  "retail-food": "Other",
-  other: "Other",
+  "home-service": "Home or trade services (HVAC, plumbing, electrical, roofing, cleaning)",
+  "professional-office": "Professional office (accounting, insurance, real estate, property management)",
+  appointments: "Appointment-based (health, wellness, beauty, fitness)",
+  "retail-food": "Retail, restaurant or food service",
+  other: "Something else",
 };
 const sheetInterest: Record<string, string> = {
   "ai-quick-start": "AI Quick Start",
@@ -112,12 +112,16 @@ export async function POST(req: NextRequest) {
       phone: sanitize(String(c.phone || "")),
       notes: sanitize(String(c.notes || ""), true),
     };
-    if (!contact.name || !contact.businessName || !contact.email) return reply({ error: "Missing required fields" }, 400);
-    if (!EMAIL_PATTERN.test(contact.email)) return reply({ error: "Invalid email address" }, 400);
-    for (const [k, max] of Object.entries(limits)) {
-      if (contact[k as keyof typeof contact].length > max) return reply({ error: `Field too long: ${k}` }, 400);
-    }
     const followUp = raw.followUp === true;
+    // Just emailing yourself a copy needs only an email; a follow-up request also needs a name and business
+    if (!contact.email) return reply({ error: "Please enter your email address", field: "email" }, 400);
+    if (followUp && !contact.name) return reply({ error: "Please add your name so we know who to ask for", field: "name" }, 400);
+    if (followUp && !contact.businessName) return reply({ error: "Please add your business name", field: "businessName" }, 400);
+    if (!EMAIL_PATTERN.test(contact.email)) return reply({ error: "Please check this email address", field: "email" }, 400);
+    for (const [k, max] of Object.entries(limits)) {
+      if (contact[k as keyof typeof contact].length > max) return reply({ error: `This is longer than we can accept (${max} characters). Please shorten it`, field: k }, 400);
+    }
+    const who = contact.businessName || contact.name || contact.email;
 
     fingerprint = `finder|${contact.email.toLowerCase()}|${answers.task}|${followUp}`;
     if (isDuplicate(fingerprint)) return quiet("duplicate");
@@ -154,8 +158,8 @@ export async function POST(req: NextRequest) {
         to: process.env.NOTIFICATION_EMAIL!,
         replyTo: contact.email,
         subject: followUp
-          ? `New lead: ${contact.businessName} (AI Opportunity Finder)`
-          : `Finder result sent: ${contact.businessName} (no follow-up requested)`,
+          ? `New lead: ${who} (AI Opportunity Finder)`
+          : `Finder result sent: ${who} (no follow-up requested)`,
         html: `
         <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 24px;">
           ${sheet.ok ? "" : `<p style="background: #fef2f2; color: #991b1b; padding: 12px 16px; border-radius: 8px;">This lead could <strong>not</strong> be added to the Google Sheet. Add it by hand so it isn't lost.</p>`}
@@ -164,8 +168,8 @@ export async function POST(req: NextRequest) {
             ${followUp ? "They asked us to follow up about a free consultation." : "They asked for the result only. Don't follow up unless they reach out."}
           </p>
           <table style="width: 100%; border-collapse: collapse;">
-            <tr><td style="padding: 6px 0; color: #64748b; width: 140px;">Name</td><td style="padding: 6px 0; color: #0f172a; font-weight: 600;">${s(contact.name)}</td></tr>
-            <tr><td style="padding: 6px 0; color: #64748b;">Business</td><td style="padding: 6px 0; color: #0f172a; font-weight: 600;">${s(contact.businessName)}</td></tr>
+            <tr><td style="padding: 6px 0; color: #64748b; width: 140px;">Name</td><td style="padding: 6px 0; color: #0f172a; font-weight: 600;">${s(contact.name) || "—"}</td></tr>
+            <tr><td style="padding: 6px 0; color: #64748b;">Business</td><td style="padding: 6px 0; color: #0f172a; font-weight: 600;">${s(contact.businessName) || "—"}</td></tr>
             <tr><td style="padding: 6px 0; color: #64748b;">Email</td><td style="padding: 6px 0;"><a href="mailto:${s(contact.email)}" style="color: #1d4ed8;">${s(contact.email)}</a></td></tr>
             <tr><td style="padding: 6px 0; color: #64748b;">Phone</td><td style="padding: 6px 0; color: #0f172a;">${s(contact.phone) || "—"}</td></tr>
           </table>
@@ -211,7 +215,7 @@ export async function POST(req: NextRequest) {
         subject: "Your AI Opportunity Finder result",
         html: `
         <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 24px;">
-          <h2 style="color: #0f172a;">Here's your result, ${s(contact.name)}.</h2>
+          <h2 style="color: #0f172a;">Here's your result${contact.name ? `, ${s(contact.name)}` : ""}.</h2>
           <p style="color: #475569; line-height: 1.6;">
             This is based only on the answers you gave. It's a starting point for a conversation, not a quote or a promise of results.
           </p>

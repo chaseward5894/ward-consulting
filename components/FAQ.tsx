@@ -8,7 +8,6 @@ import { faqJsonLd, jsonLdString } from "@/lib/schema";
 type Props = {
   faqs: Faq[];
   id?: string;
-  eyebrow?: string;
   title?: string;
   background?: string;
 };
@@ -16,7 +15,6 @@ type Props = {
 export default function FAQ({
   faqs,
   id = "faq",
-  eyebrow = "FAQ",
   title = "Common questions",
   background = "bg-paper",
 }: Props) {
@@ -28,7 +26,6 @@ export default function FAQ({
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
         <div className="lg:col-span-4">
           <SectionHeader
-            eyebrow={eyebrow}
             title={title}
             intro="If you don't see your question here, just ask — you'll get a straight answer."
           />

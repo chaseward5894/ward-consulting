@@ -3,49 +3,41 @@
 
 export const serviceInterests = [
   "AI Consulting & Implementation",
-  "AI Quick Start",
-  "AI Tools, Plugins & Integrations",
   "AI Phone Receptionist",
-  "Business Process Automation",
-  "Customer & Sales Automation",
+  "Business & Customer Automation",
   "Website & Digital Solutions",
   "Not Sure — Need Guidance",
 ] as const;
 
+type Interest = (typeof serviceInterests)[number];
+
 // Labels used by earlier versions of the form. A visitor with an old copy of the
 // page open can still submit, and the lead is recorded under the current label.
-export const legacyServiceInterests: Record<string, (typeof serviceInterests)[number]> = {
+export const legacyServiceInterests: Record<string, Interest> = {
+  "AI Quick Start": "AI Consulting & Implementation",
+  "AI Tools, Plugins & Integrations": "AI Consulting & Implementation",
+  "Business Process Automation": "Business & Customer Automation",
+  "Customer & Sales Automation": "Business & Customer Automation",
   "AI Consulting or Training": "AI Consulting & Implementation",
-  "Workflow Automation": "Business Process Automation",
-  "Lead or Customer Automation": "Customer & Sales Automation",
+  "Workflow Automation": "Business & Customer Automation",
+  "Lead or Customer Automation": "Business & Customer Automation",
   "Website or Digital Solution": "Website & Digital Solutions",
 };
 
 // Links such as /?service=ai-receptionist#contact preselect an interest
-export const interestFromLink: Record<string, (typeof serviceInterests)[number]> = {
+export const interestFromLink: Record<string, Interest> = {
   "ai-receptionist": "AI Phone Receptionist",
-  "ai-quick-start": "AI Quick Start",
+  "ai-quick-start": "AI Consulting & Implementation",
 };
 
+// The same five groups the AI Opportunity Finder asks about, so office businesses
+// (accounting, insurance, property management) see themselves in the list.
 export const businessTypes = [
-  "Electrician",
-  "HVAC / Heating & Cooling",
-  "Plumber",
-  "Roofer",
-  "Landscaping / Lawn Care",
-  "Cleaning Service",
-  "Handyman",
-  "Painter",
-  "Concrete / Masonry",
-  "Pest Control",
-  "Tree Service",
-  "Other Home or Trade Service",
-  "Professional Services",
-  "Retail",
-  "Health & Wellness",
-  "Real Estate",
-  "Restaurant / Food Service",
-  "Other",
+  "Home or trade services (HVAC, plumbing, electrical, roofing, cleaning)",
+  "Professional office (accounting, insurance, real estate, property management)",
+  "Appointment-based (health, wellness, beauty, fitness)",
+  "Retail, restaurant or food service",
+  "Something else",
 ] as const;
 
 export interface ContactFormData {

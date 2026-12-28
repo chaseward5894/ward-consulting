@@ -79,7 +79,7 @@ export default function LeadSystem() {
         <Reveal className="bg-surface border border-slate-200 rounded-2xl overflow-hidden mb-16">
           <div className="flex flex-wrap items-center justify-between gap-3 px-6 sm:px-8 py-4 bg-paper border-b border-slate-200">
             <p className="text-sm font-semibold text-ink">Ward Consulting lead system</p>
-            <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-green-700 bg-green-50 rounded-full px-3 py-1">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold text-green-800 bg-green-50 rounded-full px-3 py-1">
               <span className="w-1.5 h-1.5 rounded-full bg-green-600" aria-hidden="true" />
               Live on this site
             </span>
@@ -89,19 +89,19 @@ export default function LeadSystem() {
               <li key={step.title} className="bg-surface p-6">
                 <p className="text-xs font-semibold text-accent tabular-nums mb-3">Step {i + 1}</p>
                 <h3 className="text-base font-semibold text-ink mb-2">{step.title}</h3>
-                <p className="text-sm text-slate-600 leading-relaxed [overflow-wrap:anywhere]">{step.detail}</p>
+                <p className="text-base sm:text-sm text-slate-600 leading-relaxed [overflow-wrap:anywhere]">{step.detail}</p>
               </li>
             ))}
           </ol>
           <div className="px-6 sm:px-8 py-5 bg-paper border-t border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <p className="text-sm text-slate-600 max-w-2xl">
-              Built with a Next.js website, Resend for email, and Google Sheets with Apps Script for tracking. For clients, the same pattern is shaped around the tools they already use.
+              It runs on low-cost, everyday tools: the website sends the emails, and a shared Google Sheet keeps track of every request. For clients, the same pattern is shaped around the tools they already use.
             </p>
             <Link
               href="/#contact"
-              className="flex-shrink-0 py-2 text-sm font-semibold text-ink underline underline-offset-4 hover:text-accent"
+              className="tap flex-shrink-0 py-2 text-sm font-semibold text-ink underline underline-offset-4 hover:text-accent"
             >
-              Try it: request a consultation →
+              Try it: send us a message →
             </Link>
           </div>
         </Reveal>
@@ -122,14 +122,14 @@ export default function LeadSystem() {
             >
               <div className="flex items-start justify-between gap-3 mb-5">
                 <h3 className="text-base font-semibold text-ink leading-snug">{example.business}</h3>
-                <span className={`flex-shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-full ${kindStyles[example.kind]}`}>
+                <span className={`flex-shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full ${kindStyles[example.kind]}`}>
                   {example.kind}
                 </span>
               </div>
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500 mb-1.5">The situation</p>
-              <p className="text-sm text-slate-600 leading-relaxed mb-5">{example.situation}</p>
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500 mb-1.5">A practical approach</p>
-              <p className="text-sm text-slate-700 leading-relaxed">{example.approach}</p>
+              <p className="text-sm font-semibold text-ink mb-1.5">The situation</p>
+              <p className="text-base sm:text-sm text-slate-600 leading-relaxed mb-5">{example.situation}</p>
+              <p className="text-sm font-semibold text-ink mb-1.5">A practical approach</p>
+              <p className="text-base sm:text-sm text-slate-700 leading-relaxed">{example.approach}</p>
               <p className="mt-auto pt-5 text-xs text-slate-500">Illustrative example</p>
             </Reveal>
           ))}

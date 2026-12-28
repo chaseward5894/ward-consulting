@@ -9,7 +9,7 @@ const styles: Record<VideoKind, string> = {
 
 export default function VideoKindBadge({ kind }: { kind: VideoKind }) {
   return (
-    <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold ${styles[kind]}`}>
+    <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ${styles[kind]}`}>
       {kind}
     </span>
   );

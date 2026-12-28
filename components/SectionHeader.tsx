@@ -1,11 +1,11 @@
+// Heading block for homepage sections. No small uppercase label above the heading:
+// the heading itself says what the section is.
 export default function SectionHeader({
-  eyebrow,
   title,
   intro,
   align = "left",
   dark = false,
 }: {
-  eyebrow: string;
   title: string;
   intro?: React.ReactNode;
   align?: "left" | "center";
@@ -14,13 +14,6 @@ export default function SectionHeader({
   const centered = align === "center";
   return (
     <div className={`mb-12 sm:mb-14 max-w-2xl ${centered ? "mx-auto text-center" : ""}`}>
-      <p
-        className={`text-xs font-semibold uppercase tracking-[0.16em] mb-4 ${
-          dark ? "text-blue-300" : "text-accent"
-        }`}
-      >
-        {eyebrow}
-      </p>
       <h2
         className={`text-3xl sm:text-4xl font-semibold tracking-tight leading-tight mb-4 ${
           dark ? "text-white" : "text-ink"

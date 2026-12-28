@@ -33,8 +33,9 @@ function reply(body: Record<string, unknown>, status: number) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
-function badRequest(error: string) {
-  return reply({ error }, 400);
+// `field` lets the form show the message next to the field it's about
+function badRequest(error: string, field?: string) {
+  return reply(field ? { error, field } : { error }, 400);
 }
 
 function tooManyRequests() {
@@ -94,17 +95,23 @@ export async function POST(req: NextRequest) {
       body[key] = typeof value === "string" ? sanitize(value, key === "problem" || key === "repeatTask") : "";
     }
 
-    const { name, businessName, email, businessType, problem } = body;
-    if (!name || !businessName || !email || !businessType || !problem) {
-      return badRequest("Missing required fields");
+    // Business type is optional; older copies of the form may still send one
+    const { name, businessName, email, problem } = body;
+    const missing = (["problem", "name", "businessName", "email"] as const).find((k) => !body[k]);
+    if (!name || !businessName || !email || !problem) {
+      return badRequest("Please fill in this field", missing);
     }
     if (!EMAIL_PATTERN.test(email)) {
-      return badRequest("Invalid email address");
+      return badRequest("Please check this email address", "email");
     }
     for (const key of Object.keys(fieldLimits) as (keyof ContactFormData)[]) {
       if (body[key].length > fieldLimits[key]) {
-        return badRequest(`Field too long: ${key}`);
+        return badRequest(`This is longer than we can accept (${fieldLimits[key]} characters). Please shorten it`, key);
       }
+    }
+    // "smithelectric.com" is fine: add the https:// the visitor left off
+    if (body.website && !/^[a-z][a-z0-9+.-]*:/i.test(body.website)) {
+      body.website = `https://${body.website}`;
     }
     // Older cached copies of the form send the previous labels, or none at all
     if (!body.serviceInterest) {
@@ -112,7 +119,7 @@ export async function POST(req: NextRequest) {
     } else if (legacyServiceInterests[body.serviceInterest]) {
       body.serviceInterest = legacyServiceInterests[body.serviceInterest];
     } else if (!(serviceInterests as readonly string[]).includes(body.serviceInterest)) {
-      return badRequest("Invalid service selection");
+      return badRequest("Please pick one of the options", "serviceInterest");
     }
 
     // Double clicks, retries and replays of an already-accepted submission send nothing new
@@ -170,7 +177,7 @@ export async function POST(req: NextRequest) {
             <tr><td style="padding: 8px 0; color: #64748b; width: 140px;">Help Needed</td><td style="padding: 8px 0; color: #0f172a; font-weight: 600;">${safe.serviceInterest}</td></tr>
             <tr><td style="padding: 8px 0; color: #64748b;">Name</td><td style="padding: 8px 0; color: #0f172a; font-weight: 600;">${safe.name}</td></tr>
             <tr><td style="padding: 8px 0; color: #64748b;">Business</td><td style="padding: 8px 0; color: #0f172a; font-weight: 600;">${safe.businessName}</td></tr>
-            <tr><td style="padding: 8px 0; color: #64748b;">Business Type</td><td style="padding: 8px 0; color: #0f172a;">${safe.businessType}</td></tr>
+            <tr><td style="padding: 8px 0; color: #64748b;">Business Type</td><td style="padding: 8px 0; color: #0f172a;">${safe.businessType || "—"}</td></tr>
             <tr><td style="padding: 8px 0; color: #64748b;">Email</td><td style="padding: 8px 0;"><a href="mailto:${safe.email}" style="color: #1d4ed8;">${safe.email}</a></td></tr>
             <tr><td style="padding: 8px 0; color: #64748b;">Phone</td><td style="padding: 8px 0; color: #0f172a;">${safe.phone || "—"}</td></tr>
             <tr><td style="padding: 8px 0; color: #64748b;">Website</td><td style="padding: 8px 0;">${websiteCell}</td></tr>

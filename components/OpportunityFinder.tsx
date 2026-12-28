@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import BookCall from "@/components/BookCall";
+import { FieldError } from "@/components/Contact";
 import {
   type Answers,
   type QuestionId,
@@ -39,10 +40,38 @@ function IndustryFromLink({ onIndustry }: { onIndustry: (id: string) => void }) 
 
 const optionClass = (selected: boolean) =>
   `w-full text-left border rounded-xl px-4 py-3.5 text-base sm:text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-    selected ? "border-accent bg-accent-soft text-ink" : "border-slate-300 bg-surface text-slate-800 hover:border-slate-400"
+    selected ? "border-accent bg-accent-soft text-ink" : "border-line-strong bg-surface text-slate-800 hover:border-slate-600"
   }`;
 const inputClass =
-  "w-full bg-surface border border-slate-300 rounded-xl px-4 py-3 text-base sm:text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent";
+  "w-full bg-surface border border-line-strong rounded-xl px-4 py-3 text-base sm:text-sm text-ink placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent aria-[invalid=true]:border-red-700";
+
+// Short names for each question, used in the "Your answers" list on the result
+function shortLabel(q: QuestionId, a: Answers) {
+  const labels: Record<QuestionId, string> = {
+    industry: "Business",
+    size: "Team size",
+    task: "Biggest task",
+    hours: a.task === "calls" ? "Can't get to the phone" : "Time each week",
+    software: "Software",
+    obstacle: "What's stopped you",
+    timeline: "Timeline",
+  };
+  return labels[q];
+}
+
+function answerText(q: QuestionId, a: Answers) {
+  const opts = optionsFor(q, a);
+  if (q === "software") return a.software.map((id) => opts.find((o) => o.id === id)?.label).filter(Boolean).join(", ") || "None of these";
+  return opts.find((o) => o.id === a[q])?.label || (q === "timeline" ? "Skipped" : "Not answered");
+}
+
+// The first question that still needs an answer (after an earlier answer changed what's allowed), or -1
+function firstUnanswered(a: Answers) {
+  return questionOrder.findIndex((q) => {
+    if (q === "software" || q === "timeline") return false;
+    return !optionsFor(q, a).some((o) => o.id === a[q]);
+  });
+}
 
 type Intro = { title: string; text: string; badges: string[] };
 
@@ -61,12 +90,17 @@ export default function OpportunityFinder({
   const [answers, setAnswers] = useState<Answers>({ ...emptyAnswers, industry: initialIndustry });
   const [step, setStep] = useState(initialIndustry ? 1 : 0);
   const [done, setDone] = useState(false);
+  // Changing one answer from the result goes back to the result, not through every later question
+  const [editing, setEditing] = useState(false);
+  // The industry the page started with (an industry page or ?industry= link); "Start over" keeps it
+  const preset = useRef(initialIndustry);
   const started = useRef(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const firstRender = useRef(true);
 
   const presetIndustry = useCallback((id: string) => {
+    preset.current = id;
     setAnswers((prev) => (prev.industry ? prev : { ...prev, industry: id }));
     setStep((s) => (s === 0 ? 1 : s));
   }, []);
@@ -88,23 +122,36 @@ export default function OpportunityFinder({
 
   const q: QuestionId = questionOrder[step];
 
-  function set(id: QuestionId, value: string) {
+  function set(id: QuestionId, value: string): Answers {
     if (!started.current) {
       started.current = true;
       track("finder_start", { finder_location: location });
     }
-    setAnswers((prev) => {
-      const next = { ...prev, [id]: value } as Answers;
-      // Earlier answers change which later options exist
-      if (id === "industry" && !tasksFor(value).some((t) => t.id === prev.task)) next.task = "";
-      if (id === "task" && (value === "calls") !== (prev.task === "calls")) next.hours = "";
-      return next;
-    });
+    const prev = answers;
+    const next = { ...prev, [id]: value } as Answers;
+    // Earlier answers change which later options exist
+    if (id === "industry" && !tasksFor(value).some((t) => t.id === prev.task)) next.task = "";
+    if (id === "task" && (value === "calls") !== (prev.task === "calls")) next.hours = "";
+    setAnswers(next);
+    return next;
+  }
+
+  // After an answer: the next question, or, when changing an answer from the result, straight back to it
+  function goOn(next: Answers) {
+    if (editing) {
+      const missing = firstUnanswered(next);
+      if (missing === -1) {
+        setEditing(false);
+        finish();
+      } else setStep(missing);
+      return;
+    }
+    if (step < questionOrder.length - 1) setStep(step + 1);
+    else finish();
   }
 
   function advance() {
-    if (step < questionOrder.length - 1) setStep(step + 1);
-    else finish();
+    goOn(answers);
   }
 
   // finder_complete is sent once, by the effect below, when the result first appears
@@ -113,15 +160,45 @@ export default function OpportunityFinder({
   }
 
   function choose(id: QuestionId, value: string) {
-    set(id, value);
+    const next = set(id, value);
     // Let the selected state show before the next question appears
-    window.setTimeout(() => {
-      if (step < questionOrder.length - 1) setStep(step + 1);
-      else finish();
-    }, 140);
+    window.setTimeout(() => goOn(next), 140);
   }
 
   const reported = useRef(false);
+
+  // Keep progress for this browser tab, so a refresh doesn't wipe it
+  const storageKey = `finder:${location}`;
+  const restored = useRef(false);
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(storageKey) || "null");
+      if (saved && saved.answers && typeof saved.step === "number" && saved.step >= 0 && saved.step < questionOrder.length) {
+        const a = { ...emptyAnswers, ...saved.answers, software: Array.isArray(saved.answers.software) ? saved.answers.software : [] } as Answers;
+        const showResult = !!saved.done && firstUnanswered(a) === -1;
+        if (saved.step !== step || showResult !== done) firstRender.current = true; // don't jump the page on restore
+        if (showResult) reported.current = true; // already counted as complete
+        if (a.industry || saved.step > 0) started.current = true;
+        setAnswers(a);
+        setStep(saved.step);
+        setDone(showResult);
+      }
+    } catch {
+      // Storage blocked or a bad value: start fresh
+    }
+    restored.current = true;
+    // Runs once, on mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    if (!restored.current) return;
+    try {
+      sessionStorage.setItem(storageKey, JSON.stringify({ answers, step, done }));
+    } catch {
+      // Storage full or blocked: progress just won't survive a refresh
+    }
+  }, [answers, step, done, storageKey]);
+
   useEffect(() => {
     if (done && !reported.current) {
       reported.current = true;
@@ -131,16 +208,23 @@ export default function OpportunityFinder({
   }, [done, answers, location]);
 
   function restart() {
-    setAnswers({ ...emptyAnswers });
-    setStep(0);
+    setAnswers({ ...emptyAnswers, industry: preset.current });
+    setStep(preset.current ? 1 : 0);
     setDone(false);
+    setEditing(false);
     reported.current = false;
+  }
+
+  function edit(index: number) {
+    setEditing(true);
+    setDone(false);
+    setStep(index);
   }
 
   if (done) {
     return (
-      <div ref={box}>
-        <Result answers={answers} onRestart={restart} onBack={() => setDone(false)} headingRef={heading} location={location} />
+      <div ref={box} data-finder-result="">
+        <Result answers={answers} onRestart={restart} onEdit={edit} headingRef={heading} location={location} />
       </div>
     );
   }
@@ -155,7 +239,7 @@ export default function OpportunityFinder({
         <IndustryFromLink onIndustry={presetIndustry} />
       </Suspense>
 
-      {intro && (
+      {intro && step === 0 && !editing && (
         <div className="mb-4 pb-4 sm:mb-6 sm:pb-6 border-b border-slate-200">
           <p className="text-lg sm:text-2xl font-semibold tracking-tight text-ink">{intro.title}</p>
           <p className="mt-1.5 sm:mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">{intro.text}</p>
@@ -174,10 +258,23 @@ export default function OpportunityFinder({
         <p className="text-sm text-slate-500" aria-live="polite">
           Question {step + 1} of {total}
         </p>
-        {step > 0 && (
-          <button type="button" onClick={() => setStep(step - 1)} className="text-sm font-medium text-slate-600 hover:text-ink underline underline-offset-4">
-            Back
+        {editing ? (
+          <button
+            type="button"
+            onClick={() => {
+              setEditing(false);
+              if (firstUnanswered(answers) === -1) setDone(true);
+            }}
+            className="inline-flex items-center min-h-11 -my-3 px-2 -mr-2 text-sm font-medium text-slate-600 hover:text-ink underline underline-offset-4"
+          >
+            Back to my result
           </button>
+        ) : (
+          step > 0 && (
+            <button type="button" onClick={() => setStep(step - 1)} className="inline-flex items-center justify-center min-h-11 min-w-11 -my-3 px-2 -mr-2 text-sm font-medium text-slate-600 hover:text-ink underline underline-offset-4">
+              Back
+            </button>
+          )
         )}
       </div>
       <div className="h-1.5 rounded-full bg-slate-100 mb-5 sm:mb-8" aria-hidden="true">
@@ -228,7 +325,7 @@ export default function OpportunityFinder({
             })}
           </div>
           <button type="button" onClick={advance} className="mt-6 w-full sm:w-auto bg-ink hover:bg-slate-800 text-white font-semibold px-7 py-3.5 rounded-xl text-base transition-colors">
-            {answers.software.length ? "Continue" : "None of these, continue"}
+            {editing ? "Back to my result" : answers.software.length ? "Continue" : "None of these, continue"}
           </button>
         </>
       ) : (
@@ -242,7 +339,7 @@ export default function OpportunityFinder({
             ))}
           </div>
           {q === "timeline" && (
-            <button type="button" onClick={() => { set("timeline", ""); setDone(true); }} className="mt-5 text-sm font-medium text-slate-600 hover:text-ink underline underline-offset-4">
+            <button type="button" onClick={() => { set("timeline", ""); setEditing(false); setDone(true); }} className="mt-3 inline-flex items-center min-h-11 text-sm font-medium text-slate-600 hover:text-ink underline underline-offset-4">
               Skip and see my result
             </button>
           )}
@@ -261,7 +358,7 @@ export default function OpportunityFinder({
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="border-t border-slate-200 pt-6">
-      <h3 className="text-sm font-semibold uppercase tracking-[0.12em] text-slate-500 mb-3">{title}</h3>
+      <h3 className="text-base font-semibold text-ink mb-3">{title}</h3>
       {children}
     </div>
   );
@@ -283,13 +380,13 @@ function Bullets({ items }: { items: string[] }) {
 function Result({
   answers,
   onRestart,
-  onBack,
+  onEdit,
   headingRef,
   location,
 }: {
   answers: Answers;
   onRestart: () => void;
-  onBack: () => void;
+  onEdit: (index: number) => void;
   headingRef: React.RefObject<HTMLHeadingElement | null>;
   location: string;
 }) {
@@ -300,11 +397,19 @@ function Result({
     <div className="space-y-6">
       <div className="bg-surface border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-3">Your result</p>
+          <p className="text-sm font-semibold text-accent mb-2">Your result</p>
           <h2 ref={headingRef} tabIndex={-1} className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink leading-tight focus:outline-none">
             {r.opportunityTitle}
           </h2>
           <p className="mt-4 text-lg text-slate-700 leading-relaxed">{r.problem}</p>
+          <div className="mt-5 flex flex-col sm:flex-row sm:items-center gap-x-5 gap-y-2">
+            <BookCall
+              where={`finder_result_top_${location}`}
+              fallback
+              className="inline-flex items-center justify-center gap-2 bg-ink hover:bg-slate-800 text-white font-semibold px-6 py-3.5 rounded-xl text-base sm:text-sm text-center transition-colors"
+            />
+            <p className="text-sm text-slate-600">Free, 15 minutes, no obligation. The details are below.</p>
+          </div>
         </div>
 
         <Section title="How it could work">
@@ -360,8 +465,8 @@ function Result({
           <p className="text-sm font-semibold text-ink mb-1">Suggested first step</p>
           <p className="text-slate-700 leading-relaxed">{r.firstStep}</p>
           <div className="mt-5 flex flex-col sm:flex-row gap-3">
-            <BookCall where={`finder_result_${location}`} className="bg-ink hover:bg-slate-800 text-white font-semibold px-6 py-3.5 rounded-xl text-sm text-center transition-colors" />
-            <Link href={r.service.href} className="bg-surface hover:bg-paper text-ink font-semibold px-6 py-3.5 rounded-xl text-sm text-center border border-slate-300 transition-colors">
+            <BookCall where={`finder_result_${location}`} fallback className="inline-flex items-center justify-center gap-2 bg-ink hover:bg-slate-800 text-white font-semibold px-6 py-3.5 rounded-xl text-sm text-center transition-colors" />
+            <Link href={r.service.href} className="bg-surface hover:bg-paper text-ink font-semibold px-6 py-3.5 rounded-xl text-sm text-center border border-line-strong transition-colors">
               About {r.service.name}
             </Link>
           </div>
@@ -372,14 +477,31 @@ function Result({
           Whether it fits, and what it would cost, depends on details we&apos;d confirm together.
         </p>
 
-        <div className="flex flex-wrap gap-x-6 gap-y-2">
-          <button type="button" onClick={onBack} className="text-sm font-medium text-slate-600 hover:text-ink underline underline-offset-4">
-            Change an answer
-          </button>
-          <button type="button" onClick={onRestart} className="text-sm font-medium text-slate-600 hover:text-ink underline underline-offset-4">
-            Start over with a different task
-          </button>
-        </div>
+        <details className="border-t border-slate-200 pt-4">
+          <summary className="cursor-pointer min-h-11 py-2.5 text-sm font-semibold text-ink hover:text-accent">
+            Your answers (change any of them)
+          </summary>
+          <dl className="mt-2 divide-y divide-slate-200">
+            {questionOrder.map((q, i) => (
+              <div key={q} className="flex items-center justify-between gap-4 py-2">
+                <div className="min-w-0">
+                  <dt className="text-sm text-slate-500">{shortLabel(q, answers)}</dt>
+                  <dd className="text-sm text-ink">{answerText(q, answers)}</dd>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onEdit(i)}
+                  className="flex-shrink-0 inline-flex items-center min-h-11 px-2 text-sm font-medium text-accent hover:text-ink underline underline-offset-4"
+                >
+                  Change<span className="sr-only"> {shortLabel(q, answers).toLowerCase()}</span>
+                </button>
+              </div>
+            ))}
+          </dl>
+        </details>
+        <button type="button" onClick={onRestart} className="inline-flex items-center min-h-11 text-sm font-medium text-slate-600 hover:text-ink underline underline-offset-4">
+          Start over with a different task
+        </button>
       </div>
 
       <SendResult answers={answers} location={location} />
@@ -387,13 +509,18 @@ function Result({
   );
 }
 
+type SendField = "name" | "businessName" | "email" | "phone" | "notes";
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 function SendResult({ answers, location }: { answers: Answers; location: string }) {
   const [form, setForm] = useState({ name: "", businessName: "", email: "", phone: "", notes: "" });
   const [followUp, setFollowUp] = useState(false);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<SendField, string>>>({});
   const [sentFollowUp, setSentFollowUp] = useState(false);
   const [confirmationSent, setConfirmationSent] = useState(true);
+  const formRef = useRef<HTMLFormElement>(null);
   const fax = useRef<HTMLInputElement>(null);
   const startedAt = useRef(0);
   const submissionId = useRef("");
@@ -403,12 +530,32 @@ function SendResult({ answers, location }: { answers: Answers; location: string 
     submissionId.current = newId();
   }, []);
 
-  const change = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setForm((p) => ({ ...p, [e.target.name]: e.target.value }));
+  const change = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const name = e.target.name as SendField;
+    setForm((p) => ({ ...p, [name]: e.target.value }));
+    if (fieldErrors[name]) setFieldErrors((p) => ({ ...p, [name]: undefined }));
+  };
+
+  function showErrors(errors: Partial<Record<SendField, string>>) {
+    setFieldErrors(errors);
+    const first = (["email", "name", "businessName", "phone", "notes"] as SendField[]).find((k) => errors[k]);
+    if (first) formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+  }
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    setStatus("loading");
     setError("");
+    // Only the email is needed for a copy; asking us to follow up also needs a name and business
+    const errors: Partial<Record<SendField, string>> = {};
+    if (!form.email.trim()) errors.email = "Please add the email address to send it to.";
+    else if (!EMAIL_PATTERN.test(form.email.trim())) errors.email = "That email address doesn't look right. Please check it.";
+    if (followUp && !form.name.trim()) errors.name = "Please add your name so we know who to ask for.";
+    if (followUp && !form.businessName.trim()) errors.businessName = "Please add your business name.";
+    if (Object.keys(errors).length) {
+      showErrors(errors);
+      return;
+    }
+    setStatus("loading");
     try {
       const res = await fetch("/api/finder", {
         method: "POST",
@@ -417,7 +564,14 @@ function SendResult({ answers, location }: { answers: Answers; location: string 
       });
       const data = await res.json().catch(() => null);
       if (!res.ok) {
-        if (data?.error) setError(data.error);
+        // A problem with one field goes next to it; anything else gets a plain message, never raw server text
+        if (res.status === 400 && data?.field && ["name", "businessName", "email", "phone", "notes"].includes(data.field)) {
+          setStatus("idle");
+          showErrors({ [data.field]: `${data.error}.` });
+          return;
+        }
+        if (res.status === 400 && data?.error === "Please go back and check your answers") setError("Something in your answers didn't come through. Please use \"Your answers\" above to check them, then try again.");
+        else if (res.status === 429 && data?.error) setError(data.error);
         throw new Error("failed");
       }
       setConfirmationSent(data?.confirmationSent !== false);
@@ -436,6 +590,11 @@ function SendResult({ answers, location }: { answers: Answers; location: string 
     }
   }
 
+  const describe = (name: SendField) => ({
+    "aria-invalid": fieldErrors[name] ? true : undefined,
+    "aria-describedby": fieldErrors[name] ? `f-${name}-error` : undefined,
+  });
+
   if (status === "success") {
     return (
       <div role="status" className="bg-paper border border-slate-200 rounded-2xl p-8 text-center">
@@ -450,42 +609,65 @@ function SendResult({ answers, location }: { answers: Answers; location: string 
     );
   }
 
+  const optional = <span className="font-normal text-slate-500">(optional)</span>;
+  const required = (
+    <span className="text-red-700" aria-hidden="true">
+      {" "}*
+    </span>
+  );
+
   return (
-    <form onSubmit={submit} className="relative bg-paper border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-5">
+    <form ref={formRef} onSubmit={submit} noValidate className="relative bg-paper border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-5">
       <div>
         <h3 className="text-lg font-semibold text-ink">Email me a copy of this result</h3>
-        <p className="mt-1 text-sm text-slate-600">Optional. Useful if you want to share it or come back to it.</p>
-      </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label htmlFor="f-name" className="block text-sm font-medium text-slate-700 mb-1.5">Your name</label>
-          <input id="f-name" name="name" required autoComplete="name" maxLength={120} value={form.name} onChange={change} className={inputClass} />
-        </div>
-        <div>
-          <label htmlFor="f-business" className="block text-sm font-medium text-slate-700 mb-1.5">Business name</label>
-          <input id="f-business" name="businessName" required autoComplete="organization" maxLength={160} value={form.businessName} onChange={change} className={inputClass} />
-        </div>
-        <div>
-          <label htmlFor="f-email" className="block text-sm font-medium text-slate-700 mb-1.5">Email</label>
-          <input id="f-email" name="email" type="email" required autoComplete="email" maxLength={254} value={form.email} onChange={change} className={inputClass} />
-        </div>
-        <div>
-          <label htmlFor="f-phone" className="block text-sm font-medium text-slate-700 mb-1.5">
-            Phone <span className="font-normal text-slate-500">(optional)</span>
-          </label>
-          <input id="f-phone" name="phone" type="tel" autoComplete="tel" maxLength={40} value={form.phone} onChange={change} className={inputClass} />
-        </div>
+        <p className="mt-1 text-sm text-slate-600">Optional. Just your email is enough. Useful if you want to share it or come back to it.</p>
       </div>
       <div>
-        <label htmlFor="f-notes" className="block text-sm font-medium text-slate-700 mb-1.5">
-          Anything else we should know? <span className="font-normal text-slate-500">(optional)</span>
+        <label htmlFor="f-email" className="block text-sm font-medium text-slate-700 mb-1.5">
+          Email
+          {required}
         </label>
-        <textarea id="f-notes" name="notes" rows={2} maxLength={1000} value={form.notes} onChange={change} className={`${inputClass} resize-y`} />
+        <input id="f-email" name="email" type="email" inputMode="email" autoComplete="email" maxLength={254} value={form.email} onChange={change} {...describe("email")} className={inputClass} />
+        <FieldError id="f-email-error" message={fieldErrors.email} />
       </div>
       <label className="flex items-start gap-3 text-sm text-slate-700 cursor-pointer">
         <input type="checkbox" checked={followUp} onChange={(e) => setFollowUp(e.target.checked)} className="mt-0.5 w-4 h-4 accent-[var(--color-accent)]" />
         <span>Yes, Ward Consulting can contact me about a free consultation on this. (Leave unticked to just get the email.)</span>
       </label>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label htmlFor="f-name" className="block text-sm font-medium text-slate-700 mb-1.5">
+            Your name {followUp ? required : optional}
+          </label>
+          <input id="f-name" name="name" autoComplete="name" maxLength={120} value={form.name} onChange={change} {...describe("name")} className={inputClass} />
+          <FieldError id="f-name-error" message={fieldErrors.name} />
+        </div>
+        <div>
+          <label htmlFor="f-business" className="block text-sm font-medium text-slate-700 mb-1.5">
+            Business name {followUp ? required : optional}
+          </label>
+          <input id="f-business" name="businessName" autoComplete="organization" maxLength={160} value={form.businessName} onChange={change} {...describe("businessName")} className={inputClass} />
+          <FieldError id="f-businessName-error" message={fieldErrors.businessName} />
+        </div>
+        {followUp && (
+          <div>
+            <label htmlFor="f-phone" className="block text-sm font-medium text-slate-700 mb-1.5">
+              Phone {optional}
+            </label>
+            <input id="f-phone" name="phone" type="tel" autoComplete="tel" maxLength={40} value={form.phone} onChange={change} {...describe("phone")} className={inputClass} />
+            <FieldError id="f-phone-error" message={fieldErrors.phone} />
+          </div>
+        )}
+      </div>
+      {followUp && (
+        <div>
+          <label htmlFor="f-notes" className="block text-sm font-medium text-slate-700 mb-1.5">
+            Anything else we should know? {optional}
+          </label>
+          <textarea id="f-notes" name="notes" rows={2} maxLength={1000} value={form.notes} onChange={change} {...describe("notes")} className={`${inputClass} resize-y`} />
+          <FieldError id="f-notes-error" message={fieldErrors.notes} />
+        </div>
+      )}
 
       <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
         <label htmlFor="f-fax">Fax number</label>
@@ -493,12 +675,14 @@ function SendResult({ answers, location }: { answers: Answers; location: string 
       </div>
 
       <div aria-live="polite">
-        {status === "error" && <p className="text-sm text-red-600">{error || "Something went wrong. Please try again, or call or email us directly."}</p>}
+        {status === "error" && (
+          <FieldError id="f-form-error" message={error || "Something went wrong on our end, and the email wasn't sent. Please try again, or call (615) 663-9319."} />
+        )}
       </div>
       <button type="submit" disabled={status === "loading"} className="w-full sm:w-auto bg-ink hover:bg-slate-800 disabled:bg-slate-500 text-white font-semibold px-7 py-3.5 rounded-xl text-base transition-colors">
         {status === "loading" ? "Sending..." : followUp ? "Email my result and request a call" : "Email my result"}
       </button>
-      <p className="text-xs text-slate-500">
+      <p className="text-sm text-slate-600">
         We use this only to send your result{followUp ? " and follow up as you asked" : ""}. No mailing list, no spam. See our{" "}
         <Link href="/privacy" className="underline underline-offset-2 hover:text-ink">privacy policy</Link>.
       </p>

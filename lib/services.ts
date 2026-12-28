@@ -71,7 +71,7 @@ export const aiService: Service = {
 export const receptionistService: Service = {
   id: "ai-receptionist",
   name: "AI Phone Receptionist",
-  outcome: "Stop missing potential customers just because no one could answer the phone.",
+  outcome: "Callers get a helpful answer even when no one can get to the phone.",
   highlights: [
     "Answers calls after hours or when you're busy",
     "Common questions, services and hours",
@@ -79,7 +79,7 @@ export const receptionistService: Service = {
     "Transfers to your team when needed",
   ],
   intro:
-    "Never let a missed call become a missed opportunity. We help small businesses set up AI-powered phone receptionists that answer common questions, capture leads, and help manage appointments, even when your team is unavailable. It's a newer service for us, so every setup is scoped in a free consultation and tested with you before it takes a real call.",
+    "If calls come in while you're on a job or after hours, an AI receptionist can cover them. We help small businesses set up AI-powered phone receptionists that answer common questions, capture leads, and help manage appointments, even when your team is unavailable. It's a newer service for us, so every setup is scoped in a free consultation and tested with you before it takes a real call.",
   details: [
     {
       title: "Answering calls and common questions",

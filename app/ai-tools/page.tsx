@@ -32,10 +32,9 @@ export default function AIToolsPage() {
   return (
     <>
       <Navbar />
-      <main>
+      <main id="main" tabIndex={-1} className="focus:outline-none">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd([{ name: "AI Tools", path: "/ai-tools" }])) }} />
         <PageIntro
-          eyebrow="AI tools, plugins & integrations"
           title="The right AI tools, connected to the software you already use"
           intro="AI tools get more capable every month. We help you work out which ones are worth it for your business, set them up securely, connect them to your existing software, and train your team to use them well."
         >
@@ -45,7 +44,7 @@ export default function AIToolsPage() {
             </div>
             <div className="lg:col-span-5">
               <VideoKindBadge kind={aiVideo.kind} />
-              <p className="mt-3 text-sm text-slate-600 leading-relaxed">{aiVideo.whatIsReal}</p>
+              <p className="mt-3 text-base sm:text-sm text-slate-600 leading-relaxed">{aiVideo.whatIsReal}</p>
             </div>
           </div>
         </PageIntro>

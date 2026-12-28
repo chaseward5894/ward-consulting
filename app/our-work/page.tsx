@@ -9,6 +9,7 @@ import VideoKindBadge from "@/components/VideoKindBadge";
 import LeadSystem from "@/components/LeadSystem";
 import CrmShowcase from "@/components/CrmShowcase";
 import CtaBand from "@/components/CtaBand";
+import BookCall from "@/components/BookCall";
 import { videos, type VideoKind } from "@/lib/videos";
 
 export const metadata: Metadata = {
@@ -37,10 +38,9 @@ export default function OurWorkPage() {
   return (
     <>
       <Navbar />
-      <main>
+      <main id="main" tabIndex={-1} className="focus:outline-none">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd([{ name: "Our Work", path: "/our-work" }])) }} />
         <PageIntro
-          eyebrow="Our work"
           title="See AI and automation working"
           intro="Short videos, each under a minute, with sound and on-screen captions. Every one is labeled, so you always know what's a real, running system and what's an illustration."
         >
@@ -50,7 +50,7 @@ export default function OurWorkPage() {
                 <dt>
                   <VideoKindBadge kind={label.kind} />
                 </dt>
-                <dd className="mt-2 text-sm text-slate-600 leading-relaxed">{label.meaning}</dd>
+                <dd className="mt-2 text-base sm:text-sm text-slate-600 leading-relaxed">{label.meaning}</dd>
               </div>
             ))}
           </dl>
@@ -77,24 +77,25 @@ export default function OurWorkPage() {
                 </h2>
                 <p className="mt-3 text-slate-600 leading-relaxed">{video.summary}</p>
                 <div className="mt-5 rounded-xl border border-slate-200 bg-paper/60 p-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500 mb-1.5">What you&apos;re seeing</p>
-                  <p className="text-sm text-slate-600 leading-relaxed">{video.whatIsReal}</p>
+                  <p className="text-sm font-semibold text-ink mb-1.5">What you&apos;re seeing</p>
+                  <p className="text-base sm:text-sm text-slate-600 leading-relaxed">{video.whatIsReal}</p>
                 </div>
                 <details className="mt-4 group">
-                  <summary className="cursor-pointer py-1 text-sm font-semibold text-ink hover:text-accent">Read the transcript</summary>
-                  <div className="mt-2 space-y-2 text-sm text-slate-600 leading-relaxed">
+                  <summary className="cursor-pointer py-3 sm:py-1 text-sm font-semibold text-ink hover:text-accent">Read the transcript</summary>
+                  <div className="mt-2 space-y-2 text-base sm:text-sm text-slate-600 leading-relaxed">
                     {video.transcript.map((line) => (
                       <p key={line}>{line}</p>
                     ))}
                   </div>
                 </details>
                 <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
-                  <Link href={video.service.href} className="py-1 text-sm font-semibold text-accent hover:text-ink">
+                  <Link href={video.service.href} className="tap py-1 text-sm font-semibold text-accent hover:text-ink">
                     {video.service.label} →
                   </Link>
-                  <Link href="/#contact" className="py-1 text-sm font-semibold text-ink underline underline-offset-4 hover:text-accent">
-                    Request a free consultation
-                  </Link>
+                  <BookCall
+                    where={`our_work_${video.id}`}
+                    className="tap inline-flex items-center gap-1.5 py-1 text-sm font-semibold text-ink underline underline-offset-4 hover:text-accent"
+                  />
                 </div>
               </div>
             </div>
@@ -114,7 +115,7 @@ export default function OurWorkPage() {
         </section>
 
         <p className="bg-paper px-4 sm:px-6 lg:px-8 pb-10 text-center text-xs text-slate-500">
-          Website footage was recorded in December 2026, before this site&apos;s latest layout update. Product names are trademarks of their respective owners.
+          Website footage was recorded in December 2026, so small details may differ from the live site. Product names are trademarks of their respective owners.
         </p>
 
         <CtaBand title="Want something like this for your business?" />

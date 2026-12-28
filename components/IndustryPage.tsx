@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import CtaBand from "@/components/CtaBand";
 import BookCall from "@/components/BookCall";
 import OpportunityFinder from "@/components/OpportunityFinder";
+import { primaryCta, secondaryCta } from "@/lib/cta";
 import type { Industry } from "@/lib/industries";
 import { ORG_ID, SITE_URL, breadcrumbJsonLd, jsonLdString } from "@/lib/schema";
 
@@ -29,11 +30,10 @@ export default function IndustryPage({ page }: { page: Industry }) {
   return (
     <>
       <Navbar />
-      <main>
+      <main id="main" tabIndex={-1} className="focus:outline-none">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
         <section className="pt-32 sm:pt-36 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 bg-paper">
           <div className="max-w-6xl mx-auto">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-5">{page.eyebrow}</p>
             <h1 className="max-w-4xl text-4xl sm:text-5xl font-semibold text-ink leading-[1.1] tracking-tight mb-6">{page.title}</h1>
             <p className="max-w-3xl text-lg text-slate-600 leading-relaxed">{page.intro}</p>
             <p className="max-w-3xl mt-4 text-sm text-slate-500 leading-relaxed">
@@ -41,13 +41,10 @@ export default function IndustryPage({ page }: { page: Industry }) {
               {page.whoFor}
             </p>
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
-              <a href="#finder" className="bg-ink hover:bg-slate-800 text-white font-semibold px-7 py-4 rounded-xl text-base text-center transition-colors">
+              <BookCall where={`industry_${tag}`} fallback className={primaryCta} />
+              <a href="#finder" className={secondaryCta}>
                 Find your first AI opportunity (2 minutes)
               </a>
-              <BookCall
-                where={`industry_${tag}`}
-                className="bg-surface hover:bg-paper text-ink font-semibold px-7 py-4 rounded-xl text-base text-center border border-slate-300 transition-colors"
-              />
             </div>
           </div>
         </section>
@@ -55,11 +52,11 @@ export default function IndustryPage({ page }: { page: Industry }) {
         <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-surface border-t border-slate-200" aria-labelledby="hours-title">
           <div className="max-w-6xl mx-auto">
             <h2 id="hours-title" className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink mb-8">Where the hours usually go</h2>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <ul className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 border-t border-slate-300">
               {page.processes.map((p) => (
-                <li key={p.title} className="rounded-2xl border border-slate-200 bg-paper p-6">
-                  <h3 className="text-base font-semibold text-ink mb-1.5">{p.title}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{p.text}</p>
+                <li key={p.title} className="grid grid-cols-1 sm:grid-cols-[11rem_1fr] gap-x-6 gap-y-1 py-5 border-b border-slate-200">
+                  <h3 className="text-base font-semibold text-ink">{p.title}</h3>
+                  <p className="text-base sm:text-sm text-slate-600 leading-relaxed">{p.text}</p>
                 </li>
               ))}
             </ul>
@@ -75,13 +72,13 @@ export default function IndustryPage({ page }: { page: Industry }) {
                 <li key={o.title} className="rounded-2xl border border-slate-200 bg-surface p-6 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8">
                   <div className="lg:col-span-4">
                     <h3 className="text-lg font-semibold text-ink">{o.title}</h3>
-                    <Link href={o.service.href} className="mt-2 inline-block text-sm font-semibold text-accent hover:text-ink">
+                    <Link href={o.service.href} className="tap mt-2 inline-block text-sm font-semibold text-accent hover:text-ink">
                       {o.service.label} →
                     </Link>
                   </div>
                   <div className="lg:col-span-8 space-y-3">
                     <p className="text-slate-700 leading-relaxed">{o.how}</p>
-                    <p className="text-sm text-slate-600 leading-relaxed">
+                    <p className="text-base sm:text-sm text-slate-600 leading-relaxed">
                       <span className="font-semibold text-slate-700">What it won&apos;t do: </span>
                       {o.limit}
                     </p>
@@ -115,7 +112,7 @@ export default function IndustryPage({ page }: { page: Industry }) {
                     </span>
                     <div>
                       <h3 className="font-semibold text-ink">{s.title}</h3>
-                      <p className="text-sm text-slate-600 leading-relaxed mt-0.5">{s.text}</p>
+                      <p className="text-base sm:text-sm text-slate-600 leading-relaxed mt-0.5">{s.text}</p>
                     </div>
                   </li>
                 ))}
@@ -127,15 +124,15 @@ export default function IndustryPage({ page }: { page: Industry }) {
         <section id="finder" className="scroll-mt-20 py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-paper border-t border-slate-200" aria-labelledby="finder-title">
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-3">Free · about 2 minutes</p>
-              <h2 id="finder-title" className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink mb-4">Find your first AI opportunity</h2>
+              <h2 id="finder-title" className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink mb-2">Find your first AI opportunity</h2>
+              <p className="text-sm font-medium text-accent mb-4">Free · about 2 minutes</p>
               <p className="text-slate-600 leading-relaxed">
                 A few questions about your business, and you&apos;ll see one practical place to start right away. No name or email needed to see it.
               </p>
               <ul className="mt-8 space-y-2">
                 {page.guides.map((g) => (
                   <li key={g.href}>
-                    <Link href={g.href} className="text-sm font-semibold text-accent hover:text-ink">
+                    <Link href={g.href} className="tap text-sm font-semibold text-accent hover:text-ink">
                       Guide: {g.label} →
                     </Link>
                   </li>

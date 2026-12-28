@@ -7,6 +7,8 @@
   --color-surface: #f9f7f2;
   /* Slightly darker than Tailwind's slate-500 so secondary text stays readable (4.5:1+) on the warmer background. */
   --color-slate-500: #5b6678;
+  /* Form field and option borders: at least 3:1 against both paper and surface (WCAG 1.4.11). */
+  --color-line-strong: #7a8597;
   --color-accent: #1d4ed8;
   --color-accent-soft: #eff4ff;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -21,6 +23,15 @@
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
+  }
+}
+
+/* Phone-size tap targets: links and small buttons get at least 44px of height to tap. */
+@media (max-width: 639px) {
+  .tap {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 }
 

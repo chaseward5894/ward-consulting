@@ -36,7 +36,6 @@ export default function ImplementationGap() {
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
           <div className="lg:col-span-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-4">The implementation gap</p>
             <h2 id="ai-implementation-title" className="text-3xl sm:text-4xl font-semibold tracking-tight leading-tight text-ink mb-5">
               Using AI isn&apos;t the same as putting AI to work.
             </h2>
@@ -88,10 +87,10 @@ export default function ImplementationGap() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {starters.map((s, i) => (
               <Reveal key={s.id} delay={i * 70} className="rounded-2xl border border-slate-200 bg-surface p-7 flex flex-col h-full">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-2">Starter project</p>
+                <p className="mb-3"><span className="inline-block rounded-full bg-accent-soft px-2.5 py-1 text-xs font-semibold text-accent">Starter project</span></p>
                 <h4 className="text-lg font-semibold text-ink">{s.name}</h4>
                 <p className="mt-1 text-sm font-medium text-slate-500">{s.who}</p>
-                <p className="mt-4 text-sm text-slate-700 leading-relaxed">{s.what}</p>
+                <p className="mt-4 text-base sm:text-sm text-slate-700 leading-relaxed">{s.what}</p>
                 <p className="mt-3 text-sm text-slate-500">{s.note}</p>
                 <Link
                   href={s.href}
@@ -106,6 +105,7 @@ export default function ImplementationGap() {
             Something bigger or different in mind? Every larger project is scoped and quoted individually.{" "}
             <BookCall
               where="implementation_gap"
+              icon={false}
               className="font-semibold text-accent underline underline-offset-4 hover:text-ink"
             />
             .

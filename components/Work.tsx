@@ -10,7 +10,6 @@ export default function Work() {
     <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-surface border-y border-slate-200" id="work">
       <div className="max-w-6xl mx-auto">
         <SectionHeader
-          eyebrow="See it in action"
           title="Don't just read about what AI and automation can do. See it working."
           intro="Short videos with sound, each under a minute. Every one is labeled so you know what's real and what's an example."
         />
@@ -25,14 +24,22 @@ export default function Work() {
             <p className="mt-2 text-slate-600 leading-relaxed">{featuredVideo.summary}</p>
             <Link
               href="/our-work"
-              className="mt-5 inline-block py-1 text-sm font-semibold text-ink underline underline-offset-4 hover:text-accent"
+              className="tap mt-5 inline-block py-1 text-sm font-semibold text-ink underline underline-offset-4 hover:text-accent"
             >
               All videos, with transcripts →
             </Link>
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* Phones get the overview only, plus a link: three more videos here made the homepage very long */}
+        <Link
+          href="/our-work"
+          className="md:hidden flex items-center justify-between gap-3 rounded-xl border border-line-strong bg-paper px-5 py-4 text-base font-semibold text-ink"
+        >
+          More videos: lead capture, AI integrations and websites
+          <span aria-hidden="true">→</span>
+        </Link>
+        <div className="hidden md:grid grid-cols-3 gap-6">
           {demoVideos.map((video, i) => (
             <Reveal key={video.id} delay={i * 70} className="flex flex-col">
               <VideoPlayer video={video} sizes="(min-width: 1152px) 368px, (min-width: 768px) 33vw, 100vw" />
@@ -40,7 +47,7 @@ export default function Work() {
                 <VideoKindBadge kind={video.kind} />
               </div>
               <h3 className="mt-2 text-base font-semibold text-ink">{video.shortTitle}</h3>
-              <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">{video.summary}</p>
+              <p className="mt-1.5 text-base sm:text-sm text-slate-600 leading-relaxed">{video.summary}</p>
               <Link
                 href={video.service.href}
                 className="mt-3 inline-block py-1 text-sm font-semibold text-accent hover:text-ink"

@@ -1,5 +1,7 @@
 import Reveal from "@/components/Reveal";
 import SectionHeader from "@/components/SectionHeader";
+import BookCall from "@/components/BookCall";
+import { primaryCtaOnDark } from "@/lib/cta";
 
 const steps = [
   {
@@ -27,8 +29,7 @@ export default function HowItWorks() {
       <div className="max-w-6xl mx-auto">
         <SectionHeader
           dark
-          eyebrow="How it works"
-          title="Business first. Technology second."
+          title="How it works: business first, technology second."
           intro="Three straightforward stages, and you know the scope and the price before anything starts."
         />
 
@@ -38,7 +39,7 @@ export default function HowItWorks() {
               <Reveal delay={i * 70} className="rounded-2xl border border-slate-700/80 bg-slate-900/40 p-7 h-full">
                 <p className="text-xs font-semibold text-blue-300 tabular-nums mb-3">Step {i + 1}</p>
                 <h3 className="text-lg font-semibold mb-2">{step.title}</h3>
-                <p className="text-sm text-slate-300 leading-relaxed">{step.description}</p>
+                <p className="text-base sm:text-sm text-slate-300 leading-relaxed">{step.description}</p>
               </Reveal>
             </li>
           ))}
@@ -55,12 +56,7 @@ export default function HowItWorks() {
               </li>
             ))}
           </ul>
-          <a
-            href="#contact"
-            className="flex-shrink-0 bg-surface hover:bg-paper text-ink font-semibold px-6 py-3 rounded-xl text-sm text-center transition-colors"
-          >
-            Request a Free Consultation
-          </a>
+          <BookCall where="how_it_works" fallback className={`flex-shrink-0 ${primaryCtaOnDark}`} />
         </Reveal>
       </div>
     </section>

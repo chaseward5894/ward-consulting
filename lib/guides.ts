@@ -1,6 +1,7 @@
 // Educational guides. Rules: every price or rule we cite links to its official source with the date we checked
 // it; worked examples show their assumptions; no Ward Consulting prices (every project is quoted after a free
 // call); no legal, tax or accounting advice; no results we haven't produced.
+// Links inside text: write [words](/path) for a page on this site; the guide page turns it into a link.
 
 export type Block =
   | { type: "p"; text: string }
@@ -246,7 +247,7 @@ export const guides: Guide[] = [
       {
         type: "ul",
         items: [
-          "Home and trade services: answering missed calls, replying to new inquiries, following up on quotes, review requests.",
+          "Home and trade services: covering calls you can't take, replying to new inquiries, following up on quotes, review requests.",
           "Professional offices: drafting routine replies and documents from approved templates, meeting summaries, online client intake.",
           "Appointment-based businesses: online booking with automatic reminders, answers to common questions.",
         ],
@@ -263,7 +264,7 @@ export const guides: Guide[] = [
       },
       {
         type: "note",
-        text: "Not sure which task wins? The AI Opportunity Finder asks seven questions and suggests one, with how it would work and what it would take. You see the result right away.",
+        text: "Not sure which task wins? The [AI Opportunity Finder](/ai-opportunity-finder) asks seven questions and suggests one, with how it would work and what it would take. You see the result right away.",
       },
     ],
     sources: [],
@@ -445,7 +446,7 @@ export const guides: Guide[] = [
       },
       {
         type: "note",
-        text: "Want these set up for your whole team, with instructions written for your business? That's what our ChatGPT and Claude setup and training covers. The first consultation is free.",
+        text: "Want these set up for your whole team, with instructions written for your business? That's what our [ChatGPT and Claude setup and training](/chatgpt-claude-training) covers. The first consultation is free.",
       },
     ],
     sources: [
@@ -799,7 +800,7 @@ export const guides: Guide[] = [
       },
       {
         type: "note",
-        text: "This guide is general information, not legal advice. If you'd like help choosing a plan, setting it up safely and writing simple rules for your team, that's part of our ChatGPT and Claude setup and training, and the first consultation is free. Ward Consulting isn't affiliated with OpenAI or Anthropic.",
+        text: "This guide is general information, not legal advice. If you'd like help choosing a plan, setting it up safely and writing simple rules for your team, that's part of our [ChatGPT and Claude setup and training](/chatgpt-claude-training), and the first consultation is free. Ward Consulting isn't affiliated with OpenAI or Anthropic.",
       },
     ],
     sources: [
@@ -850,7 +851,7 @@ export const guides: Guide[] = [
       { type: "h2", text: "Set it up once: a quotes project" },
       {
         type: "p",
-        text: `Both ChatGPT and Claude let you create a project: a workspace that keeps your files and instructions, so you don't have to paste them in every time. ChatGPT says Projects are available on all its plans, including free ones. Claude offers Projects on every plan, with free accounts limited to five (both checked ${CHECKED}). For business work, use a business plan, or at least switch off model training on a personal account. Our guide on whether it's safe to put business information in ChatGPT or Claude covers the settings.`,
+        text: `Both ChatGPT and Claude let you create a project: a workspace that keeps your files and instructions, so you don't have to paste them in every time. ChatGPT says Projects are available on all its plans, including free ones. Claude offers Projects on every plan, with free accounts limited to five (both checked ${CHECKED}). For business work, use a business plan, or at least switch off model training on a personal account. Our guide on [whether it's safe to put business information in ChatGPT or Claude](/guides/is-it-safe-to-use-chatgpt-claude-business) covers the settings.`,
       },
       {
         type: "ol",
@@ -903,7 +904,7 @@ export const guides: Guide[] = [
       { type: "h2", text: "Follow-ups" },
       {
         type: "p",
-        text: "A quote that goes quiet isn't always a no. Sometimes the customer just got busy. Ask the same project to draft a short, friendly follow-up message for three days later and another for a week later. You still decide when to send them. If follow-ups take a lot of your week, they're often a good first task to automate. Our guide to finding your first workflow worth automating explains how to pick one.",
+        text: "A quote that goes quiet isn't always a no. Sometimes the customer just got busy. Ask the same project to draft a short, friendly follow-up message for three days later and another for a week later. You still decide when to send them. If follow-ups take a lot of your week, they're often a good first task to automate. Our guide to [finding your first workflow worth automating](/guides/first-workflow-to-automate) explains how to pick one.",
       },
       { type: "h2", text: "Mistakes to avoid" },
       {
@@ -952,10 +953,10 @@ export const guides: Guide[] = [
         type: "ol",
         items: [
           "Job notes into clear summaries. A tech's shorthand (\"replaced cap, cleaned coil, 410A ok\") becomes a customer-friendly summary for the invoice or a follow-up email.",
-          "Quotes and estimates. Your notes become a clear, consistent quote using your prices and terms. Our guide on using ChatGPT to write quotes and estimates walks through it.",
+          "Quotes and estimates. Your notes become a clear, consistent quote using your prices and terms. Our guide on [using ChatGPT to write quotes and estimates](/guides/chatgpt-quotes-and-estimates) walks through it.",
           "Customer messages. Appointment confirmations, \"we're on the way\" texts, seasonal tune-up reminders and maintenance plan renewals, drafted in your voice.",
           "Reviews. Short, personal replies to Google reviews, and a friendly review request after a job goes well.",
-          "Calls, where it fits. AI phone receptionists can answer, take details and book or pass along requests. They suit some businesses better than others. Our guide on what an AI phone receptionist can actually do covers the trade-offs.",
+          "Calls, where it fits. AI phone receptionists can answer, take details and book or pass along requests. They suit some businesses better than others. Our guide on [what an AI phone receptionist can actually do](/guides/ai-phone-receptionist) covers the trade-offs.",
         ],
       },
       { type: "h2", text: "What to keep in human hands" },
@@ -986,7 +987,7 @@ export const guides: Guide[] = [
       },
       {
         type: "p",
-        text: "If your software doesn't cover a task, a business plan for ChatGPT or Claude usually can, using copy and paste to start. Our ChatGPT vs Claude guide compares the two for small businesses.",
+        text: "If your software doesn't cover a task, a business plan for ChatGPT or Claude usually can, using copy and paste to start. Our [ChatGPT vs Claude guide](/guides/chatgpt-vs-claude-small-business) compares the two for small businesses.",
       },
       { type: "h2", text: "A two-week starter plan" },
       {
@@ -1020,12 +1021,12 @@ export const guides: Guide[] = [
           "Trying to automate everything at once. One task that works beats five half-finished ones.",
           "Letting AI messages go straight to customers before you trust them.",
           "Buying a new tool before checking what your job software already includes.",
-          "Using personal accounts for customer information. Use a business plan, or switch off model training. Our guide on whether it's safe to put business information in ChatGPT or Claude shows how.",
+          "Using personal accounts for customer information. Use a business plan, or switch off model training. Our guide on [whether it's safe to put business information in ChatGPT or Claude](/guides/is-it-safe-to-use-chatgpt-claude-business) shows how.",
         ],
       },
       {
         type: "note",
-        text: "If you'd like help picking the right first task, switching on what your job software already does, or setting up ChatGPT or Claude for your office, the first consultation is free. We don't do the trade work, and we can't promise a particular result. Ward Consulting isn't affiliated with Housecall Pro, Jobber, ServiceTitan, OpenAI or Anthropic.",
+        text: "For the bigger picture, including what each idea won't do, see [AI for home service businesses](/ai-for-home-service-businesses). If you'd like help picking the right first task, switching on what your job software already does, or setting up ChatGPT or Claude for your office, the first consultation is free. We don't do the trade work, and we can't promise a particular result. Ward Consulting isn't affiliated with Housecall Pro, Jobber, ServiceTitan, OpenAI or Anthropic.",
       },
     ],
     sources: [
