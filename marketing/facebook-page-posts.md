@@ -4,7 +4,7 @@ Posted as the Ward Consulting Page only. Every post here was approved by the own
 
 ## Page post: ChatGPT or Claude? (Tue Jan 26, 2027, 11:30 AM CT)
 
-**Status:** approved 2026-12-24. Meta only schedules 29 days ahead, so the one-time task "schedule-fb-chatgpt-vs-claude" schedules it on Dec 28, 2026 (link post, no image, no boost).
+**Status:** approved 2026-12-24. Scheduled in Business Suite on 2026-12-28 for Jan 26, 2027, 11:30 AM CT (link post, caption checked word for word, no boost).
 
 > A question a lot of small business owners are asking: ChatGPT or Claude?
 >
