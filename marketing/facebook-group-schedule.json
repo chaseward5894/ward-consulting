@@ -35,12 +35,12 @@
     "franklin": {
       "name": "Franklin TN And Brentwood TN Small Businesses",
       "url": "https://www.facebook.com/groups/325677193154375/",
-      "joined": "not yet (join planned about 2026-12-28)"
+      "joined": "2026-12-28"
     },
     "nsbo": {
       "name": "Nashville Small Business Owners",
       "url": "https://www.facebook.com/groups/375634632792115/",
-      "joined": "not yet (join planned about 2026-12-28)",
+      "joined": "2026-12-28",
       "commentsOnly": true,
       "note": "Discussion/mentoring group, rule \"Live in Nashville, and be an entrepreneur\". Never post here; comments only, owner-approved, no links."
     },
@@ -223,8 +223,7 @@
       "date": "2027-01-10",
       "group": "franklin",
       "post": "Post 1: Intro",
-      "status": "paused",
-      "note": "Waiting for the group join (planned about 2026-12-28); set to pending once joined."
+      "status": "pending"
     },
     {
       "date": "2027-01-11",
@@ -275,8 +274,7 @@
       "date": "2027-01-16",
       "group": "franklin",
       "post": "Post 2 (Tip 1)",
-      "status": "paused",
-      "note": "Waiting for the group join (planned about 2026-12-28); set to pending once joined."
+      "status": "pending"
     },
     {
       "date": "2027-01-17",
@@ -333,8 +331,7 @@
       "date": "2027-01-23",
       "group": "franklin",
       "post": "Post 3 (Tip 2)",
-      "status": "paused",
-      "note": "Waiting for the group join (planned about 2026-12-28); set to pending once joined."
+      "status": "pending"
     },
     {
       "date": "2027-01-24",
@@ -391,8 +388,7 @@
       "date": "2027-01-30",
       "group": "franklin",
       "post": "Post 4 (Tip 3)",
-      "status": "paused",
-      "note": "Waiting for the group join (planned about 2026-12-28); set to pending once joined."
+      "status": "pending"
     },
     {
       "date": "2027-01-31",
@@ -449,8 +445,7 @@
       "date": "2027-02-06",
       "group": "franklin",
       "post": "Post 5 (Tip 4)",
-      "status": "paused",
-      "note": "Waiting for the group join (planned about 2026-12-28); set to pending once joined."
+      "status": "pending"
     },
     {
       "date": "2027-02-07",
@@ -495,8 +490,7 @@
       "date": "2027-02-13",
       "group": "franklin",
       "post": "Post 7 (Tip 6)",
-      "status": "paused",
-      "note": "Waiting for the group join (planned about 2026-12-28); set to pending once joined."
+      "status": "pending"
     },
     {
       "date": "2027-02-14",
@@ -528,8 +522,7 @@
       "date": "2027-02-20",
       "group": "franklin",
       "post": "Post 8 (Tip 5, spring)",
-      "status": "paused",
-      "note": "Waiting for the group join (planned about 2026-12-28); set to pending once joined."
+      "status": "pending"
     },
     {
       "date": "2027-02-21",
@@ -549,8 +542,7 @@
       "date": "2027-02-27",
       "group": "franklin",
       "post": "Post 9 (Tip 7)",
-      "status": "paused",
-      "note": "Approved 2026-12-24. Paused until the Page is accepted into Franklin."
+      "status": "pending"
     },
     {
       "date": "2027-04-28",
