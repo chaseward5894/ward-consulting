@@ -32,6 +32,13 @@ export const credentials: Credential[] = [
     issued: "2026-12-28",
     verifyUrl: "https://academy.claude.com/verify/9d5ae7d20624e71fff65923981e56c3d",
   },
+  {
+    course: "Agents and Workflows",
+    issuer: "OpenAI Academy",
+    issued: "2026-12-28",
+    // Accredible credential page (issued to "Chase Ward"; the #acc tracking fragment is left off)
+    verifyUrl: "https://oaiacademy.credential.net/fc83ebf8-16cd-44ea-b2bc-9633cd7ef0fb",
+  },
 ];
 
 export function issuedLabel(iso: string) {
