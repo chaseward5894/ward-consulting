@@ -104,9 +104,10 @@ export default function Navbar() {
             <BookCall
               where="navbar_mobile"
               label={
-                <>
+                // One wrapper span: in the inline-flex button a bare inner span becomes a flex item and loses its leading space ("Booka call")
+                <span>
                   Book<span className="max-[359px]:hidden"> a call</span>
-                </>
+                </span>
               }
               icon={false}
               fallback
