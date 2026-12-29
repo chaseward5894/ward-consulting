@@ -130,7 +130,9 @@
       "date": "2026-12-28",
       "group": "sbnash",
       "post": "Post 1: Intro",
-      "status": "pending"
+      "status": "posted",
+      "postedAt": "2026-12-29",
+      "note": "Live in the group; still published (not declined) when rechecked about a minute later."
     },
     {
       "date": "2026-12-29",
