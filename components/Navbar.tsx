@@ -69,7 +69,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between gap-3 h-16">
           {/* Logo */}
           <Link href="/" className="flex flex-col leading-none">
-            <span className="text-lg font-bold text-ink tracking-tight whitespace-nowrap">
+            <span className="text-lg max-[359px]:text-base font-bold text-ink tracking-tight whitespace-nowrap">
               Ward <span className="text-accent">Consulting</span>
             </span>
             <span className="hidden sm:block text-xs font-medium text-slate-500 mt-1">AI consulting &amp; implementation</span>

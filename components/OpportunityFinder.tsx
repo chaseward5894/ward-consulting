@@ -243,14 +243,18 @@ export default function OpportunityFinder({
         <div className="mb-4 pb-4 sm:mb-6 sm:pb-6 border-b border-slate-200">
           <p className="text-lg sm:text-2xl font-semibold tracking-tight text-ink">{intro.title}</p>
           <p className="mt-1.5 sm:mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">{intro.text}</p>
-          <ul className="mt-2 sm:mt-3 flex flex-wrap items-center gap-x-2 text-sm font-medium text-accent" aria-label="About this assessment">
-            {intro.badges.map((b, i) => (
-              <li key={b} className="flex items-center gap-2">
-                {i > 0 && <span className="text-slate-300" aria-hidden="true">·</span>}
-                {b}
-              </li>
-            ))}
-          </ul>
+          {/* Every item carries a leading dot; the list is pulled left by one dot width inside a clipping wrapper,
+              so the dot that starts each line (including after a wrap on narrow phones) is hidden. */}
+          <div className="mt-2 sm:mt-3 overflow-hidden">
+            <ul className="-ml-4 flex flex-wrap items-center text-sm font-medium text-accent" aria-label="About this assessment">
+              {intro.badges.map((b) => (
+                <li key={b} className="flex items-center">
+                  <span className="w-4 text-center text-slate-300" aria-hidden="true">·</span>
+                  {b}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       )}
 
