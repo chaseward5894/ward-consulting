@@ -16,7 +16,8 @@ export type Guide = {
   slug: string;
   title: string;
   metaTitle: string;
-  description: string;
+  description: string; // shown on the guide's card
+  metaDescription: string; // search-result snippet, 155 characters or fewer
   updated: string; // ISO date the facts were checked
   readMinutes: number;
   summary: string[]; // "The short version"
@@ -35,6 +36,7 @@ export const guides: Guide[] = [
     metaTitle: "What Does AI Implementation Cost a Small Business? | Ward Consulting",
     description:
       "The four parts of what AI really costs a small business: the tools, the setup work, your team's time and upkeep. Published tool prices, worked examples with their assumptions, and what to ask for in a quote.",
+    metaDescription: "What AI really costs a small business: tools, setup work, your team's time and upkeep, with published prices, worked examples and what to ask in a quote.",
     updated: "2026-12-21",
     readMinutes: 7,
     summary: [
@@ -176,6 +178,7 @@ export const guides: Guide[] = [
     metaTitle: "How to Find Your First Workflow Worth Automating | Ward Consulting",
     description:
       "A practical way for small business owners to pick the first task to hand to AI or automation: list a week of repeated work, score it on five questions, fix the process first, then run a small pilot.",
+    metaDescription: "How to pick the first task to hand to AI or automation: list a week of repeated work, score it on five questions, fix the process, then run a small pilot.",
     updated: "2026-12-21",
     readMinutes: 6,
     finderIndustry: "",
@@ -275,6 +278,7 @@ export const guides: Guide[] = [
     metaTitle: "What Can an AI Phone Receptionist Actually Do? | Ward Consulting",
     description:
       "An honest look at AI phone receptionists for small businesses: what they handle well, what they shouldn't do, what they cost to run, the call-recording and disclosure basics, and how to tell whether one is worth it.",
+    metaDescription: "An honest look at AI phone receptionists for small businesses: what they handle well, what they shouldn't do, running costs and whether one is worth it.",
     updated: "2026-12-21",
     readMinutes: 7,
     finderIndustry: "home-service",
@@ -385,6 +389,7 @@ export const guides: Guide[] = [
     metaTitle: "Free Checklist: 10 Everyday Tasks to Hand to AI This Week | Ward Consulting",
     description:
       "A free, printable checklist for small business owners: ten everyday tasks ChatGPT or Claude can help with right now, what to type for each one, what to check before you use the result, and what never to paste in.",
+    metaDescription: "A free printable checklist: ten everyday tasks ChatGPT or Claude can help with now, what to type for each, what to check, and what never to paste in.",
     updated: "2026-12-22",
     readMinutes: 5,
     download: { label: "Download the printable checklist (PDF)", href: "/ai-tasks-checklist.pdf" },
@@ -460,6 +465,7 @@ export const guides: Guide[] = [
     metaTitle: "ChatGPT vs Claude for a Small Business: Prices, Privacy and How to Choose | Ward Consulting",
     description:
       "A plain-English comparison of ChatGPT and Claude for small business owners: published prices for personal and business plans, how each handles your data, the practical differences, and a simple one-week test to pick the right one.",
+    metaDescription: "ChatGPT vs Claude for small business owners: published plan prices, how each handles your data, the practical differences and a one-week test to choose.",
     updated: "2026-12-23",
     readMinutes: 6,
     finderIndustry: "",
@@ -565,6 +571,7 @@ export const guides: Guide[] = [
     metaTitle: "How to Connect Claude to QuickBooks Online (Step by Step) | Ward Consulting",
     description:
       "Step-by-step instructions for connecting Claude to QuickBooks Online with Intuit's official connector: what you need first, the exact clicks, safe permission settings, how to switch from the retiring connector, and what to try first.",
+    metaDescription: "Step by step: connect Claude to QuickBooks Online with Intuit's official connector, set safe permissions, and switch from the retiring connector.",
     updated: "2026-12-23",
     readMinutes: 7,
     finderIndustry: "",
@@ -700,6 +707,7 @@ export const guides: Guide[] = [
     metaTitle: "Is It Safe to Put Business Information in ChatGPT or Claude? | Ward Consulting",
     description:
       "A plain-English answer for small business owners: what ChatGPT and Claude do with what you type, which plans keep your data out of model training, the settings to check today, and a simple rule for what never to paste in.",
+    metaDescription: "What ChatGPT and Claude do with what you type, which plans keep your data out of model training, settings to check today, and what never to paste in.",
     updated: "2026-12-24",
     readMinutes: 6,
     finderIndustry: "",
@@ -819,6 +827,7 @@ export const guides: Guide[] = [
     metaTitle: "How to Use ChatGPT to Write Quotes and Estimates | Ward Consulting",
     description:
       "A step-by-step way for small businesses to turn job notes into clear, professional quotes with ChatGPT or Claude: what to set up once, a prompt you can copy, and the checks to make before anything goes to a customer.",
+    metaDescription: "Turn job notes into clear, professional quotes with ChatGPT or Claude: what to set up once, a prompt you can copy, and the checks before anything goes out.",
     updated: "2026-12-24",
     readMinutes: 7,
     finderIndustry: "",
@@ -938,6 +947,7 @@ export const guides: Guide[] = [
     metaTitle: "AI for HVAC and Plumbing Businesses: Where to Start | Ward Consulting",
     description:
       "A practical starting point for HVAC and plumbing business owners: the office tasks where AI helps most, what to keep in human hands, the AI features your job software may already have, and a simple two-week plan.",
+    metaDescription: "Where HVAC and plumbing owners should start with AI: the office tasks it helps most, what stays with people, and the AI your job software may already have.",
     updated: "2026-12-24",
     readMinutes: 7,
     finderIndustry: "home-service",

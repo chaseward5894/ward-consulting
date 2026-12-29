@@ -9,7 +9,7 @@ import { guides } from "@/lib/guides";
 
 export const metadata: Metadata = {
   title: "Plain-English AI Guides for Small Businesses | Ward Consulting",
-  description: "Plain-English AI guides for small business owners: where to start, what it costs, choosing and safely using ChatGPT or Claude, connecting QuickBooks, writing quotes, and AI for trade businesses.",
+  description: "Plain-English AI guides for small business owners: where to start, what it costs, using ChatGPT or Claude safely, QuickBooks, quotes and the trades.",
   alternates: { canonical: "/guides" },
   openGraph: { images: [OG_IMAGE], title: "AI Guides for Small Businesses | Ward Consulting", description: "Plain-English guides with honest numbers and their sources.", url: "/guides", siteName: "Ward Consulting", locale: "en_US", type: "website" },
 };

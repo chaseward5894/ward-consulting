@@ -8,7 +8,7 @@ import BookCall from "@/components/BookCall";
 export const metadata: Metadata = {
   title: "AI Opportunity Finder: A Free 2-Minute Check for Small Businesses | Ward Consulting",
   description:
-    "Answer seven quick questions about how your business runs and see one practical AI or automation opportunity right away: how it would work, the tools involved, what still needs a person and how complex it is.",
+    "Answer seven quick questions and see one practical AI or automation opportunity for your business right away: how it works and what still needs a person.",
   alternates: { canonical: "/ai-opportunity-finder" },
   openGraph: { images: [OG_IMAGE],
     title: "AI Opportunity Finder | Ward Consulting",

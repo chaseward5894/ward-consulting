@@ -32,7 +32,7 @@ export const industryPages: Industry[] = [
     finderIndustry: "home-service",
     metaTitle: "AI for Home Service Businesses in Middle Tennessee | Ward Consulting",
     metaDescription:
-      "Practical AI for HVAC, plumbing, electrical, roofing, landscaping and cleaning businesses: covering calls you can't take, replying to new inquiries, following up on quotes and asking for reviews. What it can do, what it can't, and how to start.",
+      "Practical AI for HVAC, plumbing, electrical, roofing and cleaning businesses: covering calls, answering inquiries, following up on quotes and reviews.",
     eyebrow: "Home & trade services",
     title: "AI for home service businesses, starting with the phone and the follow-up",
     intro:
@@ -97,7 +97,7 @@ export const industryPages: Industry[] = [
     finderIndustry: "professional-office",
     metaTitle: "AI for Small Professional Offices in Middle Tennessee | Ward Consulting",
     metaDescription:
-      "Practical AI for accounting and bookkeeping practices, independent insurance agencies, real estate and property management offices and consultants: email, documents, meeting notes, intake and reports, with confidentiality built in.",
+      "Practical AI for bookkeeping, insurance, real estate and other small professional offices: email, documents, notes and intake, with confidentiality first.",
     eyebrow: "Professional offices",
     title: "AI for small professional offices, without putting client trust at risk",
     intro:
@@ -161,7 +161,7 @@ export const industryPages: Industry[] = [
     finderIndustry: "",
     metaTitle: "AI for QuickBooks: Connect Claude to QuickBooks Online | Ward Consulting",
     metaDescription:
-      "Claude can now connect to QuickBooks Online through Intuit's official connector. What it can do for a small business (reports in plain English, invoice reminders, estimates from emails, a weekly money summary), what it can't, and how to set it up safely.",
+      "Claude now connects to QuickBooks Online with Intuit's official connector: what it can do for a small business, what it can't, and how to set it up safely.",
     eyebrow: "QuickBooks & bookkeeping",
     title: "AI for QuickBooks, with a person still in charge of the books",
     intro:

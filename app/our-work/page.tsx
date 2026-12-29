@@ -15,7 +15,7 @@ import { videos, type VideoKind } from "@/lib/videos";
 export const metadata: Metadata = {
   title: "Our Work: AI & Automation Demos | Ward Consulting",
   description:
-    "Short videos of the lead capture system running on our website, AI tools connected to everyday business software, and modern websites, each clearly labeled as real or illustrative.",
+    "Short demo videos of lead capture, AI tools connected to everyday business software, and modern websites, each labeled as real or illustrative.",
   alternates: { canonical: "/our-work" },
   openGraph: { images: [OG_IMAGE],
     title: "Our Work | Ward Consulting",

@@ -14,7 +14,7 @@ import { videos } from "@/lib/videos";
 export const metadata: Metadata = {
   title: "AI Tools, Plugins & Integrations for Small Businesses | Ward Consulting",
   description:
-    "Help choosing and setting up ChatGPT, Claude and other AI tools, connecting them to QuickBooks, Google Workspace, Microsoft 365 and your CRM through supported integrations, and training your team.",
+    "Help choosing and setting up ChatGPT, Claude and other AI tools, connecting them to QuickBooks, Google Workspace or Microsoft 365, and training your team.",
   alternates: { canonical: "/ai-tools" },
   openGraph: { images: [OG_IMAGE],
     title: "AI Tools, Plugins & Integrations | Ward Consulting",

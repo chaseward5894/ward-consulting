@@ -16,9 +16,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!g) return {};
   return {
     title: g.metaTitle,
-    description: g.description,
+    description: g.metaDescription,
     alternates: { canonical: `/guides/${g.slug}` },
-    openGraph: { images: [OG_IMAGE], title: g.title, description: g.description, url: `/guides/${g.slug}`, siteName: "Ward Consulting", locale: "en_US", type: "article" },
+    openGraph: { images: [OG_IMAGE], title: g.title, description: g.metaDescription, url: `/guides/${g.slug}`, siteName: "Ward Consulting", locale: "en_US", type: "article" },
   };
 }
 

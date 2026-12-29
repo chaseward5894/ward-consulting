@@ -25,7 +25,7 @@ export const localPages: LocalPage[] = [
     slug: "ai-consulting-murfreesboro-tn",
     metaTitle: "AI Consulting in Murfreesboro, TN & Rutherford County | Ward Consulting",
     metaDescription:
-      "Local AI consulting and automation for small businesses in Murfreesboro, Smyrna, La Vergne and across Rutherford County: ChatGPT and Claude setup, team training, workflow automation and AI phone receptionists. Free 15-minute consultation.",
+      "AI consulting for small businesses in Murfreesboro, Smyrna and Rutherford County: ChatGPT and Claude setup, training and automation. Free consultation.",
     eyebrow: "Murfreesboro & Rutherford County",
     title: "AI consulting for Murfreesboro and Rutherford County businesses",
     intro:
@@ -97,7 +97,7 @@ export const localPages: LocalPage[] = [
     slug: "ai-consulting-nashville-tn",
     metaTitle: "AI Consulting for Nashville & Middle Tennessee Small Businesses | Ward Consulting",
     metaDescription:
-      "Practical AI consulting for small businesses in Nashville, Franklin, Brentwood, Mt. Juliet and across Middle Tennessee: ChatGPT and Claude setup and training, workflow automation and AI phone receptionists. Free 15-minute consultation.",
+      "AI consulting for small businesses in Nashville, Franklin and Brentwood: ChatGPT and Claude setup, team training and automation. Free consultation.",
     eyebrow: "Nashville & Middle Tennessee",
     title: "AI consulting for small businesses in Nashville and Middle Tennessee",
     intro:
@@ -165,7 +165,7 @@ export const localPages: LocalPage[] = [
     slug: "chatgpt-claude-training",
     metaTitle: "ChatGPT & Claude Setup and Training for Small Business Teams | Ward Consulting",
     metaDescription:
-      "Hands-on ChatGPT and Claude setup and training for small business teams in Middle Tennessee and remotely: the right business plan, workspace setup, reusable instructions for your tasks, privacy rules and training on your real work.",
+      "Hands-on ChatGPT and Claude setup and training for small business teams in Middle Tennessee and remotely: the right plan, privacy rules and your real work.",
     eyebrow: "ChatGPT & Claude for your team",
     title: "ChatGPT and Claude setup and training for small business teams",
     intro:

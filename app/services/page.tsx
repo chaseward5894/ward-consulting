@@ -14,7 +14,7 @@ import { servicesFaqs } from "@/lib/faqs";
 export const metadata: Metadata = {
   title: "Services: AI Consulting, Automation & Websites | Ward Consulting",
   description:
-    "AI consulting and implementation, AI phone receptionist setup, business process automation, customer and sales automation, and websites for small businesses in Middle Tennessee and remotely.",
+    "AI consulting and implementation, AI phone receptionist setup, automation and websites for small businesses in Middle Tennessee and remotely.",
   alternates: { canonical: "/services" },
   openGraph: { images: [OG_IMAGE],
     title: "Services | Ward Consulting",

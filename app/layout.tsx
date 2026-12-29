@@ -10,7 +10,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 const SITE_URL = "https://wardconsultingco.com";
 const DESCRIPTION =
-  "Practical AI consulting for small businesses in Murfreesboro, Smyrna and Nashville, TN — and remotely. ChatGPT and Claude setup, AI integrations, AI phone receptionists, training, automation and websites.";
+  "Practical AI consulting for small businesses in Murfreesboro, Nashville and Middle Tennessee: ChatGPT and Claude setup, integrations, training, automation.";
 const SOCIAL_DESCRIPTION =
   "Ward Consulting helps small businesses choose, set up and connect AI tools like ChatGPT and Claude — plus the automation, customer systems and websites to support them. Middle Tennessee and remote.";
 
@@ -55,7 +55,11 @@ const organization = {
   // City-level only: a service-area business, no street address published.
   address: { "@type": "PostalAddress", addressLocality: "Murfreesboro", addressRegion: "TN", postalCode: "37130", addressCountry: "US" },
   email: "hello@wardconsultingco.com",
-  sameAs: ["https://www.facebook.com/wardconsultingtn"],
+  sameAs: [
+    "https://www.facebook.com/wardconsultingtn",
+    "https://maps.google.com/?cid=16351099217121762873", // Google Business Profile
+    "https://www.yelp.com/biz/ward-consulting-murfreesboro",
+  ],
   image: `${SITE_URL}/chase.jpg`,
   founder: {
     "@type": "Person",
