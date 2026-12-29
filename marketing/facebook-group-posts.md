@@ -188,6 +188,34 @@ Approved by Chase 2026-12-24. Scheduled Feb 8-27, 2027 (Franklin paused until jo
 >
 > How long does a typical quote take you right now?
 
+## Post 10A (Quitter's Day, Fri Jan 8 2027 only): Version A
+
+Approved 2026-12-28. Posted only by the one-time task "quitters-day-group-posts" on Jan 8, alternating with Version B.
+
+> Happy Quitter's Day, everyone! The second Friday of January is known as the day a lot of New Year's resolutions get dropped.
+>
+> If one of yours was "stop doing so much by hand at work," this is your sign not to give up on it.
+>
+> We're Ward Consulting, based in Murfreesboro. We help small businesses hand everyday tasks to AI: quotes, follow-up emails, data entry and the questions you answer over and over. Plain English, and we'll tell you honestly if AI isn't a fit.
+>
+> If you've been putting it off, book a free 15-minute call and we'll help you pick the first task:
+> https://wardconsultingco.com/?utm_source=facebook&utm_medium=social&utm_campaign=fb_groups&utm_content={group}#contact
+>
+> What's one task you'd love to never do by hand again?
+
+## Post 10B (Quitter's Day, Fri Jan 8 2027 only): Version B
+
+> Today is Quitter's Day: the second Friday of January, when a lot of New Year's resolutions start to slip.
+>
+> Quick question for the business owners here: was "get some help with the busywork" on your list this year?
+>
+> If so, don't quit on it yet. Starting small works best: one task, like writing quotes or following up with new inquiries, handed to AI and checked by you.
+>
+> That's what we do at Ward Consulting in Murfreesboro. If you'd like help picking the first one, book a free 15-minute call:
+> https://wardconsultingco.com/?utm_source=facebook&utm_medium=social&utm_campaign=fb_groups&utm_content={group}#contact
+>
+> Happy Friday, and good luck sticking with your goals 💪
+
 ## Reply templates (for comments and "anyone recommend…?" posts)
 
 Use these only when someone asks for help with AI, automation, ChatGPT or similar. Don't reply to unrelated requests. In Middle TN Small Businesses, never write "messaging you" or "sending a DM". Answer in the comments and let them reach out.

@@ -1,5 +1,5 @@
 {
-  "about": "Daily Facebook group posts for the Ward Consulting Page. Text comes from marketing/facebook-group-posts.md. Approved by the owner on 2026-12-22. The scheduled task 'facebook-group-posts' posts at most one item a day and records the result here. Never on 12-24, 12-25, 12-31 or 01-01. Posts with status \"paused\" are skipped. Post 7 (Tip 6) quotes vendor prices: check them before posting (see the task).",
+  "about": "Daily Facebook group posts for the Ward Consulting Page. Text comes from marketing/facebook-group-posts.md. Approved by the owner on 2026-12-22. The scheduled task 'facebook-group-posts' posts at most one item a day and records the result here. Never on 12-24, 12-25, 12-31 or 01-01. Posts with status \"paused\" are skipped. Post 7 (Tip 6) quotes vendor prices: check them before posting (see the task). 2027-01-08 is in skipDays because the one-time task 'quitters-day-group-posts' (owner approved 2026-12-28) posts Post 10A/10B in up to 4 groups that morning; it records those posts here itself.",
   "groups": {
     "middletn": {
       "name": "Middle TN Small Businesses",
@@ -91,7 +91,8 @@
     "2026-12-24",
     "2026-12-25",
     "2026-12-31",
-    "2027-01-01"
+    "2027-01-01",
+    "2027-01-08"
   ],
   "posts": [
     {

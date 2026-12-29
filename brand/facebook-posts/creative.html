@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8">
 <!-- Facebook post creatives. Render one at a time: creative.html?p=1 … ?p=7
-     p1,2,4,5 = 1280x720 video thumbnails · p3, p6, p7 = 1080x1350 feed graphics -->
+     p1,2,4,5 = 1280x720 video thumbnails · p3, p6, p7, p8 = 1080x1350 feed graphics -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=block" rel="stylesheet">
 <style>
   :root { --ink:#0f172a; --paper:#fafaf8; --accent:#1d4ed8; --sky:#60a5fa; --slate:#475569; }
@@ -130,6 +130,24 @@
   #p7 .foot .f { font-size: 26px; color: #fff; font-weight: 700; }
   #p7 .pill { background: #fff; color: var(--ink); font-weight: 700; font-size: 22px; padding: 16px 26px; border-radius: 999px; }
   #p7 .tag { position: absolute; right: 80px; top: 70px; font-size: 15px; color: #94a3b8; border: 1px solid rgba(255,255,255,.18); padding: 6px 12px; border-radius: 999px; }
+
+  /* P8 (dark, 4:5) · Quitter's Day, Fri Jan 8 2027 */
+  #p8 .wm { top: 64px; left: 80px; font-size: 30px; }
+  #p8 .tag { position: absolute; right: 80px; top: 66px; font-size: 18px; font-weight: 600; color: #cbd5e1; border: 1px solid rgba(255,255,255,.22); padding: 8px 16px; border-radius: 999px; }
+  #p8 .in { position: absolute; left: 80px; right: 80px; top: 190px; }
+  #p8 .eyebrow { font-size: 21px; }
+  #p8 h1 { font-size: 88px; }
+  #p8 .sub { font-size: 30px; margin-top: 30px; max-width: 900px; }
+  #p8 .list { margin-top: 70px; padding: 40px 42px 32px; border-radius: 24px; }
+  #p8 .list .t { font-size: 18px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  #p8 .row { display: flex; gap: 22px; align-items: center; padding: 27px 0; border-top: 1px solid #e2e8f0; font-size: 32px; font-weight: 600; letter-spacing: -.01em; color: #334155; }
+  #p8 .t + .row { border-top: 0; }
+  #p8 .box { flex: none; width: 40px; height: 40px; border-radius: 10px; border: 3px solid #cbd5e1; }
+  #p8 .row.go { color: var(--ink); font-weight: 800; }
+  #p8 .row.go .box { border: 0; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; }
+  #p8 .foot { position: absolute; left: 80px; right: 80px; bottom: 64px; display: flex; justify-content: space-between; align-items: center; }
+  #p8 .foot .f { font-size: 26px; color: #fff; font-weight: 700; }
+  #p8 .pill { background: #fff; color: var(--ink); font-weight: 700; font-size: 22px; padding: 16px 26px; border-radius: 999px; }
 
   #p5 .tag { position: absolute; right: 80px; bottom: 38px; font-size: 14px; color: #94a3b8; border: 1px solid rgba(255,255,255,.18); padding: 6px 12px; border-radius: 999px; }
 </style></head>
@@ -279,6 +297,24 @@
     </div>
   </div>
   <div class="foot"><span class="f">Tell us yours in the comments</span><span class="pill">wardconsultingco.com</span></div>
+</section>
+
+<!-- 8 · Quitter's Day, Fri Jan 8 2027 (4:5 graphic) -->
+<section id="p8" class="slide dark">
+  <div class="wm">Ward <span>Consulting</span></div>
+  <div class="tag">Friday, January 8</div>
+  <div class="in">
+    <div class="eyebrow">Today is Quitter’s Day</div>
+    <h1>Don’t quit on the resolution you made <em>for your business.</em></h1>
+    <div class="sub">The second Friday of January is when a lot of New Year’s resolutions quietly get dropped.</div>
+    <div class="list card">
+      <div class="t">2027 business resolutions</div>
+      <div class="row"><span class="box"></span>Stop writing every quote from scratch</div>
+      <div class="row"><span class="box"></span>Follow up with every new inquiry</div>
+      <div class="row go"><span class="box">&#10003;</span>Hand one manual task to AI</div>
+    </div>
+  </div>
+  <div class="foot"><span class="f">Free 15-minute call</span><span class="pill">wardconsultingco.com</span></div>
 </section>
 
 <script>

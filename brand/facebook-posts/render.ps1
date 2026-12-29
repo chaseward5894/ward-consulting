@@ -31,7 +31,7 @@ function Optimize-Crop($file) {
 }
 
 foreach ($p in $Only) {
-  $size = if ($p -in 3, 6, 7) { @(1080, 1350) } else { @(1280, 720) }
+  $size = if ($p -in 3, 6, 7, 8) { @(1080, 1350) } else { @(1280, 720) }
   Invoke-Shot "$uri/creative.html?p=$p" $size[0] $size[1] 1 "$dir\post-$p.png"
   Invoke-Shot "$uri/mockup.html?p=$p" 560 1700 2 "$dir\preview-post-$p.png"
   Optimize-Crop "$dir\preview-post-$p.png"
