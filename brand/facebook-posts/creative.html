@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8">
-<!-- Facebook post creatives. Render one at a time: creative.html?p=1 … ?p=7
-     p1,2,4,5 = 1280x720 video thumbnails · p3, p6, p7, p8 = 1080x1350 feed graphics -->
+<!-- Facebook post creatives. Render one at a time: creative.html?p=1 … ?p=15
+     p1,2,4,5 = 1280x720 video thumbnails · p3, p6-p15 = 1080x1350 feed graphics -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=block" rel="stylesheet">
 <style>
   :root { --ink:#0f172a; --paper:#fafaf8; --accent:#1d4ed8; --sky:#60a5fa; --slate:#475569; }
@@ -148,6 +148,111 @@
   #p8 .foot { position: absolute; left: 80px; right: 80px; bottom: 64px; display: flex; justify-content: space-between; align-items: center; }
   #p8 .foot .f { font-size: 26px; color: #fff; font-weight: 700; }
   #p8 .pill { background: #fff; color: var(--ink); font-weight: 700; font-size: 22px; padding: 16px 26px; border-radius: 999px; }
+
+  /* ---- February 2027 (p9-p15): shared 4:5 layout ---- */
+  .v .wm { top: 64px; left: 80px; font-size: 30px; }
+  .v .in { position: absolute; left: 80px; right: 80px; top: 170px; }
+  .v .eyebrow { font-size: 20px; }
+  .v h1 { font-size: 76px; }
+  .v .tag { position: absolute; right: 80px; top: 66px; font-size: 17px; font-weight: 600; color: #cbd5e1; border: 1px solid rgba(255,255,255,.22); padding: 8px 16px; border-radius: 999px; }
+  .v .foot { position: absolute; left: 80px; right: 80px; bottom: 64px; display: flex; justify-content: space-between; align-items: center; }
+  .v .foot .f { font-size: 26px; color: #fff; font-weight: 700; }
+  .v .pill { background: #fff; color: var(--ink); font-weight: 700; font-size: 22px; padding: 16px 26px; border-radius: 999px; }
+  .v .lbl { font-size: 16px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  .v .lbl.mute { color: #94a3b8; }
+  .v .orb { width: 64px; height: 64px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #60a5fa, #1d4ed8);
+            box-shadow: 0 0 36px rgba(59,130,246,.75); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; color: #fff; }
+  .v .ghost { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); border-radius: 20px; color: #e2e8f0; }
+  .light { color: var(--ink); background: radial-gradient(circle at 100% 0%, rgba(29,78,216,.10), transparent 40%),
+                    radial-gradient(circle at 0% 100%, rgba(29,78,216,.08), transparent 40%), var(--paper); }
+  .light .wm span, .light .eyebrow, .light h1 em { color: var(--accent); }
+  .light .tag { color: var(--slate); border-color: #cbd5e1; }
+  .light .foot .f { color: var(--ink); }
+  .light .pill { background: var(--ink); color: #fff; }
+  .light .box { background: #fff; border: 1px solid #e2e8f0; border-radius: 24px; box-shadow: 0 10px 30px rgba(15,23,42,.06); }
+
+  /* p9 · quotes */
+  #p9 .flow { margin-top: 60px; display: flex; flex-direction: column; align-items: stretch; }
+  #p9 .notes { padding: 30px 34px; font-size: 28px; line-height: 1.5; font-family: "Segoe Print", "Comic Sans MS", cursive; color: #e2e8f0; transform: rotate(-1.2deg); }
+  #p9 .mid { display: flex; justify-content: center; padding: 22px 0; }
+  #p9 .quote { padding: 34px 38px 26px; border-radius: 22px; }
+  #p9 .qh { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--ink); padding-bottom: 14px; margin-bottom: 8px; }
+  #p9 .qh b { font-size: 32px; letter-spacing: -.02em; } #p9 .qh span { font-size: 18px; color: #64748b; font-weight: 600; }
+  #p9 .ql { display: flex; gap: 18px; align-items: center; padding: 15px 0; border-top: 1px solid #e2e8f0; font-size: 25px; }
+  #p9 .qh + .ql { border-top: 0; }
+  #p9 .ql b { width: 230px; flex: none; } #p9 .ql i { flex: 1; height: 14px; border-radius: 7px; background: #e2e8f0; }
+  #p9 .ql.you { color: var(--accent); font-weight: 700; } #p9 .ql.you em { font-style: normal; flex: 1; font-size: 22px; }
+
+  /* p10 · safety */
+  #p10 h1 { font-size: 72px; }
+  #p10 .cols { margin-top: 70px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  #p10 .col { padding: 36px 34px 26px; }
+  #p10 .col h2 { margin: 0 0 8px; font-size: 30px; letter-spacing: -.02em; line-height: 1.15; }
+  #p10 .r { display: flex; gap: 16px; align-items: center; padding: 24px 0; border-top: 1px solid #e2e8f0; font-size: 27px; font-weight: 600; line-height: 1.25; }
+  #p10 h2 + .r { border-top: 0; }
+  #p10 .ok, #p10 .no { flex: none; width: 36px; height: 36px; border-radius: 50%; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 800; }
+  #p10 .ok { background: #16a34a; } #p10 .no { background: #dc2626; }
+  #p10 .note { margin-top: 40px; padding: 32px 34px; font-size: 27px; line-height: 1.4; font-weight: 600; display: flex; gap: 20px; align-items: center; }
+  #p10 .note .n { flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 26px; }
+
+  /* p11 · Valentine's review replies */
+  #p11 { background: radial-gradient(circle at 78% 30%, rgba(244,63,94,.30), transparent 45%),
+                     radial-gradient(circle at 10% 95%, rgba(29,78,216,.22), transparent 42%), var(--ink); }
+  #p11 h1 em { color: #fb7185; }
+  #p11 .eyebrow { color: #fda4af; }
+  #p11 .heart { color: #fb7185; }
+  #p11 .rev { margin-top: 80px; padding: 36px 38px; }
+  #p11 .who { display: flex; justify-content: space-between; align-items: center; font-size: 22px; font-weight: 700; color: #fff; }
+  #p11 .stars { color: #fbbf24; font-size: 26px; letter-spacing: 3px; }
+  #p11 .rev p { margin: 16px 0 0; font-size: 30px; line-height: 1.45; color: #e2e8f0; }
+  #p11 .rep { margin: 30px 0 0 70px; padding: 36px 38px 30px; border-radius: 22px; position: relative; }
+  #p11 .rep::before { content: ""; position: absolute; left: -40px; top: -22px; width: 30px; height: 70px; border-left: 3px solid rgba(251,113,133,.6); border-bottom: 3px solid rgba(251,113,133,.6); border-bottom-left-radius: 18px; }
+  #p11 .rep .lbl { color: #e11d48; }
+  #p11 .rep p { margin: 0; font-size: 30px; line-height: 1.45; color: var(--ink); }
+  #p11 .acts { display: flex; gap: 12px; margin-top: 20px; }
+  #p11 .acts span { font-size: 21px; font-weight: 700; padding: 12px 22px; border-radius: 999px; background: #f1f5f9; color: var(--slate); }
+  #p11 .acts span.go { background: var(--ink); color: #fff; }
+
+  /* p12 · 10 tasks */
+  #p12 h1 { font-size: 74px; }
+  #p12 .list { margin-top: 40px; padding: 10px 40px; }
+  #p12 .t { display: flex; gap: 22px; align-items: center; padding: 14px 0; border-top: 1px solid #e2e8f0; font-size: 27px; font-weight: 600; letter-spacing: -.01em; }
+  #p12 .t:first-child { border-top: 0; }
+  #p12 .t .n { flex: none; width: 44px; height: 44px; border-radius: 12px; background: #eff4ff; color: var(--accent); font-weight: 800; font-size: 21px; display: flex; align-items: center; justify-content: center; }
+
+  /* p13 · HVAC and plumbing */
+  #p13 h1 { font-size: 84px; }
+  #p13 .flow { margin-top: 58px; display: grid; grid-template-columns: 1fr 96px 1.25fr; align-items: center; }
+  #p13 .sh { padding: 30px 30px; font-size: 27px; line-height: 1.45; font-family: "Segoe Print", "Comic Sans MS", cursive; }
+  #p13 .flow .orb { justify-self: center; }
+  #p13 .sum { padding: 30px 32px; border-radius: 22px; font-size: 25px; line-height: 1.45; }
+  #p13 .also { margin-top: 44px; }
+  #p13 .also .lbl { color: var(--sky); }
+  #p13 .chips { margin-top: 6px; gap: 14px; }
+  #p13 .chip { font-size: 24px; padding: 14px 24px; }
+  #p13 .keep { margin-top: 40px; padding: 26px 32px; font-size: 25px; line-height: 1.4; color: #cbd5e1; }
+  #p13 .keep b { color: #fff; }
+
+  /* p14 · costs */
+  #p14 h1 { font-size: 80px; }
+  #p14 .grid { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  #p14 .c { padding: 36px 34px; }
+  #p14 .c .n { width: 58px; height: 58px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; font-size: 28px; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; }
+  #p14 .c h2 { margin: 0 0 10px; font-size: 36px; letter-spacing: -.02em; }
+  #p14 .c p { margin: 0; font-size: 24px; line-height: 1.4; color: var(--slate); }
+  #p14 .meter { margin-top: 22px; height: 12px; border-radius: 6px; background: #e2e8f0; overflow: hidden; }
+  #p14 .meter i { display: block; height: 100%; border-radius: 6px; background: var(--accent); }
+  #p14 .meter i.wide { background: repeating-linear-gradient(90deg, var(--accent) 0 18px, #93c5fd 18px 36px); }
+  #p14 .q { margin-top: 30px; font-size: 26px; line-height: 1.4; font-weight: 600; }
+
+  /* p15 · assumptions */
+  #p15 h1 { font-size: 74px; }
+  #p15 .myths { margin-top: 64px; display: flex; flex-direction: column; gap: 30px; }
+  #p15 .m { padding: 38px 38px; border-radius: 22px; }
+  #p15 .m .said { display: flex; gap: 18px; align-items: center; font-size: 36px; font-weight: 800; letter-spacing: -.015em; }
+  #p15 .m .said .my { font-size: 15px; font-weight: 800; letter-spacing: .16em; color: #dc2626; text-transform: uppercase; margin-left: auto; }
+  #p15 .x { flex: none; width: 40px; height: 40px; border-radius: 50%; background: #fee2e2; color: #dc2626; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; }
+  #p15 .m p { margin: 14px 0 0 58px; font-size: 27px; line-height: 1.4; color: #334155; }
 
   #p5 .tag { position: absolute; right: 80px; bottom: 38px; font-size: 14px; color: #94a3b8; border: 1px solid rgba(255,255,255,.18); padding: 6px 12px; border-radius: 999px; }
 </style></head>
@@ -312,6 +417,151 @@
       <div class="row"><span class="box"></span>Stop writing every quote from scratch</div>
       <div class="row"><span class="box"></span>Follow up with every new inquiry</div>
       <div class="row go"><span class="box">&#10003;</span>Hand one manual task to AI</div>
+    </div>
+  </div>
+  <div class="foot"><span class="f">Free 15-minute call</span><span class="pill">wardconsultingco.com</span></div>
+</section>
+
+<!-- 9 · Feb 4 2027 · quotes guide (4:5) -->
+<section id="p9" class="slide dark v">
+  <div class="wm">Ward <span>Consulting</span></div>
+  <div class="tag">Free guide</div>
+  <div class="in">
+    <div class="eyebrow">Writing quotes with AI</div>
+    <h1>From rough job notes to a <em>professional quote.</em></h1>
+    <div class="flow">
+      <div class="ghost notes"><div class="lbl mute" style="font-family:Inter">Your notes</div>swap 50 gal water heater, haul old one, new shutoff valve, 1 day</div>
+      <div class="mid"><div class="orb">AI</div></div>
+      <div class="card quote">
+        <div class="qh"><b>Quote draft</b><span>Ready for your review</span></div>
+        <div class="ql"><b>Scope of work</b><i></i></div>
+        <div class="ql"><b>What's included</b><i style="flex:.8"></i></div>
+        <div class="ql"><b>Not included</b><i style="flex:.6"></i></div>
+        <div class="ql"><b>Timeline &amp; terms</b><i style="flex:.7"></i></div>
+        <div class="ql you"><b>Prices</b><em>You set them. AI never guesses.</em></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span class="f">Free step-by-step guide</span><span class="pill">wardconsultingco.com</span></div>
+</section>
+
+<!-- 10 · Feb 9 2027 · is it safe? (4:5, light) -->
+<section id="p10" class="slide light v">
+  <div class="wm">Ward <span>Consulting</span></div>
+  <div class="tag">Free guide</div>
+  <div class="in">
+    <div class="eyebrow">AI safety, in plain English</div>
+    <h1>Is it safe to put business info into <em>ChatGPT or Claude?</em></h1>
+    <div class="cols">
+      <div class="box col"><h2>Fine with the right plan &amp; settings</h2>
+        <div class="r"><span class="ok">✓</span>Customer emails</div>
+        <div class="r"><span class="ok">✓</span>Quotes &amp; estimates</div>
+        <div class="r"><span class="ok">✓</span>Job &amp; meeting notes</div>
+        <div class="r"><span class="ok">✓</span>Social posts</div>
+      </div>
+      <div class="box col"><h2>Never paste into any AI chat</h2>
+        <div class="r"><span class="no">✕</span>Passwords</div>
+        <div class="r"><span class="no">✕</span>Card &amp; bank numbers</div>
+        <div class="r"><span class="no">✕</span>SSNs &amp; tax IDs</div>
+        <div class="r"><span class="no">✕</span>Health information</div>
+      </div>
+    </div>
+    <div class="box note"><span class="n">i</span><span>On the business plans, both companies say your data isn't used to train their models by default.</span></div>
+  </div>
+  <div class="foot"><span class="f">Free guide</span><span class="pill">wardconsultingco.com</span></div>
+</section>
+
+<!-- 11 · Feb 11 2027 · Valentine's review replies (4:5) -->
+<section id="p11" class="slide dark v">
+  <div class="wm">Ward <span>Consulting</span></div>
+  <div class="tag">Illustrative example</div>
+  <div class="in">
+    <div class="eyebrow">Valentine’s Day · Sunday, Feb 14</div>
+    <h1>Show your customers <em>some love.</em> <span class="heart">&#10084;</span></h1>
+    <div class="ghost rev">
+      <div class="who"><span>New Google review</span><span class="stars">★★★★★</span></div>
+      <p>“Came out the same day and got our heat back on. Super friendly and explained everything!”</p>
+    </div>
+    <div class="card rep">
+      <div class="lbl">Reply drafted by AI</div>
+      <p>Thank you so much! We’re glad we could get your heat back on the same day, and we really appreciate you taking the time to leave a review.</p>
+      <div class="acts"><span>Edit</span><span class="go">You approve &amp; post</span></div>
+    </div>
+  </div>
+  <div class="foot"><span class="f">Free 15-minute call</span><span class="pill">wardconsultingco.com</span></div>
+</section>
+
+<!-- 12 · Feb 16 2027 · 10 tasks checklist (4:5, light) -->
+<section id="p12" class="slide light v">
+  <div class="wm">Ward <span>Consulting</span></div>
+  <div class="tag">Free checklist</div>
+  <div class="in">
+    <div class="eyebrow">Start small</div>
+    <h1>10 tasks you can hand to AI <em>this week</em></h1>
+    <div class="box list">
+      <div class="t"><span class="n">1</span>Turn a voice memo into a job summary</div>
+      <div class="t"><span class="n">2</span>Draft replies to the questions you get every week</div>
+      <div class="t"><span class="n">3</span>Write up a quote from rough notes</div>
+      <div class="t"><span class="n">4</span>Follow up on a quote that went quiet</div>
+      <div class="t"><span class="n">5</span>Summarize a long email thread</div>
+      <div class="t"><span class="n">6</span>Turn meeting notes into a to-do list</div>
+      <div class="t"><span class="n">7</span>Fix the tone of a tricky message</div>
+      <div class="t"><span class="n">8</span>Plan a month of short posts</div>
+      <div class="t"><span class="n">9</span>Write down how a job gets done</div>
+      <div class="t"><span class="n">10</span>Make sense of a spreadsheet</div>
+    </div>
+  </div>
+  <div class="foot"><span class="f">AI drafts. You decide.</span><span class="pill">wardconsultingco.com</span></div>
+</section>
+
+<!-- 13 · Feb 18 2027 · HVAC and plumbing (4:5) -->
+<section id="p13" class="slide dark v">
+  <div class="wm">Ward <span>Consulting</span></div>
+  <div class="tag">Illustrative example</div>
+  <div class="in">
+    <div class="eyebrow">For HVAC &amp; plumbing businesses</div>
+    <h1>Start in the office, <em>not the truck.</em></h1>
+    <div class="flow">
+      <div class="ghost sh"><div class="lbl mute" style="font-family:Inter">Tech's notes</div>replaced cap, cleaned coil, 410A ok</div>
+      <div class="orb">AI</div>
+      <div class="card sum"><div class="lbl">For the customer</div>Today we replaced a worn capacitor, cleaned the outdoor coil and checked the refrigerant. Everything is running normally.</div>
+    </div>
+    <div class="also"><div class="lbl">More office work AI can draft</div>
+      <div class="chips"><span class="chip ai">Quotes</span><span class="chip ai">Tune-up reminders</span><span class="chip ai">Customer messages</span><span class="chip ai">Review replies</span></div>
+    </div>
+    <div class="ghost keep"><b>People stay in charge of</b> diagnosis, safety, pricing and anything you promise a customer.</div>
+  </div>
+  <div class="foot"><span class="f">Free guide</span><span class="pill">wardconsultingco.com</span></div>
+</section>
+
+<!-- 14 · Feb 23 2027 · what AI costs (4:5, light) -->
+<section id="p14" class="slide light v">
+  <div class="wm">Ward <span>Consulting</span></div>
+  <div class="tag">Free guide</div>
+  <div class="in">
+    <div class="eyebrow">Beyond the subscription</div>
+    <h1>What AI really costs a <em>small business</em></h1>
+    <div class="grid">
+      <div class="box c"><div class="n">1</div><h2>The tools</h2><p>Usually the smallest, most predictable part.</p><div class="meter"><i style="width:28%"></i></div></div>
+      <div class="box c"><div class="n">2</div><h2>The setup work</h2><p>Varies the most, depending on your systems.</p><div class="meter"><i class="wide" style="width:82%"></i></div></div>
+      <div class="box c"><div class="n">3</div><h2>Your team's time</h2><p>Learning it, and checking its work.</p><div class="meter"><i style="width:50%"></i></div></div>
+      <div class="box c"><div class="n">4</div><h2>Keeping it running</h2><p>Updates, tweaks and check-ins over time.</p><div class="meter"><i style="width:38%"></i></div></div>
+    </div>
+    <div class="q">Plus an honest look at when saved time turns into money, and when it's just time back.</div>
+  </div>
+  <div class="foot"><span class="f">Free guide</span><span class="pill">wardconsultingco.com</span></div>
+</section>
+
+<!-- 15 · Feb 25 2027 · 3 assumptions about AI (4:5) -->
+<section id="p15" class="slide dark v">
+  <div class="wm">Ward <span>Consulting</span></div>
+  <div class="in">
+    <div class="eyebrow">Myth check</div>
+    <h1>3 things people assume about AI <em>that usually aren’t true</em></h1>
+    <div class="myths">
+      <div class="card m"><div class="said"><span class="x">✕</span><span>“It’s only for big companies.”</span><span class="my">Myth</span></div><p>Small businesses use the same ChatGPT and Claude tools, on plans priced per person.</p></div>
+      <div class="card m"><div class="said"><span class="x">✕</span><span>“It’ll replace my people.”</span><span class="my">Myth</span></div><p>It mostly takes the busywork, so your team has more time for the work only they can do.</p></div>
+      <div class="card m"><div class="said"><span class="x">✕</span><span>“I’d have to be technical.”</span><span class="my">Myth</span></div><p>If you can write an email, you can use AI. The setup is the part we help with.</p></div>
     </div>
   </div>
   <div class="foot"><span class="f">Free 15-minute call</span><span class="pill">wardconsultingco.com</span></div>

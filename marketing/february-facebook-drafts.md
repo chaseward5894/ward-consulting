@@ -1,20 +1,20 @@
 # February 2027 Facebook Page posts: drafts for approval
 
-Drafted 2026-12-28. Nothing here is scheduled yet. Same rhythm as January: Tuesdays and Thursdays at 11:30 AM CT, Facebook Page only, no boost, no Story.
+Drafted 2026-12-28; wording approved by the owner 2026-12-28 ("Approved, make the graphics for all of them"). Nothing here is scheduled yet. Same rhythm as January: Tuesdays and Thursdays at 11:30 AM CT, Facebook Page only, no boost, no Story.
 Meta only lets us schedule 29 days ahead, so these can go into Business Suite from about Jan 4 (Feb 2) to Jan 27 (Feb 25). Once they're approved, I'll schedule each one as soon as Meta allows it.
 
-Every post ends with a question to get comments. Links use `utm_campaign=organic_posts`. Link posts show the website's standard preview card; posts 4 and 8 get new graphics, made once their wording is approved.
+Every post ends with a question to get comments. Links use `utm_campaign=organic_posts`. Every post is a photo post with its own graphic (the guide link goes in the caption). Graphics: `brand/facebook-posts/post-N.png`, built in `creative.html?p=N` and rendered with `render.ps1`.
 
-| # | Date | Topic | Format |
+| # | Date | Topic | Graphic |
 |---|------|-------|--------|
-| 1 | Tue Feb 2 | "One task" question (moved from Jan 8, already approved) | Photo, existing graphic |
-| 2 | Thu Feb 4 | Writing quotes with AI | Link to guide |
-| 3 | Tue Feb 9 | Is it safe to put business info into AI? | Link to guide |
-| 4 | Thu Feb 11 | Valentine's: show customers some love (review replies) | Photo, new graphic |
-| 5 | Tue Feb 16 | 10 tasks to hand to AI this week | Link to guide |
-| 6 | Thu Feb 18 | HVAC and plumbing | Link to guide |
-| 7 | Tue Feb 23 | What AI really costs a small business | Link to guide |
-| 8 | Thu Feb 25 | 3 things people assume about AI | Photo, new graphic |
+| 1 | Tue Feb 2 | "One task" question (moved from Jan 8, already approved) | post-7.png (existing) |
+| 2 | Thu Feb 4 | Writing quotes with AI | post-9.png |
+| 3 | Tue Feb 9 | Is it safe to put business info into AI? | post-10.png |
+| 4 | Thu Feb 11 | Valentine's: show customers some love (review replies) | post-11.png |
+| 5 | Tue Feb 16 | 10 tasks to hand to AI this week | post-12.png |
+| 6 | Thu Feb 18 | HVAC and plumbing | post-13.png |
+| 7 | Tue Feb 23 | What AI really costs a small business | post-14.png |
+| 8 | Thu Feb 25 | 3 things people assume about AI | post-15.png |
 
 ---
 
@@ -60,7 +60,7 @@ Text and graphic unchanged from the approved Jan 8 version, which now sits in Bu
 
 ## 4. Thu Feb 11: Valentine's (review replies)
 
-Graphic idea (made after approval): dark brand style, "Show your customers some love ❤️", with a sample review and a drafted reply marked "Draft: you approve before posting".
+Graphic: post-11.png.
 
 > Valentine's Day is Sunday, so here's an easy way to show your customers some love ❤️
 >
@@ -139,7 +139,7 @@ Graphic idea (made after approval): dark brand style, "Show your customers some 
 
 ## 8. Thu Feb 25: 3 things people assume about AI
 
-Graphic idea (made after approval): three crossed-out assumptions on a card, brand colors.
+Graphic: post-15.png.
 
 > 3 things people assume about AI that usually aren't true:
 >
