@@ -201,7 +201,7 @@ Approved 2026-12-28. Posted only by the one-time task "quitters-day-group-posts"
 > If you've been putting it off, book a free 15-minute call and we'll help you pick the first task:
 > https://wardconsultingco.com/?utm_source=facebook&utm_medium=social&utm_campaign=fb_groups&utm_content={group}#contact
 >
-> What's one task you'd love to never do by hand again?
+> What's at the top of your business's resolution list this year?
 
 ## Post 10B (Quitter's Day, Fri Jan 8 2027 only): Version B
 
@@ -214,7 +214,7 @@ Approved 2026-12-28. Posted only by the one-time task "quitters-day-group-posts"
 > That's what we do at Ward Consulting in Murfreesboro. If you'd like help picking the first one, book a free 15-minute call:
 > https://wardconsultingco.com/?utm_source=facebook&utm_medium=social&utm_campaign=fb_groups&utm_content={group}#contact
 >
-> Happy Friday, and good luck sticking with your goals 💪
+> Happy Friday! What's one resolution you're determined to keep for your business this year? 💪
 
 ## Reply templates (for comments and "anyone recommend…?" posts)
 
