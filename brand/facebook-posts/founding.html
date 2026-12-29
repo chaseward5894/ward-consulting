@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Founding-customer campaign graphic (DRAFT for approval, 2026-12-29). 1080x1350. Same look as creative.html p9-p15.
+     Render: msedge --headless=new --window-size=1080,1350 --screenshot=founding-1.png founding.html -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=block" rel="stylesheet">
+<style>
+  :root { --ink:#0f172a; --paper:#fafaf8; --accent:#1d4ed8; --sky:#60a5fa; --slate:#475569; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; font-family: "Inter", sans-serif; }
+  .slide { position: relative; width: 100%; height: 100%; color: #fff;
+    background: radial-gradient(circle at 78% 30%, rgba(37,99,235,.42), transparent 48%),
+                radial-gradient(circle at 10% 95%, rgba(29,78,216,.22), transparent 42%), var(--ink); }
+  .wm { position: absolute; top: 64px; left: 80px; font-weight: 700; font-size: 30px; letter-spacing: -.01em; }
+  .wm span { color: var(--sky); }
+  .tag { position: absolute; right: 80px; top: 66px; font-size: 17px; font-weight: 600; color: #cbd5e1; border: 1px solid rgba(255,255,255,.22); padding: 8px 16px; border-radius: 999px; }
+  .in { position: absolute; left: 80px; right: 80px; top: 232px; }
+  .eyebrow { font-size: 20px; font-weight: 700; letter-spacing: .22em; color: var(--sky); text-transform: uppercase; margin-bottom: 26px; }
+  h1 { margin: 0; font-weight: 800; letter-spacing: -.035em; line-height: 1.04; font-size: 84px; }
+  h1 em { font-style: normal; color: var(--sky); }
+  .sub { margin-top: 28px; font-size: 28px; line-height: 1.45; color: #cbd5e1; max-width: 860px; }
+  .steps { margin-top: 78px; display: flex; flex-direction: column; gap: 26px; }
+  .step { display: flex; gap: 28px; align-items: center; padding: 34px 34px; border-radius: 22px;
+          background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); }
+  .n { flex: none; width: 58px; height: 58px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #60a5fa, #1d4ed8);
+       box-shadow: 0 0 30px rgba(59,130,246,.6); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 24px; }
+  .step b { display: block; font-size: 29px; letter-spacing: -.015em; }
+  .step span { display: block; margin-top: 6px; font-size: 22px; color: #cbd5e1; }
+  .foot { position: absolute; left: 80px; right: 80px; bottom: 64px; display: flex; justify-content: space-between; align-items: center; }
+  .foot .f { font-size: 26px; font-weight: 700; }
+  .pill { background: #fff; color: var(--ink); font-weight: 700; font-size: 22px; padding: 16px 26px; border-radius: 999px; }
+</style></head>
+<body>
+<section class="slide">
+  <div class="wm">Ward <span>Consulting</span></div>
+  <div class="tag">Middle Tennessee</div>
+  <div class="in">
+    <div class="eyebrow">Founding customers</div>
+    <h1>Three local businesses. <em>One task</em> off your plate.</h1>
+    <div class="sub">Pick one repetitive job you'd like to stop doing yourself. We'll help you fix it at special founding-customer pricing.</div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div><b>A free 15-minute call</b><span>We find the task worth fixing first.</span></div></div>
+      <div class="step"><div class="n">2</div><div><b>One clear scope, one fixed price</b><span>Agreed in writing before any work starts.</span></div></div>
+      <div class="step"><div class="n">3</div><div><b>Built and tested with you</b><span>Then handed off, in accounts you own.</span></div></div>
+    </div>
+  </div>
+  <div class="foot"><span class="f">Make AI work for your business.</span><span class="pill">wardconsultingco.com</span></div>
+</section>
+</body></html>
