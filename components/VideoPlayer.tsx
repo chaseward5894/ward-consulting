@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import type { Video } from "@/lib/videos";
+import type { PlayableVideo } from "@/lib/videos";
 
 export const PLAY_EVENT = "wc:play-video";
 
@@ -12,15 +12,16 @@ export function requestPlay(id: string) {
 }
 
 type Props = {
-  video: Video;
+  video: PlayableVideo;
   sizes: string;
   large?: boolean;
+  vertical?: boolean; // 9:16 short versions
   poster?: string; // overrides video.poster (the homepage uses the overview's original hero still)
 };
 
 // Shows only a lightweight poster until the visitor presses play: no video bytes
 // are downloaded before that, nothing autoplays, and sound only starts on request.
-export default function VideoPlayer({ video, sizes, large = false, poster = video.poster }: Props) {
+export default function VideoPlayer({ video, sizes, large = false, vertical = false, poster = video.poster }: Props) {
   const [started, setStarted] = useState(false);
   const wrapper = useRef<HTMLDivElement>(null);
   const player = useRef<HTMLVideoElement>(null);
@@ -44,7 +45,10 @@ export default function VideoPlayer({ video, sizes, large = false, poster = vide
   };
 
   return (
-    <div ref={wrapper} className="relative aspect-video w-full overflow-hidden rounded-2xl bg-ink shadow-sm ring-1 ring-slate-900/10">
+    <div
+      ref={wrapper}
+      className={`relative ${vertical ? "aspect-[9/16] rounded-xl" : "aspect-video rounded-2xl"} w-full overflow-hidden bg-ink shadow-sm ring-1 ring-slate-900/10`}
+    >
       {started ? (
         <video
           ref={player}
@@ -79,7 +83,8 @@ export default function VideoPlayer({ video, sizes, large = false, poster = vide
               </svg>
             </span>
             Play
-            <span className="font-medium tabular-nums text-slate-500">{video.duration}</span>
+            {/* Short versions show their length next to the player, so the pill fits the narrow poster */}
+            {!vertical && <span className="font-medium tabular-nums text-slate-500">{video.duration}</span>}
           </span>
         </button>
       )}

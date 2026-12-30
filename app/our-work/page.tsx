@@ -10,12 +10,12 @@ import LeadSystem from "@/components/LeadSystem";
 import CrmShowcase from "@/components/CrmShowcase";
 import CtaBand from "@/components/CtaBand";
 import BookCall from "@/components/BookCall";
-import { videos, type VideoKind } from "@/lib/videos";
+import { ourWorkVideos, type VideoKind } from "@/lib/videos";
 
 export const metadata: Metadata = {
   title: "Our Work: AI & Automation Demos | Ward Consulting",
   description:
-    "Short demo videos of lead capture, AI tools connected to everyday business software, and modern websites, each labeled as real or illustrative.",
+    "Short demo videos of lead capture, estimate follow-up, technician reports, AI tools connected to everyday business software, and modern websites, each labeled so you know what's real.",
   alternates: { canonical: "/our-work" },
   openGraph: { images: [OG_IMAGE],
     title: "Our Work | Ward Consulting",
@@ -32,6 +32,7 @@ const labels: { kind: VideoKind; meaning: string }[] = [
   { kind: "Our own website", meaning: "Real footage of a website we designed and built." },
   { kind: "Illustrative example", meaning: "Shows how something could work, using example data. Not a client project or a specific product." },
   { kind: "Brand overview", meaning: "A short promotional video about what we do." },
+  { kind: "Working demo", meaning: "A working setup we built and ran for a made-up business. Every name, job and price is sample data." },
 ];
 
 export default function OurWorkPage() {
@@ -42,9 +43,9 @@ export default function OurWorkPage() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd([{ name: "Our Work", path: "/our-work" }])) }} />
         <PageIntro
           title="See AI and automation working"
-          intro="Short videos, each under a minute, with sound and on-screen captions. Every one is labeled, so you always know what's a real, running system and what's an illustration."
+          intro="Short videos, about a minute or less, with sound and on-screen captions. Every one is labeled, so you always know what's a real, running system, what's a demo with sample data and what's an illustration."
         >
-          <dl className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <dl className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {labels.map((label) => (
               <div key={label.kind} className="rounded-xl border border-slate-200 bg-surface p-4">
                 <dt>
@@ -56,7 +57,7 @@ export default function OurWorkPage() {
           </dl>
         </PageIntro>
 
-        {videos.map((video, index) => (
+        {ourWorkVideos.map((video, index) => (
           <section
             key={video.id}
             id={video.id}
@@ -66,6 +67,31 @@ export default function OurWorkPage() {
             <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
               <div className="lg:col-span-7">
                 <VideoPlayer video={video} sizes="(min-width: 1152px) 640px, (min-width: 1024px) 58vw, 100vw" />
+                {video.short && (
+                  <div className="mt-5 flex items-start gap-4 sm:gap-5 rounded-xl border border-slate-200 p-3 sm:p-4">
+                    <div className="w-32 sm:w-36 shrink-0">
+                      <VideoPlayer video={video.short} vertical sizes="144px" />
+                    </div>
+                    <div className="min-w-0 pt-1">
+                      <p className="text-sm font-semibold text-ink">
+                        Short version <span className="font-medium text-slate-500 tabular-nums">· {video.short.duration}</span>
+                      </p>
+                      <p className="mt-1.5 text-base sm:text-sm text-slate-600 leading-relaxed">
+                        The same demo in under 30 seconds, made to watch on a phone.
+                      </p>
+                      <details className="mt-2">
+                        <summary className="cursor-pointer py-3 sm:py-1 text-sm font-semibold text-ink hover:text-accent">
+                          Short version transcript
+                        </summary>
+                        <div className="mt-2 space-y-2 text-base sm:text-sm text-slate-600 leading-relaxed">
+                          {video.short.transcript.map((line) => (
+                            <p key={line}>{line}</p>
+                          ))}
+                        </div>
+                      </details>
+                    </div>
+                  </div>
+                )}
               </div>
               <div className="lg:col-span-5">
                 <div className="flex items-center gap-3">
