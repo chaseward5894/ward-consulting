@@ -2,6 +2,22 @@
 
 Posted as the Ward Consulting Page only. Every post here was approved by the owner before it was scheduled.
 
+## Reel: Estimate follow-up demo (Thu Jan 7, 2027, 11:30 AM CT)
+
+**Status:** video and caption approved 2026-12-30. Scheduled in Business Suite on 2026-12-30 as a Reel (full-quality `ward-estimate-followup-reel.mp4`, 27 s, 1080×1920, from WardConsultingVideos/output/demo-videos-2026-12-30). Thumbnail: the "Sent the estimate. Heard nothing back." opening frame. No music added, no boost, no Story, no groups, Facebook's auto-captions off (captions are burned in), audience Public.
+
+> Sent an estimate and never heard back? In this demo, each morning starts with a list of who's due for a follow-up, and AI writes a friendly first draft with the right total. The owner reads it, changes anything, and sends it. Nothing goes out on its own.
+>
+> (Demo: made-up business, sample data.) Free consultation: wardconsultingco.com
+
+## Reel: Technician reports demo (Thu Jan 28, 2027, 11:30 AM CT)
+
+**Status:** video and caption approved 2026-12-30. Scheduled in Business Suite on 2026-12-30 as a Reel (full-quality `ward-technician-reports-reel.mp4`, 25 s, 1080×1920). Thumbnail: the "A clean report. A clear note." frame. Same settings as the Jan 7 Reel.
+
+> Rough notes from the truck, turned into a clean office summary, a customer-friendly note and a completion form ready to sign. Notes are typed, or dictated with the phone's keyboard. The office checks everything before it goes out.
+>
+> (Demo: made-up business, sample data.) Free consultation: wardconsultingco.com
+
 ## Page post: Quitter's Day (Fri Jan 8, 2027, 11:30 AM CT)
 
 **Status:** approved 2026-12-28. Scheduled in Business Suite on 2026-12-28 (photo post, image `brand/facebook-posts/post-8.png`, caption checked word for word, no boost, no Story). It replaced the "What's one task your team repeats every day?" post, which was moved to Drafts in Business Suite to reschedule in February.
