@@ -64,7 +64,7 @@ const areas = [
     tools: "Reusable instructions, skills, scheduled AI tasks and supported third-party apps",
     items: [
       "Reusable AI instructions and skills",
-      "AI agents that check for work and prepare it for your approval",
+      "AI agents that handle routine steps and flag what needs you",
       "Connecting supported third-party apps",
       "Workflows fitted to your existing processes",
       "Custom integrations where technically feasible",

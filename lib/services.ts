@@ -14,7 +14,7 @@ export type Service = {
 export const aiService: Service = {
   id: "ai-consulting",
   name: "AI Consulting & Implementation",
-  outcome: "Find where AI saves real time in your business, then put the right tools to work, from AI your team uses every day to automations and AI agents that handle routine follow-through with your approval.",
+  outcome: "Find where AI saves real time in your business, then put it to work: AI your team uses every day, automations that connect your software, and AI agents that keep routine work moving.",
   highlights: [
     "AI Quick Start: a fixed-scope first project",
     "AI strategy and readiness assessments",
@@ -22,7 +22,7 @@ export const aiService: Service = {
     "ChatGPT and Claude setup for your team",
     "Plugins and integrations with your software",
     "Practical AI workflows for everyday tasks",
-    "AI agents for routine follow-through, with your approval",
+    "AI agents for routine follow-up and admin",
     "Hands-on training for owners and staff",
     "Ongoing guidance as the tools change",
   ],
@@ -55,7 +55,7 @@ export const aiService: Service = {
     },
     {
       title: "AI agents for routine work",
-      detail: "AI agents that check for work on a schedule, such as new inquiries, open estimates or a busy inbox, work out what each item needs and prepare the reply or follow-up for you to approve. Anything sent to a customer, involving money or changing your records waits for a person, and every run is logged. It's a newer kind of setup for us, so each one starts in draft-only mode in your own accounts.",
+      detail: "AI agents that check for work on a schedule or as it arrives, such as new inquiries, open estimates or a busy inbox, handle the routine steps and flag what needs a person. We agree with you which actions run on their own and which wait for your OK, such as anything sent to customers, involving money or changing your records, and test everything in your own accounts before it goes live.",
     },
     {
       title: "Training and usage guidelines",
@@ -67,7 +67,7 @@ export const aiService: Service = {
     },
   ],
   schemaDescription:
-    "AI opportunity assessments, AI strategy, tool selection, ChatGPT and Claude setup, plugins and integrations, AI workflows, AI agents with human approval, training and ongoing guidance for small businesses.",
+    "AI opportunity assessments, AI strategy, tool selection, ChatGPT and Claude setup, plugins and integrations, AI workflows, AI agents, training and ongoing guidance for small businesses.",
 };
 
 // Service added Dec 2026. Never describe it as new or newer for us (owner, 2026-12-31). Copy is limited to what commercial voice platforms

@@ -59,7 +59,7 @@ export const aiToolsFaqs: Faq[] = [
   {
     question: "Can AI agents handle work on their own?",
     answer:
-      "Some routine work, within limits. An AI agent can check for new inquiries, open estimates or a busy inbox on a schedule, work out what each item needs and prepare the reply or follow-up. We set them up so anything that goes to a customer, involves money or changes your records waits for your approval, and every run is logged. It's a newer kind of setup for us, so we start in draft-only mode in your own accounts and turn more on only once you trust it. If a simpler automation does the job, we'll recommend that instead.",
+      "Yes, for routine work, within limits you set. An AI agent can check new inquiries, open estimates or a busy inbox on a schedule, sort and summarize what came in, draft replies and follow-ups, and flag what needs a person. We agree with you up front which actions it takes on its own and which wait for your OK, like anything sent to customers, involving money or changing your records, and we test it in your own accounts before it goes live. If a simpler automation does the job, we'll recommend that instead.",
   },
   {
     question: "Will callers know they're talking to an AI receptionist?",
