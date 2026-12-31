@@ -93,7 +93,7 @@ Google says local results are based mainly on **relevance**, **distance** and **
 - **Prominence:** how well known the business is. That covers reviews (count and rating), mentions and links from other sites, articles and directories, and Google's view of the website's standing. Competitors lead here mainly on reviews and roundup or Chamber mentions.
 - **What we can do honestly:** keep categories, services and the description accurate; earn genuine reviews from real clients; earn real local mentions. Distance is mostly fixed.
 
-## Fixes completed in the repo (tested; not deployed until Chase approves)
+## Fixes completed in the repo (approved; deployed Dec 30 in commit 087cf8f)
 1. **Shorter titles** on the pages that matter for local search; Bing flagged two as errors.
    - Home: "Small Business AI Consulting in Murfreesboro, TN | Ward Consulting" (was 78 characters)
    - Murfreesboro: "AI Consulting in Murfreesboro, TN | Ward Consulting" (was 71)
@@ -109,6 +109,24 @@ Google says local results are based mainly on **relevance**, **distance** and **
 Checks: `tsc` clean, `npm test` 10/10, production build passes (35 pages). A local production server confirmed the new titles, canonicals, sitemap dates, llms.txt and sameAs.
 
 **Deliberately not changed:** the homepage design and copy, no new SEO pages, no keyword additions. Titles over 65 characters on guides and industry pages are low priority and were left alone.
+
+## Deploy and submission log (Dec 30, after approval)
+- **Deployed:** commit 087cf8f, plus this report in 68b366c. Pushed to master and live on Vercel within about 60 seconds. A fresh build passed first (35/35 pages, tests 10/10). Before pushing I checked that the remote had no newer commits.
+- **Checked live:**
+  - Titles: home 66 characters, Murfreesboro 51, Nashville 62, training 58, Our Work 49.
+  - Sitemap: the root URL now ends in a slash, with lastmod 2026-12-30.
+  - llms.txt: has the "Business profiles" section.
+  - JSON-LD sameAs: lists the GBP, Yelp and Facebook profiles.
+  - Googlebot: gets 200.
+- **IndexNow:** returned 200 OK for 8 URLs: /, /ai-consulting-murfreesboro-tn, /ai-consulting-nashville-tn, /chatgpt-claude-training, /our-work, /ai-tools, /sitemap.xml and /llms.txt. This reaches Bing, Yandex and other IndexNow engines. Google doesn't use IndexNow.
+- **Google Search Console:** "Indexing requested" (added to the priority crawl queue) was confirmed for 6 pages: /, /ai-consulting-murfreesboro-tn, /ai-consulting-nashville-tn, /chatgpt-claude-training, /our-work and /ai-for-home-service-businesses (that last one was "Discovered – currently not indexed").
+  - /guides/ai-phone-receptionist now inspects as "URL is on Google", so no request was needed.
+  - sitemap.xml was resubmitted: Success, 22 pages, read Dec 30.
+  - A request only queues a crawl. It doesn't guarantee indexing or a ranking change.
+- **Bing Webmaster Tools:** "6 URLs submitted successfully" for /, the Murfreesboro, Nashville, training, Our Work and AI Tools pages (daily quota 100). sitemap.xml was resubmitted: "successfully submitted for processing".
+- **Yelp:** nothing was changed. "IT Services & Computer Repair" is still listed. In the category editor, the consulting-related options are Business Consulting (already our first category), Software Development, Marketing and Art Consultants. Yelp has no AI, technology or training category for this kind of work. Recommendation: remove the category, or replace it with Professional Services > Software Development. This needs Chase's approval.
+- **Bing Places:** we aren't signed in. Searching "Ward Consulting Murfreesboro TN" on Bing Maps shows only the city, so the listing isn't public yet. Its publication status can only be seen after the owner signs in.
+- **GBP hours:** the profile says 9:00 AM–10:00 PM every day. The public booking page offers Mon–Fri 5:00–8:00 PM (last slot 7:30), Sat 10:30 AM–2:00 PM, and nothing on Sunday. So the profile overstates availability. Yelp shows the same 9–10 daily hours. Nothing was changed; this needs Chase's decision.
 
 ## Prioritized action plan
 
