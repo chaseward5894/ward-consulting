@@ -15,7 +15,7 @@ import { ourWorkVideos, type VideoKind } from "@/lib/videos";
 export const metadata: Metadata = {
   title: "Our Work: AI & Automation Demos | Ward Consulting",
   description:
-    "Short demo videos of lead capture, estimate follow-up, technician reports, AI tools connected to everyday business software, and modern websites, each labeled so you know what's real.",
+    "Short demo videos of lead capture, estimate follow-up, technician reports, QuickBooks invoicing, website request sorting, AI tools connected to everyday business software, and modern websites, each labeled so you know what's real.",
   alternates: { canonical: "/our-work" },
   openGraph: { images: [OG_IMAGE],
     title: "Our Work | Ward Consulting",
@@ -43,7 +43,7 @@ export default function OurWorkPage() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd([{ name: "Our Work", path: "/our-work" }])) }} />
         <PageIntro
           title="See AI and automation working"
-          intro="Short videos, about a minute or less, with sound and on-screen captions. Every one is labeled, so you always know what's a real, running system, what's a demo with sample data and what's an illustration."
+          intro="Short videos, most about a minute, with sound and on-screen captions. Every one is labeled, so you always know what's a real, running system, what's a demo with sample data and what's an illustration."
         >
           <dl className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {labels.map((label) => (
@@ -77,7 +77,7 @@ export default function OurWorkPage() {
                         Short version <span className="font-medium text-slate-500 tabular-nums">· {video.short.duration}</span>
                       </p>
                       <p className="mt-1.5 text-base sm:text-sm text-slate-600 leading-relaxed">
-                        The same demo in under 30 seconds, made to watch on a phone.
+                        The same demo in under 40 seconds, made to watch on a phone.
                       </p>
                       <details className="mt-2">
                         <summary className="cursor-pointer py-3 sm:py-1 text-sm font-semibold text-ink hover:text-accent">
