@@ -43,9 +43,9 @@ export const videos: Video[] = [
     seconds: 49,
     kind: "Brand overview",
     summary:
-      "What we do and how we think about it: practical AI, automation that removes busywork, customer workflows that never drop an inquiry, and websites that make it easy to reach you.",
+      "Practical AI for small businesses. We pick the right tools, set them up around the software you already run, and train your team, so less of your week goes to busywork.",
     whatIsReal:
-      "A promotional overview. It combines real footage of this website and its lead system with illustrative screens built on example data. It does not show a client project.",
+      "A brand overview: real footage of our website plus illustrative screens.",
     service: { label: "Explore our services", href: "/services" },
     transcript: [
       "Most small businesses don't need more software. They need less busywork.",
@@ -67,9 +67,9 @@ export const videos: Video[] = [
     seconds: 45,
     kind: "Real system",
     summary:
-      "The system behind this website's consultation form: an instant owner alert, an automatic confirmation to the customer, and every request logged and tracked in Google Sheets.",
+      "Never leave a new customer waiting. Every inquiry gets an instant confirmation, you get an alert with every detail, and each request is logged and tracked so none slip through.",
     whatIsReal:
-      "The website and form are real and the workflow runs on this site today. The demo submission was not sent, and the customer, emails and spreadsheet row shown use example data (“Riley Demo”, example.com).",
+      "The real system running on this website. Customer details are example data.",
     service: { label: "Customer & Sales Automation", href: "/services#customer-automation" },
     transcript: [
       "When a new customer reaches out, every minute counts. Here's the lead capture system running on the Ward Consulting website.",
@@ -90,9 +90,9 @@ export const videos: Video[] = [
     seconds: 29,
     kind: "Illustrative example",
     summary:
-      "How we help you choose ChatGPT or Claude, connect supported apps like QuickBooks or Google Workspace, and set them up to draft routine work for a person to approve.",
+      "Put ChatGPT or Claude to work inside the tools you already use, like QuickBooks or Google Workspace where supported. AI drafts the routine work; your team reviews and approves.",
     whatIsReal:
-      "The website footage is real. The AI assistant screen is an illustration with example data, not a specific product or a client's system. Product names are trademarks of their owners; we are not affiliated with or endorsed by them.",
+      "An illustration with example data. We're not affiliated with these products.",
     service: { label: "AI Tools & Integrations", href: "/ai-tools" },
     transcript: [
       "ChatGPT and Claude can now connect to the software your business already runs on.",
@@ -111,8 +111,9 @@ export const videos: Video[] = [
     seconds: 14,
     kind: "Our own website",
     summary:
-      "A quick look at a modern, fast website that works on phones and computers, with a lead form wired into the business behind it.",
-    whatIsReal: "Real footage of the Ward Consulting website, which we designed and built, on desktop and mobile.",
+      "A fast, modern website that looks sharp on every screen and makes it easy for customers to reach you.",
+    whatIsReal:
+      "Our own website, designed and built by us.",
     service: { label: "Websites & Digital Solutions", href: "/services#websites" },
     transcript: ["Modern websites that look sharp on every screen, and make it easy for customers to reach you."],
   },
@@ -134,9 +135,9 @@ export const workingDemos: Video[] = [
     seconds: 68,
     kind: "Working demo",
     summary:
-      "Estimates that go quiet land on a short follow-up list each morning, with a check-in on business day 3 and a last note on business day 10. AI drafts each message from the real estimate details, and the owner reads it, edits it and sends it.",
+      "Win back the estimates that go quiet. Each morning you get a short list of who's due, with a friendly follow-up already drafted by AI from the real price and job. Make any changes and hit send.",
     whatIsReal:
-      "A working demo we built and ran for a made-up heating company, Sample Creek Heating & Air. The estimate list and the morning email are screenshots of the demo running in Google Sheets and Gmail, and the follow-up draft is the text the AI actually wrote in our test. The pushy draft was written badly on purpose to test the check. The approve button is an illustration, and in the demo nothing is sent. Every name, job and price is sample data.",
+      "A working demo for a made-up heating company. The drafts are real AI output from our test.",
     service: { label: "Customer & Sales Automation", href: "/services#customer-automation" },
     transcript: [
       "Most estimates don't get a no. They just go quiet.",
@@ -174,9 +175,9 @@ export const workingDemos: Video[] = [
     seconds: 66,
     kind: "Working demo",
     summary:
-      "A tech's quick notes from the job become a clean summary for the office, a parts list and a plain-English note for the customer. The completion form fills in from the job record, and the office reviews everything before it goes out.",
+      "Turn rough truck notes into finished paperwork. AI writes the office summary, the parts list and a plain-English note for the customer, and the completion form fills itself in. Your office reviews and sends.",
     whatIsReal:
-      "A working demo for the same made-up heating company. The completion form is a screenshot of a document the demo created in Google Docs, and the office summary, parts list and customer note are the text the AI actually wrote in our test. The draft with the extra part and warranty was written badly on purpose to test the check. The phone and the review step are illustrations. Every name and job is sample data.",
+      "A working demo for a made-up heating company. The written text is real AI output from our test.",
     service: { label: "Business Process Automation", href: "/services#process-automation" },
     transcript: [
       "Your tech finishes the job and sends notes like this. Then someone in the office has to make sense of them.",
@@ -214,9 +215,9 @@ export const workingDemos: Video[] = [
     seconds: 64,
     kind: "Working demo",
     summary:
-      "Finished jobs are matched to QuickBooks customers by email or phone, never by name alone. Jobs whose customer, item and price all check out become invoices, anything unclear waits for a person, and running it twice never invoices a job twice. No invoice is emailed until the bookkeeper checks it.",
+      "Stop typing jobs into QuickBooks twice. Finished jobs become invoices on their own when the customer, item and price check out, and anything unclear waits for your bookkeeper. No job gets invoiced twice, and nothing goes out unchecked.",
     whatIsReal:
-      "A working demo for the same made-up heating company, run in a QuickBooks Online practice company (Intuit's sandbox for testing). The five invoices, the held jobs and the second run that created nothing are real results from that test, redrawn as an animation. The bookkeeper's review step is an illustration. The workflow runs on fixed rules. Every name, job and price is sample data.",
+      "A working demo for a made-up heating company, tested in a QuickBooks practice company.",
     service: { label: "Business Process Automation", href: "/services#process-automation" },
     transcript: [
       "If your office types finished jobs into QuickBooks by hand, here's what a simple sync can do.",
@@ -253,9 +254,9 @@ export const workingDemos: Video[] = [
     seconds: 78,
     kind: "Working demo",
     summary:
-      "Each website request gets a label as it comes in: service calls and billing questions for the office, quotes for the owner, out-of-area ZIP codes checked before booking, and spam kept but never answered. Requests that mention a gas smell, smoke or a carbon monoxide alarm are labeled urgent, and their reply starts with the safety steps.",
+      "Stop sorting the inbox by hand. Every website request is labeled the moment it arrives: quotes to the owner, service calls and billing to the office, a reply written for each customer, and spam kept out of the way.",
     whatIsReal:
-      "A working demo for the same made-up heating company, built in Make. The labels and replies on screen are what the workflow produced in our test of eleven sample requests, redrawn as an animation. The replies were written, not delivered. The safety steps printed on the form are a proposed website feature we haven't built. The workflow runs on fixed rules. Every name and request is sample data.",
+      "A working demo for a made-up heating company, built and tested in Make.",
     service: { label: "Customer & Sales Automation", href: "/services#customer-automation" },
     transcript: [
       "If your website requests all land in one inbox, someone has to read and sort every one.",

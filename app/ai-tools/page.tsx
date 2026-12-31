@@ -44,7 +44,8 @@ export default function AIToolsPage() {
             </div>
             <div className="lg:col-span-5">
               <VideoKindBadge kind={aiVideo.kind} />
-              <p className="mt-3 text-base sm:text-sm text-slate-600 leading-relaxed">{aiVideo.whatIsReal}</p>
+              <p className="mt-3 text-slate-600 leading-relaxed">{aiVideo.summary}</p>
+              <p className="mt-2 text-sm text-slate-500 leading-relaxed">{aiVideo.whatIsReal}</p>
             </div>
           </div>
         </PageIntro>

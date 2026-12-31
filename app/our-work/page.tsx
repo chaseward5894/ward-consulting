@@ -102,10 +102,7 @@ export default function OurWorkPage() {
                   {video.title}
                 </h2>
                 <p className="mt-3 text-slate-600 leading-relaxed">{video.summary}</p>
-                <div className="mt-5 rounded-xl border border-slate-200 bg-paper/60 p-4">
-                  <p className="text-sm font-semibold text-ink mb-1.5">What you&apos;re seeing</p>
-                  <p className="text-base sm:text-sm text-slate-600 leading-relaxed">{video.whatIsReal}</p>
-                </div>
+                <p className="mt-3 text-sm text-slate-500 leading-relaxed">{video.whatIsReal}</p>
                 <details className="mt-4 group">
                   <summary className="cursor-pointer py-3 sm:py-1 text-sm font-semibold text-ink hover:text-accent">Read the transcript</summary>
                   <div className="mt-2 space-y-2 text-base sm:text-sm text-slate-600 leading-relaxed">
