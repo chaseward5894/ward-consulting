@@ -9,7 +9,7 @@ Labels: **Confirmed** means checked directly today, in the live site, an account
 The site itself is not the problem. Google, Bing and OpenAI's search crawler can reach it, both key pages are indexed in Google and Bing, and the Murfreesboro page already ranks on page 1 of Google for all three target searches. What holds back AI answers is the information *around* the site:
 
 1. **Some search indexes still hold the old homepage.** Brave Search (used by several AI assistants) still shows the early-December homepage: "Lead Response & Google Review Automation for Local Service Businesses", based in Nashville, with the $300 / $400 / $600 packages. This is the "outdated homepage with old prices and conflicting city" that assistants repeat. Confirmed in Brave and in a separate web-search tool. Bing's copy is newer but dates from Dec 24–26, before the Dec 28 metadata update.
-2. **Weak local signals compared with competitors.** There are 0 reviews on Google and Yelp. The Bing Places listing still isn't live on Bing Maps. Yelp still lists "IT Services & Computer Repair". Competitors in the Google map pack have 8–12 five-star reviews.
+2. **Weaker local signals than the map-pack competitors.** Google ranks local results on relevance, distance and prominence (see "How local ranking works" below). There is no single proven cause, but compared with the three map-pack businesses we have no reviews (they have 1–12), no storefront address near the searcher (we're a service-area business), only a general "Consultant" category, and fewer mentions on other sites. The Bing Places listing isn't live on Bing Maps yet, and Yelp still lists "IT Services & Computer Repair".
 3. **AI answers lean on listings and roundup articles.** Industry studies find Yelp in most ChatGPT local answers, and OpenAI doesn't publish its local data sources. A "5 AI service providers in Murfreesboro" roundup (peekwire.com) and the Rutherford County Chamber's "AI & Technology Consulting" directory both exclude us.
 
 No change can guarantee a mention by ChatGPT or any other assistant. The plan below fixes what is in our control and measures the rest.
@@ -47,7 +47,7 @@ No change can guarantee a mention by ChatGPT or any other assistant. The plan be
   - Service-area business with no address, 12 service areas (Murfreesboro, Smyrna, La Vergne, Nashville, Franklin, Brentwood, Mt. Juliet, Lebanon, plus Rutherford, Davidson, Williamson and Wilson counties).
   - Hours 9 AM–10 PM daily. Current AI-first description.
 - Gaps:
-  - **0 reviews.** That's the main reason we aren't in the map pack.
+  - **0 reviews.** This is one prominence signal among several; see "How local ranking works".
   - Google marks the profile strength as incomplete; "Opening date" is empty.
   - 78 people saw the profile in search last month. 7 customer interactions all year.
 
@@ -86,6 +86,13 @@ I found no live directory with our old prices. The old prices and the Nashville 
 
 Most of what these competitors have that we lack is reviews and mentions on other sites, not better pages. Our Murfreesboro page already outranks most of them on Google.
 
+## How local ranking works (what we can and can't influence)
+Google says local results are based mainly on **relevance**, **distance** and **prominence** (Google Business Profile Help, "Tips to improve your local ranking on Google"). No one outside Google knows the exact weighting, and reviews alone don't decide a ranking.
+- **Relevance:** how well the profile and website match the search. That covers the primary and secondary categories ("Consultant", "Business management consultant"; Google has no "AI consultant" category), the description, services and website content. Ours is strong on the website and fair on the profile.
+- **Distance (proximity):** how far the business is from the searcher or the searched place. Service-area businesses don't show an address. Google doesn't publish how it measures their distance; the common view among practitioners is that it uses the hidden verified address. Competitors with a public address in central Murfreesboro (e.g. Enterprise Intelligence Group on N Thompson Ln) have an advantage we can't copy without publishing an address. You decided not to publish one.
+- **Prominence:** how well known the business is. That covers reviews (count and rating), mentions and links from other sites, articles and directories, and Google's view of the website's standing. Competitors lead here mainly on reviews and roundup or Chamber mentions.
+- **What we can do honestly:** keep categories, services and the description accurate; earn genuine reviews from real clients; earn real local mentions. Distance is mostly fixed.
+
 ## Fixes completed in the repo (tested; not deployed until Chase approves)
 1. **Shorter titles** on the pages that matter for local search; Bing flagged two as errors.
    - Home: "Small Business AI Consulting in Murfreesboro, TN | Ward Consulting" (was 78 characters)
@@ -96,7 +103,7 @@ Most of what these competitors have that we lack is reviews and mentions on othe
 3. **Sitemap:**
    - The homepage is now listed as `https://wardconsultingco.com/` with a trailing slash, to match what Search Console inspects.
    - Real `lastmod` dates: 2026-12-30 for home, AI Tools, Our Work and the 3 local pages, which changed since Dec 28.
-4. **llms.txt:** new "Business profiles" section (Google Business Profile, Yelp and Facebook links). Also a two-line note: we're based in Murfreesboro, we aren't affiliated with other businesses named Ward Consulting, we don't publish prices, and the starter packages on an earlier version of the site are no longer offered.
+4. **llms.txt** (informational only; there's no evidence any assistant ranks sites by it): new "Business profiles" section (Google Business Profile, Yelp and Facebook links). Also a two-line note: we're based in Murfreesboro, we aren't affiliated with other businesses named Ward Consulting, we don't publish prices, and the starter packages on an earlier version of the site are no longer offered.
 5. The profile links now live in one place (`PROFILE_LINKS` in lib/schema.ts). The Organization `sameAs` and llms.txt both read from it.
 
 Checks: `tsc` clean, `npm test` 10/10, production build passes (35 pages). A local production server confirmed the new titles, canonicals, sitemap dates, llms.txt and sameAs.
@@ -117,7 +124,7 @@ Checks: `tsc` clean, `npm test` 10/10, production build passes (35 pages). A loc
 
 ### This week (owner)
 5. **Bing Places:** sign in at bing.com/forbusiness (Ward Google account, "Continue with Google") and check that the listing moved from "Pending publish" to "Published". If it's still pending after Jan 5, use the dashboard's support link.
-6. **Reviews:** this is the biggest lever for the map pack and for ChatGPT's local answers. Ask only real clients, and real contacts who have actually seen the work, to leave a review on the Google review link (https://g.page/r/CTnetSsbxuriECE/review). Yelp forbids asking for Yelp reviews, so never ask there. Never write, buy or swap reviews.
+6. **Reviews (prominence):** reviews are one prominence signal, not a proven sole cause. Ask **only people who have actually received or experienced Ward's services**, such as paying clients, or someone who received a real consultation or deliverable, for a review on the Google review link (https://g.page/r/CTnetSsbxuriECE/review). Never ask friends or acquaintances who haven't used the service. Never write, buy, swap or incentivize reviews. Yelp forbids asking for Yelp reviews, so never ask there. Until the first clients, there's nothing to request.
 7. **GBP:** add an Opening date if you're comfortable with it. Keep posting weekly; the posts are already scheduled.
 
 ### Next 30 days (local authority, $0 options; each needs approval)
@@ -135,7 +142,7 @@ New city or keyword pages, review gating or incentives, paid "AI visibility" ser
 | Approve the deploy of the repo fixes | Pushing master changes the live site |
 | Approve the Yelp category removal | Public listing change |
 | Bing Places status check | Google sign-in popup has to be completed by you |
-| Ask real clients and contacts for Google reviews | Must come from you, to real customers |
+| Ask actual clients (people who received Ward's services) for Google reviews | Must come from you, to real customers only |
 | Decide on Foursquare, Chamber (paid) and roundup outreach | New accounts, a cost, or outreach |
 | Optional: Search Console Domain property | Needs a Namecheap DNS TXT record; Namecheap needs your sign-in |
 
@@ -174,7 +181,7 @@ Brave shows the old homepage. Copilot citations: 2.
 **Day-30 success looks like:**
 - Brave and Bing show the current homepage title and description, and the old prices no longer appear in assistant answers.
 - Bing Places is live.
-- The first genuine reviews are on Google.
+- Any first clients have been offered the review link.
 - Search Console shows Murfreesboro queries with impressions.
 - At least one AI assistant names Ward Consulting with correct details in the weekly test.
 
