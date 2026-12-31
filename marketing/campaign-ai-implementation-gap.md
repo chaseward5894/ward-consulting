@@ -79,6 +79,8 @@ Link for every post (the standard organic UTM tag, plus a content tag per post):
 
 ## G3: Thu Jan 14 · image `campaign/g3.png` (call card labeled "Illustrative example · not a real call")
 
+**Edited 2026-12-31 (owner):** the scheduled post's sentence "It's a newer service for us, so every setup starts with a free conversation about whether it fits." was removed in Business Suite; date, time and image unchanged.
+
 > On a roof. In a crawlspace. Under a sink. Who answers the phone?
 >
 > For HVAC, plumbing and electrical crews, calls come in at the worst times. An AI phone receptionist can pick up when
@@ -89,7 +91,7 @@ Link for every post (the standard organic UTM tag, plus a content tag per post):
 > • Puts calls that can't wait straight through to you
 >
 > It tells callers it's an AI assistant, runs in your business's own account, and we test it with you before it takes a
-> real call. It's a newer service for us, so every setup starts with a free conversation about whether it fits.
+> real call.
 >
 > (The call in the picture is an illustrative example.)
 >

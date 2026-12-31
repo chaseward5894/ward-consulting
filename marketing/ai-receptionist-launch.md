@@ -1,6 +1,6 @@
 # AI Phone Receptionist: launch drafts (December 17, 2026)
 
-Status: the Facebook post was **approved and scheduled for Wed Dec 23, 2026, 11:30 AM CT** (text and link only, no image). The ad stays a **draft on hold**: the owner said not to start it yet.
+Status: the Facebook post was **approved and scheduled for Wed Dec 23, 2026, 11:30 AM CT**. **Edited 2026-12-31 (owner):** the sentence "It's a new service for us, so every setup starts with a free consultation to see whether it's the right fit." was removed from the published post (never describe a service as new for us) (text and link only, no image). The ad stays a **draft on hold**: the owner said not to start it yet.
 
 ## 1. Facebook post (scheduled Dec 23, 11:30 AM CT)
 
@@ -18,8 +18,6 @@ Status: the Facebook post was **approved and scheduled for Wed Dec 23, 2026, 11:
 > It tells callers they're speaking with an AI assistant, and it runs in an account in your business's name, so you stay in control.
 >
 > How we handle it: we learn how calls come into your business today, set the receptionist up around your services and hours, test it with you, and only then connect it to your phone line. Ongoing management is optional.
->
-> It's a new service for us, so every setup starts with a free consultation to see whether it's the right fit.
 >
 > Learn more or request a free consultation:
 > https://wardconsultingco.com/services?utm_source=facebook&utm_medium=social&utm_campaign=organic_posts#ai-receptionist
