@@ -60,10 +60,11 @@ const areas = [
     example: "A caller asks about your hours at 8 p.m., gets an answer, and you get a summary with their number in the morning.",
   },
   {
-    name: "Custom AI workflows",
-    tools: "Reusable instructions, skills and supported third-party apps",
+    name: "Custom AI workflows & agents",
+    tools: "Reusable instructions, skills, scheduled AI tasks and supported third-party apps",
     items: [
       "Reusable AI instructions and skills",
+      "AI agents that check for work and prepare it for your approval",
       "Connecting supported third-party apps",
       "Workflows fitted to your existing processes",
       "Custom integrations where technically feasible",

@@ -22,7 +22,7 @@ export default function Hero() {
           </h1>
 
           <p className="text-base sm:text-xl text-slate-700 max-w-xl leading-relaxed">
-            We help small businesses put AI to work, automate repetitive tasks, and spend less time on the busywork.
+            We put AI to work on the calls, quotes, follow-ups and paperwork that fill your week, from everyday AI tools to automations and AI agents that ask before they act.
           </p>
           <p className="mt-3 sm:mt-5 flex items-start gap-2 text-sm sm:text-base text-slate-600 max-w-xl leading-relaxed">
             <svg className="w-4 h-4 sm:w-5 sm:h-5 mt-0.5 sm:mt-1 flex-shrink-0 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

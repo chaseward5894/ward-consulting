@@ -57,6 +57,11 @@ export const aiToolsFaqs: Faq[] = [
       "No. We set AI tools up to assist, by preparing, organizing and drafting, with people reviewing anything consequential. Financial, legal, payroll and customer-facing decisions stay with you and your qualified staff. Our role is technical setup, integration and training; we don't provide legal, accounting, tax or investment advice.",
   },
   {
+    question: "Can AI agents handle work on their own?",
+    answer:
+      "Some routine work, within limits. An AI agent can check for new inquiries, open estimates or a busy inbox on a schedule, work out what each item needs and prepare the reply or follow-up. We set them up so anything that goes to a customer, involves money or changes your records waits for your approval, and every run is logged. It's a newer kind of setup for us, so we start in draft-only mode in your own accounts and turn more on only once you trust it. If a simpler automation does the job, we'll recommend that instead.",
+  },
+  {
     question: "Will callers know they're talking to an AI receptionist?",
     answer:
       "Yes. We set receptionists up to say they're an AI assistant, to transfer to a person when a caller asks or the issue is urgent, and never to handle emergencies. If calls are recorded, callers are told at the start. We also review what call data the platform keeps and for how long, and adjust it to fit your business.",

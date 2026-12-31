@@ -14,7 +14,7 @@ export type Service = {
 export const aiService: Service = {
   id: "ai-consulting",
   name: "AI Consulting & Implementation",
-  outcome: "Find where AI saves real time in your business, then put the right tools to work and teach your team to use them.",
+  outcome: "Find where AI saves real time in your business, then put the right tools to work, from AI your team uses every day to automations and AI agents that handle routine follow-through with your approval.",
   highlights: [
     "AI Quick Start: a fixed-scope first project",
     "AI strategy and readiness assessments",
@@ -22,6 +22,7 @@ export const aiService: Service = {
     "ChatGPT and Claude setup for your team",
     "Plugins and integrations with your software",
     "Practical AI workflows for everyday tasks",
+    "AI agents for routine follow-through, with your approval",
     "Hands-on training for owners and staff",
     "Ongoing guidance as the tools change",
   ],
@@ -53,6 +54,10 @@ export const aiService: Service = {
       detail: "Practical workflows for everyday work: drafting replies, summarizing documents and inboxes, preparing reports, with a person reviewing anything that matters.",
     },
     {
+      title: "AI agents for routine work",
+      detail: "AI agents that check for work on a schedule, such as new inquiries, open estimates or a busy inbox, work out what each item needs and prepare the reply or follow-up for you to approve. Anything sent to a customer, involving money or changing your records waits for a person, and every run is logged. It's a newer kind of setup for us, so each one starts in draft-only mode in your own accounts.",
+    },
+    {
       title: "Training and usage guidelines",
       detail: "One-on-one or team training on using the tools for your actual work, writing good instructions, and what information should never be shared with AI.",
     },
@@ -62,7 +67,7 @@ export const aiService: Service = {
     },
   ],
   schemaDescription:
-    "AI opportunity assessments, AI strategy, tool selection, ChatGPT and Claude setup, plugins and integrations, AI workflows, training and ongoing guidance for small businesses.",
+    "AI opportunity assessments, AI strategy, tool selection, ChatGPT and Claude setup, plugins and integrations, AI workflows, AI agents with human approval, training and ongoing guidance for small businesses.",
 };
 
 // Service added Dec 2026. Never describe it as new or newer for us (owner, 2026-12-31). Copy is limited to what commercial voice platforms
