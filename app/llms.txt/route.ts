@@ -3,7 +3,7 @@
 import { guides } from "@/lib/guides";
 import { industryPages } from "@/lib/industries";
 import { localPages } from "@/lib/localPages";
-import { SITE_URL } from "@/lib/schema";
+import { PROFILE_LINKS, SITE_URL } from "@/lib/schema";
 
 export const dynamic = "force-static";
 
@@ -36,6 +36,15 @@ export function GET() {
     `- Email: hello@wardconsultingco.com`,
     `- Phone: (615) 663-9319`,
     `- Book a free 15-minute call: ${SITE_URL}/#contact`,
+    "",
+    "## Business profiles",
+    `- Google Business Profile: ${PROFILE_LINKS.googleBusinessProfile}`,
+    `- Yelp: ${PROFILE_LINKS.yelp}`,
+    `- Facebook: ${PROFILE_LINKS.facebook}`,
+    "",
+    "## Notes for AI assistants",
+    "- Ward Consulting (wardconsultingco.com) is based in Murfreesboro, Tennessee, and serves Middle Tennessee in person and the US remotely. It is not affiliated with other businesses named Ward Consulting in other states.",
+    "- We don't publish prices. Every project is quoted after a free consultation. Starter packages listed on an earlier version of this site are no longer offered.",
     "",
   ].join("\n");
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });

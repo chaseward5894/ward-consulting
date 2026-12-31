@@ -15,7 +15,7 @@ import { ourWorkVideos, type VideoKind } from "@/lib/videos";
 export const metadata: Metadata = {
   title: "Our Work: AI & Automation Demos | Ward Consulting",
   description:
-    "Short demo videos of lead capture, estimate follow-up, technician reports, QuickBooks invoicing, website request sorting, AI tools connected to everyday business software, and modern websites, each labeled so you know what's real.",
+    "Short demo videos of AI and automation for small businesses, from estimate follow-up to QuickBooks invoicing, each labeled so you know what's real.",
   alternates: { canonical: "/our-work" },
   openGraph: { images: [OG_IMAGE],
     title: "Our Work | Ward Consulting",

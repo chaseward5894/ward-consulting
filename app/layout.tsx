@@ -4,7 +4,7 @@ import { Inter } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { allServices } from "@/lib/services";
-import { ORG_ID, jsonLdString } from "@/lib/schema";
+import { ORG_ID, PROFILE_LINKS, jsonLdString } from "@/lib/schema";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
@@ -16,7 +16,7 @@ const SOCIAL_DESCRIPTION =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Small Business AI Consulting in Murfreesboro & Nashville, TN | Ward Consulting",
+  title: "Small Business AI Consulting in Murfreesboro, TN | Ward Consulting",
   description: DESCRIPTION,
   alternates: { canonical: "/" },
   openGraph: {
@@ -55,11 +55,7 @@ const organization = {
   // City-level only: a service-area business, no street address published.
   address: { "@type": "PostalAddress", addressLocality: "Murfreesboro", addressRegion: "TN", postalCode: "37130", addressCountry: "US" },
   email: "hello@wardconsultingco.com",
-  sameAs: [
-    "https://www.facebook.com/wardconsultingtn",
-    "https://maps.google.com/?cid=16351099217121762873", // Google Business Profile
-    "https://www.yelp.com/biz/ward-consulting-murfreesboro",
-  ],
+  sameAs: [PROFILE_LINKS.facebook, PROFILE_LINKS.googleBusinessProfile, PROFILE_LINKS.yelp],
   image: `${SITE_URL}/chase.jpg`,
   founder: {
     "@type": "Person",

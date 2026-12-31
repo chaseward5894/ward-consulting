@@ -23,7 +23,7 @@ export type LocalPage = {
 export const localPages: LocalPage[] = [
   {
     slug: "ai-consulting-murfreesboro-tn",
-    metaTitle: "AI Consulting in Murfreesboro, TN & Rutherford County | Ward Consulting",
+    metaTitle: "AI Consulting in Murfreesboro, TN | Ward Consulting",
     metaDescription:
       "AI consulting for small businesses in Murfreesboro, Smyrna and Rutherford County: ChatGPT and Claude setup, training and automation. Free consultation.",
     eyebrow: "Murfreesboro & Rutherford County",
@@ -95,7 +95,7 @@ export const localPages: LocalPage[] = [
   },
   {
     slug: "ai-consulting-nashville-tn",
-    metaTitle: "AI Consulting for Nashville & Middle Tennessee Small Businesses | Ward Consulting",
+    metaTitle: "AI Consulting for Nashville Small Businesses | Ward Consulting",
     metaDescription:
       "AI consulting for small businesses in Nashville, Franklin and Brentwood: ChatGPT and Claude setup, team training and automation. Free consultation.",
     eyebrow: "Nashville & Middle Tennessee",
@@ -163,7 +163,7 @@ export const localPages: LocalPage[] = [
   },
   {
     slug: "chatgpt-claude-training",
-    metaTitle: "ChatGPT & Claude Setup and Training for Small Business Teams | Ward Consulting",
+    metaTitle: "ChatGPT & Claude Setup and Team Training | Ward Consulting",
     metaDescription:
       "Hands-on ChatGPT and Claude setup and training for small business teams in Middle Tennessee and remotely: the right plan, privacy rules and your real work.",
     eyebrow: "ChatGPT & Claude for your team",

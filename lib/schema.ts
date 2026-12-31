@@ -1,6 +1,13 @@
 // Shared structured-data (JSON-LD) helpers. Invisible on the page; read by Google, Bing and AI search tools.
 
 export const SITE_URL = "https://wardconsultingco.com";
+
+// Our official listings, used for Organization sameAs and in /llms.txt
+export const PROFILE_LINKS = {
+  googleBusinessProfile: "https://maps.google.com/?cid=16351099217121762873",
+  yelp: "https://www.yelp.com/biz/ward-consulting-murfreesboro",
+  facebook: "https://www.facebook.com/wardconsultingtn",
+};
 export const ORG_ID = `${SITE_URL}/#organization`;
 
 /** Link-preview image (app/opengraph-image.png). Pages that set their own openGraph must list it again. */
