@@ -39,6 +39,22 @@ export const credentials: Credential[] = [
     // Accredible credential page (issued to "Chase Ward"; the #acc tracking fragment is left off)
     verifyUrl: "https://oaiacademy.credential.net/fc83ebf8-16cd-44ea-b2bc-9633cd7ef0fb",
   },
+  {
+    course: "Scope AI Solutions",
+    issuer: "OpenAI Academy",
+    issued: "2026-12-31",
+    // Accredible credential page (issued to "Chase Ward"; badge for the "Use Case Discovery and Solution Scoping"
+    // course; expires 2027-06-30, so take it off or replace it with the renewal then)
+    verifyUrl: "https://oaiacademy.credential.net/8e768bea-3255-4b12-91ac-794845d96db7",
+  },
+  {
+    course: "Evaluate AI Applications",
+    issuer: "OpenAI Academy",
+    issued: "2026-12-31",
+    // Accredible credential page (issued to "Chase Ward"; badge for the "Eval-driven Development" course;
+    // expires 2027-06-30, so take it off or replace it with the renewal then)
+    verifyUrl: "https://oaiacademy.credential.net/445a290d-f3e4-4a7c-85b0-ed100d165db4",
+  },
 ];
 
 export function issuedLabel(iso: string) {
