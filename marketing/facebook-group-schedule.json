@@ -85,6 +85,42 @@
       "url": "https://www.facebook.com/groups/912592354028612/",
       "joined": "2026-12-26",
       "note": "490 members, admin Williamson, Inc. No posted rules. Intro scheduled; tips only after it's accepted."
+    },
+    "murfmotion": {
+      "name": "Murfreesboro in Motion",
+      "url": "https://www.facebook.com/groups/1748146799338153/",
+      "joined": "2026-12-31",
+      "note": "2.3K members, Middle TN networking group based in Murfreesboro. No posted rules. Intro scheduled; tips only after it's accepted."
+    },
+    "nashlocal": {
+      "name": "Nashville local business advertising and search for contractors.",
+      "url": "https://www.facebook.com/groups/2265596090335162/",
+      "joined": "2026-12-31",
+      "note": "3.9K members, 'a place where local business professionals can advertise'. No posted rules. Intro scheduled; tips only after it's accepted."
+    },
+    "mtconst": {
+      "name": "Middle Tennessee Construction",
+      "url": "https://www.facebook.com/groups/720645163117976/",
+      "joined": "2026-12-31",
+      "note": "3.0K members: contractors, plumbers, electricians (our customer audience). No posted rules. Intro scheduled; tips only after it's accepted."
+    },
+    "tncontr": {
+      "name": "Tennessee Contractors and Construction",
+      "url": "https://www.facebook.com/groups/1520183732759607/",
+      "joined": "2026-12-31",
+      "note": "5.6K members, statewide contractors/tradespeople networking. No posted rules. Intro scheduled; tips only after it's accepted."
+    },
+    "colbiz": {
+      "name": "Businesses of Columbia TN.",
+      "url": "https://www.facebook.com/groups/673547627591330/",
+      "joined": "2026-12-31",
+      "note": "2.4K members, 'designed to promote businesses of Columbia Tennessee and surrounding areas'. No posted rules. Intro scheduled; tips only after it's accepted."
+    },
+    "colnet": {
+      "name": "Columbia, TN Networking",
+      "url": "https://www.facebook.com/groups/122067984599427/",
+      "joined": "2026-12-31",
+      "note": "3.1K members. Business posts with a link allowed, no spam: at most ONE post a week. Intro scheduled; tips only after it's accepted, never more than one a week."
     }
   },
   "skipDays": [
@@ -280,6 +316,13 @@
       "note": "Paused 2026-12-28 (owner approved): intro auto-declined, likely the new-account rule. Resume about mid-March 2027."
     },
     {
+      "date": "2027-01-15",
+      "group": "murfmotion",
+      "post": "Post 1: Intro",
+      "status": "pending",
+      "note": "Joined and scheduled 2026-12-31 (owner asked for new groups and scheduled posts). Intro first; tips get added only if the group accepts it."
+    },
+    {
       "date": "2027-01-16",
       "group": "franklin",
       "post": "Post 2 (Tip 1)",
@@ -338,6 +381,13 @@
       "note": "Paused 2026-12-28 (owner approved): intro auto-declined, likely the new-account rule. Resume about mid-March 2027."
     },
     {
+      "date": "2027-01-22",
+      "group": "nashlocal",
+      "post": "Post 1: Intro",
+      "status": "pending",
+      "note": "Joined and scheduled 2026-12-31 (owner asked for new groups and scheduled posts). Intro first; tips get added only if the group accepts it."
+    },
+    {
       "date": "2027-01-23",
       "group": "franklin",
       "post": "Post 3 (Tip 2)",
@@ -388,6 +438,13 @@
       "post": "Post 6 (Tip 5)",
       "status": "paused",
       "note": "Paused 2026-12-28 (owner approved): intro auto-declined, likely the new-account rule. Resume about mid-March 2027."
+    },
+    {
+      "date": "2027-01-28",
+      "group": "mtconst",
+      "post": "Post 1: Intro",
+      "status": "pending",
+      "note": "Joined and scheduled 2026-12-31 (owner asked for new groups and scheduled posts). Intro first; tips get added only if the group accepts it."
     },
     {
       "date": "2027-01-29",
@@ -448,6 +505,13 @@
       "note": "Paused 2026-12-28 (owner approved): intro auto-declined, likely the new-account rule. Resume about mid-March 2027."
     },
     {
+      "date": "2027-02-04",
+      "group": "tncontr",
+      "post": "Post 1: Intro",
+      "status": "pending",
+      "note": "Joined and scheduled 2026-12-31 (owner asked for new groups and scheduled posts). Intro first; tips get added only if the group accepts it."
+    },
+    {
       "date": "2027-02-05",
       "group": "sbnash",
       "post": "Post 7 (Tip 6)",
@@ -486,11 +550,25 @@
       "note": "Paused 2026-12-26 (owner approved): intro auto-declined, likely the new-account rule. Resumes about 2027-03-19."
     },
     {
+      "date": "2027-02-10",
+      "group": "colbiz",
+      "post": "Post 1: Intro",
+      "status": "pending",
+      "note": "Joined and scheduled 2026-12-31 (owner asked for new groups and scheduled posts). Intro first; tips get added only if the group accepts it."
+    },
+    {
       "date": "2027-02-11",
       "group": "rutherford",
       "post": "Post 9 (Tip 7)",
       "status": "paused",
       "note": "Paused 2026-12-28 (owner approved): intro auto-declined, likely the new-account rule. Resume about mid-March 2027."
+    },
+    {
+      "date": "2027-02-11",
+      "group": "colnet",
+      "post": "Post 1: Intro",
+      "status": "pending",
+      "note": "Joined and scheduled 2026-12-31 (owner asked for new groups and scheduled posts). Intro first; tips get added only if the group accepts it."
     },
     {
       "date": "2027-02-12",

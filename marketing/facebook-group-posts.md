@@ -22,6 +22,12 @@ Posted as the **Ward Consulting Page**, never a personal profile. Nothing here i
 | Support Small Business Williamson County (`wilco`, joined 2026-12-26) | No posted rules (run by Williamson, Inc.) | Intro Feb 3; tips only if accepted |
 | Networking For Awesome People - TN (`nap`, joined 2026-12-26) | Self-promotion **only on Mondays**; code of conduct | Intro Mon Feb 15; any later post must be on a Monday |
 | Nashville Small Business Owners (`nsbo`, join about 2026-12-28) | "Live in Nashville, and be an entrepreneur" | Comments only, owner-approved, no links. Never post |
+| Murfreesboro in Motion (`murfmotion`, joined 2026-12-31) | No posted rules; Murfreesboro networking | Intro Jan 15; tips only if accepted |
+| Nashville local business advertising and search for contractors (`nashlocal`, joined 2026-12-31) | Made for local businesses to advertise | Intro Jan 22; tips only if accepted |
+| Middle Tennessee Construction (`mtconst`, joined 2026-12-31) | No posted rules; contractors and trades | Intro Jan 28; tips only if accepted |
+| Tennessee Contractors and Construction (`tncontr`, joined 2026-12-31) | No posted rules; contractors and trades | Intro Feb 4; tips only if accepted |
+| Businesses of Columbia TN. (`colbiz`, joined 2026-12-31) | Made to promote Columbia-area businesses | Intro Feb 10; tips only if accepted |
+| Columbia, TN Networking (`colnet`, joined 2026-12-31) | Business post with link OK, **at most once a week** | Intro Feb 11; tips only if accepted, max one post a week |
 
 New groups get Intro, Tips 1–4 and Tip 6, one group post a day across all groups. They don't get Tip 5: its "January" connector wording is out of date after January.
 
@@ -45,7 +51,7 @@ New groups get Intro, Tips 1–4 and Tip 6, one group post a day across all grou
 
 **HIP paused (2026-12-24):** HIP auto-declines posts from accounts under 3 months old, so its tips are marked "paused" in the schedule until about 2027-03-16.
 
-Link tags use `utm_campaign=fb_groups` with `utm_content` set to the group. `{group}` is the group key: `middletn`, `hip`, `connecting`, `rutherford`, `sbnash`, `nashsb`, `iheart`, `franklin`, `fbsb`, `nashent`, `springhill`, `tnsbon`, `lebanon`, `wilco` or `nap`.
+Link tags use `utm_campaign=fb_groups` with `utm_content` set to the group. `{group}` is the group key: `middletn`, `hip`, `connecting`, `rutherford`, `sbnash`, `nashsb`, `iheart`, `franklin`, `fbsb`, `nashent`, `springhill`, `tnsbon`, `lebanon`, `wilco`, `nap`, `murfmotion`, `nashlocal`, `mtconst`, `tncontr`, `colbiz` or `colnet`.
 
 ---
 
