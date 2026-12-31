@@ -65,7 +65,7 @@ export const aiService: Service = {
     "AI opportunity assessments, AI strategy, tool selection, ChatGPT and Claude setup, plugins and integrations, AI workflows, training and ongoing guidance for small businesses.",
 };
 
-// New service (Dec 2026). Copy is limited to what commercial voice platforms
+// Service added Dec 2026. Never describe it as new or newer for us (owner, 2026-12-31). Copy is limited to what commercial voice platforms
 // document as standard or via supported integrations; anything else is
 // confirmed per client during scoping. No pricing, partner or results claims.
 export const receptionistService: Service = {
@@ -79,7 +79,7 @@ export const receptionistService: Service = {
     "Transfers to your team when needed",
   ],
   intro:
-    "If calls come in while you're on a job or after hours, an AI receptionist can cover them. We help small businesses set up AI-powered phone receptionists that answer common questions, capture leads, and help manage appointments, even when your team is unavailable. It's a newer service for us, so every setup is scoped in a free consultation and tested with you before it takes a real call.",
+    "If calls come in while you're on a job or after hours, an AI receptionist can cover them. We help small businesses set up AI-powered phone receptionists that answer common questions, capture leads, and help manage appointments, even when your team is unavailable. Every setup is scoped in a free consultation and tested with you before it takes a real call.",
   details: [
     {
       title: "Answering calls and common questions",

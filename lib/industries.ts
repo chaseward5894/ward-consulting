@@ -50,7 +50,7 @@ export const industryPages: Industry[] = [
       {
         title: "Cover the calls you can't take",
         how: "An AI receptionist answers the calls you can't get to, or every call after hours, in your business's name, handles common questions from answers you approve, takes the caller's details and texts you a summary. Urgent calls transfer to you.",
-        limit: "It tells callers it's an AI assistant. It doesn't diagnose problems, quote prices you haven't approved or promise times. It's a newer service for us, so every setup is tested with you before it takes a real call.",
+        limit: "It tells callers it's an AI assistant. It doesn't diagnose problems, quote prices you haven't approved or promise times. Every setup is tested with you before it takes a real call.",
         service: { label: "AI Phone Receptionist Setup", href: "/services#ai-receptionist" },
       },
       {

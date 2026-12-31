@@ -335,7 +335,7 @@ export const guides: Guide[] = [
       },
       {
         type: "note",
-        text: "When we set one up, the voice-platform account is in your business's name and billed to you directly, so you own it. We charge for setup and testing, with optional ongoing management. It's a newer service for us, so every setup is tested with you before it takes a real call.",
+        text: "When we set one up, the voice-platform account is in your business's name and billed to you directly, so you own it. We charge for setup and testing, with optional ongoing management. Every setup is tested with you before it takes a real call.",
       },
       { type: "h2", text: "Disclosure, recording and the rules" },
       {

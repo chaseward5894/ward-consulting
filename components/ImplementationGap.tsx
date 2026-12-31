@@ -20,7 +20,7 @@ const starters = [
     name: "AI Phone Receptionist Setup",
     who: "For service businesses where work comes in by phone",
     what: "We set up an AI receptionist in your business's own account to answer common questions, take caller details and send you a summary, with calls that can't wait going to a person.",
-    note: "A newer service: every setup is tested with you before it takes a real call.",
+    note: "Every setup is tested with you before it takes a real call.",
     href: "/?service=ai-receptionist#contact",
     cta: "Ask about receptionist setup",
   },

@@ -50,9 +50,6 @@ export default function Services() {
               delay={i * 70}
               className="bg-surface border border-slate-200 rounded-2xl p-7 h-full flex flex-col hover:border-slate-300 transition-colors"
             >
-              {service.id === "ai-receptionist" && (
-                <p className="mb-2"><span className="inline-block rounded-full bg-accent-soft px-2.5 py-1 text-xs font-semibold text-accent">New</span></p>
-              )}
               <h3 className="text-lg font-semibold text-ink mb-2">{service.name}</h3>
               <p className="text-base sm:text-sm text-slate-600 leading-relaxed mb-5">{service.outcome}</p>
               {/* The detail list is for larger screens; on phones the one-line outcome and the link are enough */}

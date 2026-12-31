@@ -56,7 +56,7 @@ export const localPages: LocalPage[] = [
       },
       {
         title: "Answering calls you can't take",
-        text: "An AI receptionist that answers in your business's name when you're busy or closed, takes the caller's details and sends you a summary. It's a newer service for us, so every setup is tested with you first.",
+        text: "An AI receptionist that answers in your business's name when you're busy or closed, takes the caller's details and sends you a summary. Every setup is tested with you before it goes live.",
         href: "/services#ai-receptionist",
         link: "AI Phone Receptionist",
       },
