@@ -49,3 +49,54 @@ Posted as the Ward Consulting Page only. Every post here was approved by the own
 > https://wardconsultingco.com/guides/chatgpt-vs-claude-small-business?utm_source=facebook&utm_medium=social&utm_campaign=organic_posts&utm_content=chatgpt-vs-claude
 >
 > Which one does your team use now?
+
+## Page posts from the Dec 31 competitor audit (4 text posts)
+
+**Status:** the owner approved these on 2026-12-31. They were scheduled in Business Suite the same day as text posts, no image, no boost, no Story. Captions were checked against the approved drafts. The proposed dates were Jan 4, 7, 12 and 14, but G1, the Jan 7 Reel, G2 and G3 already use those days, so the posts went into open slots instead:
+- **#1** stays on Jan 4 at 8:00 AM; G1 keeps 11:30 AM.
+- **#2** moved to Wed Jan 6, away from the Jan 7 Reel and the similar Quitter's Day question on Jan 8.
+- **#4** moved to Fri Jan 15.
+- **#3** is a receptionist post, so it moved to Fri Jan 22, a week after G3.
+
+### Mon Jan 4, 2027, 8:00 AM CT: "Try this Monday" inbox tip (link preview: AI Opportunity Finder)
+> First Monday back and the inbox is a wall?
+>
+> Paste your unread email subject lines into ChatGPT or Claude (no client names or personal details) and ask:
+>
+> "Sort these into: needs a reply today, can wait until Friday, and can be archived. Then draft a two-line reply for each one in the first group."
+>
+> Five minutes, and you know where to start.
+>
+> If your team does this kind of sorting every day, that's the kind of thing we set up to run on its own.
+> https://wardconsultingco.com/ai-opportunity-finder?utm_source=facebook&utm_medium=social&utm_campaign=organic_posts&utm_content=inbox-tip
+
+### Wed Jan 6, 2027, 11:30 AM CT: question post
+> Quick question for local owners:
+>
+> What's the one task that keeps you at the office after everyone else goes home?
+>
+> Quotes? Scheduling? Invoices? Answering the same questions over and over?
+>
+> Tell us below. We read every answer.
+
+### Fri Jan 15, 2027, 11:30 AM CT: "Before you pay for AI"
+> Before you pay for AI (including us):
+>
+> 1. Check what you already pay for. Microsoft 365 and Google Workspace both have AI built in now.
+> 2. Pick one task, not ten.
+> 3. Write down how long it takes today, so you can tell if it got better.
+>
+> If you've done those three and still want help, that's where we come in.
+
+### Fri Jan 22, 2027, 11:30 AM CT: missed-call math (link preview: AI Opportunity Finder)
+> Quick math for service businesses:
+>
+> How many calls do you miss in a week while you're on a job? Take that number, times how often a caller becomes a customer, times what an average job is worth.
+>
+> For a lot of shops that comes to real money every month, from calls that went to voicemail.
+>
+> An AI receptionist answers, gets the details, and texts you a summary. You stay on the job.
+>
+> Not sure it's worth it for you? Our free 2-minute AI Opportunity Finder will tell you honestly: https://wardconsultingco.com/ai-opportunity-finder?utm_source=facebook&utm_medium=social&utm_campaign=organic_posts&utm_content=missed-call-math
+
+Comments on the Jan 6 question post: draft replies for the owner's approval before replying as the Page.
