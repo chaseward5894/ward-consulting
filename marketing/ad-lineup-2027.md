@@ -5,6 +5,12 @@ agent-morning video, the QuickBooks one and several other recent videos could al
 before any of these run, the owner approves the budget and dates, and raises the ad account's spending limit themselves
 ($150 today, about $43 left; the old ad uses that Jan 4-8).
 
+**Owner decision 2027-01-01:** "set those ads up once we get closer to those dates and run two at once with a $450 total
+limit." Plan: tests 1 and 2 run **side by side Jan 11-21** ($10/day each, $200), then test 3 **Feb 1-11** ($100). With
+the old ad's ~$150 lifetime spend that totals about $450, the new account limit (Chase raises it in Meta billing).
+Scheduled tasks build them **paused** for Chase's final go: `build-ad-flights-1-2` (Sun Jan 10) and `build-ad-flight-3`
+(Fri Jan 29). Each checks the limit was raised first and builds nothing if it wasn't.
+
 What's already set: the old "AI Integrations Video - v1" ad runs Jan 4-8, and a read-only results check runs Jan 9.
 Those results should decide which flight goes first.
 
