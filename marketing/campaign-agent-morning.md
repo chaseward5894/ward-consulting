@@ -1,0 +1,54 @@
+# Campaign: "What if Monday's admin was done before you sat down?" (drafted 2026-12-31)
+
+**Status: PROPOSAL. Nothing is built in Ads Manager and nothing is scheduled.** The owner approved the premise and the
+organic post copy on 2026-12-31. The ad budget, the spending-limit change and the go-live are the owner's decision; we
+never add a card, raise a limit or spend without that.
+
+Graphics: [`brand/facebook-posts/agent-morning/`](../brand/facebook-posts/agent-morning/), made from
+[`agent-morning.html`](../brand/facebook-posts/agent-morning.html) (same colors, type and wordmark as the earlier campaign).
+- `post.png` 1080x1350: the organic post, also usable as the 4:5 feed ad
+- `ad-sq.png` 1080x1080: square feed ad
+- `ad-story.png` 1080x1920: Stories/Reels placement (text inside the safe area)
+
+## Why this premise
+
+- It mirrors the new homepage line: "We set up AI tools and agents that handle routine work and
+  flag what needs your attention."
+- It shows the outcome (the admin is done) rather than the technology.
+- The last ad got clicks (3.46% CTR) but 0 leads from 34 page views. A concrete scene the owner recognizes, plus a lower-effort
+  next step (the 2-minute Opportunity Finder), is the main change.
+
+## Organic post (approved copy)
+
+Text: `marketing/private/facebook-agent-post-draft-2026-12-31.md`. Image: `post.png`.
+Suggested date: **Wed Feb 3, 11:30 AM CT** (Tuesdays and Thursdays in February are already planned). Meta schedules at most
+29 days ahead, so it can go into Business Suite from Jan 5.
+
+## Proposed ad
+
+| Field | Draft |
+|---|---|
+| Campaign | `agent-morning` (separate campaign so results stay comparable); objective Leads, website, Pixel `Lead` |
+| Primary text (A) | What if Monday's admin was already done when you sat down? New inquiries sorted with replies drafted. Quiet estimates lined up for a follow-up. Calendar conflicts flagged. We set up AI tools and agents that handle routine work and flag what needs your attention, in your own accounts and tested before they go live. Free 15-minute call. |
+| Primary text (B, shorter) | Inquiries sorted. Follow-ups lined up. Conflicts flagged. All before you get to your desk. We set up AI agents that handle routine admin for small businesses in Middle Tennessee and flag what needs you. |
+| Headline | Make AI work for your business |
+| Description | Free 15-minute call · Murfreesboro & Nashville |
+| CTA button | Learn more |
+| Images | `post.png` (4:5 feed), `ad-sq.png` (square), `ad-story.png` (Stories) |
+| Website URL | `https://wardconsultingco.com/` (hero and the Opportunity Finder are above the fold on phone and desktop) |
+| URL parameters | `utm_source=facebook&utm_medium=paid_social&utm_campaign={{campaign.name}}&utm_term={{adset.name}}&utm_content={{ad.name}}` |
+| Targeting | Same as before: Murfreesboro +35 mi (covers Nashville, Franklin, Brentwood), age 25+. Facebook placements only |
+| Settings | Advantage+ creative enhancements, video touch-ups, flex media and "enhance CTA" all **off** ("Review defaults" should read 5) |
+| Test budget | **$10/day for 10 days = $100** (owner to decide). The ad account had a **$150 total spending limit** with about $82+ already used, so a new $100 test needs that limit raised first; that's the owner's change to make in Meta billing |
+| Success test | At least 1 qualified lead (form, booking, call, or a Finder visitor who leaves contact details) per $100. If none, stop and put the money back into calling |
+
+**Estimate, not a promise:** at the last ad's $2.22 per click, $100 buys about 45 clicks. Lead volume can't be predicted
+honestly yet.
+
+## Policy and accuracy check
+
+- Labeled "Illustrative example · not a real client" on every image; no client names, results, savings or time claims. ✔
+- No "new for us" wording; no pricing; no platform named or implied as a partner. ✔
+- No personal-attribute wording ("Are you drowning in admin?"). ✔
+- Says customer messages wait for the owner's OK (post copy), consistent with the safety playbook. ✔
+- Not a special ad category. ✔
