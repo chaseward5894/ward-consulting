@@ -36,8 +36,8 @@ Graphics: [`brand/facebook-posts/agent-morning/`](../brand/facebook-posts/agent-
 ## Organic post (approved copy)
 
 Text: `marketing/private/facebook-agent-post-draft-2026-12-31.md`. Image: `post.png`.
-Suggested date: **Wed Feb 3, 11:30 AM CT** (Tuesdays and Thursdays in February are already planned). Meta schedules at most
-29 days ahead, so it can go into Business Suite from Jan 5.
+**Approved for Wed Feb 3, 11:30 AM CT** (owner, 2027-01-01). The Jan 27 scheduled task that enters the February posts
+now includes it. Full ad lineup with the other videos: `ad-lineup-2027.md`.
 
 ## Proposed ad
 

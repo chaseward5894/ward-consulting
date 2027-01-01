@@ -8,6 +8,7 @@ Every post ends with a question to get comments. Links use `utm_campaign=organic
 | # | Date | Topic | Graphic |
 |---|------|-------|--------|
 | 1 | Tue Feb 2 | "One task" question (moved from Jan 8, already approved) | post-7.png (existing) |
+| + | Wed Feb 3 | AI agent morning (approved 2026-12-31/2027-01-01; caption in marketing/private/facebook-agent-post-draft-2026-12-31.md) | agent-morning/post.png |
 | 2 | Thu Feb 4 | Writing quotes with AI | post-9.png |
 | 3 | Tue Feb 9 | Is it safe to put business info into AI? | post-10.png |
 | 4 | Thu Feb 11 | Valentine's: show customers some love (review replies) | post-11.png |
