@@ -11,6 +11,8 @@ the old ad's ~$150 lifetime spend that totals about $450, the new account limit 
 Scheduled tasks build them **paused** for Chase's final go: `build-ad-flights-1-2` (Sun Jan 10) and `build-ad-flight-3`
 (Fri Jan 29). Each checks the limit was raised first and builds nothing if it wasn't.
 
+**2027-01-01: Chase raised the account spending limit to $450.** Nothing new is built or running; the old ad still runs only Jan 4-8.
+
 What's already set: the old "AI Integrations Video - v1" ad runs Jan 4-8, and a read-only results check runs Jan 9.
 Those results should decide which flight goes first.
 
