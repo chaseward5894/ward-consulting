@@ -1,8 +1,23 @@
 # Campaign: "What if Monday's admin was done before you sat down?" (drafted 2026-12-31)
 
-**Status: PROPOSAL. Nothing is built in Ads Manager and nothing is scheduled.** The owner approved the premise and the
-organic post copy on 2026-12-31. The ad budget, the spending-limit change and the go-live are the owner's decision; we
-never add a card, raise a limit or spend without that.
+**Status: READY, PARKED ON BUDGET. Nothing is built in Ads Manager and nothing is scheduled.** The owner approved the
+premise and the organic post copy on 2026-12-31, asked for the ad to be ready with the Mia voice, and parked the money
+"down the road". The ad budget, the spending-limit change and the go-live are the owner's decision; we never add a card,
+raise a limit or spend without that.
+
+**Video ad (Mia voice, ~38 s):** `C:\Dev\WardConsultingVideos\output\agent-morning-mia-2026-12-31\`
+`07-agent-morning-mia-2026-12-31-{9x16,1x1,4x5}.mp4` plus a matching `.srt`. Source: `studio/src/videos/AgentMorning.tsx`,
+narration id `agent-morning` (Orpheus "mia", local and free; every line checked with Whisper). Burned-in captions and an
+"Illustrative example" label throughout; fictional names only. Narration:
+1. What if Monday's admin was done before you sat down?
+2. Three new inquiries came in overnight. They're sorted, and a reply is drafted for each one.
+3. Two estimates went quiet, so the follow-ups are lined up, waiting for your OK.
+4. And that double-booked Thursday gets flagged before it turns into a problem.
+5. It all lands in one short morning summary. The routine work is handled, and you decide what goes out.
+6. We set up AI tools and agents that handle routine work and flag what needs your attention. Book a free, 15-minute call
+   at wardconsultingco.com.
+
+Use the video as the main creative (9:16 for Reels/Stories, 4:5 or 1:1 for feeds) and the still images as extra versions.
 
 Graphics: [`brand/facebook-posts/agent-morning/`](../brand/facebook-posts/agent-morning/), made from
 [`agent-morning.html`](../brand/facebook-posts/agent-morning.html) (same colors, type and wordmark as the earlier campaign).
@@ -34,7 +49,7 @@ Suggested date: **Wed Feb 3, 11:30 AM CT** (Tuesdays and Thursdays in February a
 | Headline | Make AI work for your business |
 | Description | Free 15-minute call · Murfreesboro & Nashville |
 | CTA button | Learn more |
-| Images | `post.png` (4:5 feed), `ad-sq.png` (square), `ad-story.png` (Stories) |
+| Creative | Video (Mia voice): 9:16 for Reels/Stories, 4:5 and 1:1 for feeds. Stills as extra versions: `post.png` (4:5), `ad-sq.png` (square), `ad-story.png` (Stories) |
 | Website URL | `https://wardconsultingco.com/` (hero and the Opportunity Finder are above the fold on phone and desktop) |
 | URL parameters | `utm_source=facebook&utm_medium=paid_social&utm_campaign={{campaign.name}}&utm_term={{adset.name}}&utm_content={{ad.name}}` |
 | Targeting | Same as before: Murfreesboro +35 mi (covers Nashville, Franklin, Brentwood), age 25+. Facebook placements only |
